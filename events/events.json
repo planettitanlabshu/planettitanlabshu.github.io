@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "name": "TITAN Events & Competition Center",
+    "owner": "CoP Planet TITAN Laboratorium SHU",
+    "version": "1.0",
+    "lastUpdated": "2026-12-09"
+  },
+  "categories": {
+    "Interlaboratory Comparison": { "color": "#39ff8f", "icon": "flask" },
+    "Competition": { "color": "#ffc542", "icon": "trophy" },
+    "Training & Workshop": { "color": "#22e5ff", "icon": "book" },
+    "Webinar": { "color": "#b48cff", "icon": "broadcast" },
+    "Community Gathering": { "color": "#ff7aa8", "icon": "people" }
+  },
+  "events": [
+    {
+      "id": "TITAN-EVT-2027-001",
+      "title": "Witness Sampling Uji Banding Crude Oil ke-9",
+      "category": "Interlaboratory Comparison",
+      "type": "event",
+      "description": "Kegiatan witness sampling Uji Banding Crude Oil ke-9 di OGT Balongan dilaksanakan sebagai bagian dari upaya menjamin kualitas dan validitas sampel uji banding antar laboratorium.",
+      "startDate": "2027-01-27T00:00:00+07:00",
+      "endDate": "2027-01-29T00:00:00+07:00",
+      "displayDate": "27–28 Januari 2027",
+      "timezone": "WIB",
+      "location": "OGT Balongan — Pertamina EP Balongan",
+      "coordinator": "PT. PHKT",
+      "host": "OGT Balongan",
+      "thumbnail": "assets/witness-sampling-2027.webp",
+      "detailUrl": "./2027/witness-sampling/",
+      "featured": true,
+      "statusOverride": null,
+      "year": 2027,
+      "documents": []
+    }
+  ]
+}
