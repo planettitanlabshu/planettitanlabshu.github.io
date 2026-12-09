@@ -88,6 +88,9 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 @keyframes btnShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .btn-ghost{border:1px solid #ffffff2e;color:#e6f2ff;background:#ffffff08}
 .btn:hover{transform:translateY(-3px)}
+.hero-anthem{margin:20px 0 0;width:min(100%,380px)}
+.hero-anthem figcaption{margin-bottom:8px;color:#b7c9de;font-size:14px;font-weight:650}
+.hero-anthem audio{display:block;width:100%;height:44px;color-scheme:dark}
 .hero-meta{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
 .hero-meta div{border-left:2px solid var(--blue);padding-left:12px}
 .hero-meta div:nth-child(1){border-color:var(--red)}.hero-meta div:nth-child(3){border-color:var(--green)}
@@ -326,6 +329,13 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
         <a class="btn btn-primary" href="#portal">Explore the Universe <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#pillars">Five Pillars</a>
       </div>
+      <figure class="hero-anthem">
+        <figcaption id="hero-anthem-title">Satu Semangat, Planet TITAN</figcaption>
+        <audio controls preload="none" aria-labelledby="hero-anthem-title">
+          <source src="./Satu%20Semangat%2C%20Planet%20TITAN%20%28Bass%20Boost%29.mp3" type="audio/mpeg"/>
+          <a href="./Satu%20Semangat%2C%20Planet%20TITAN%20%28Bass%20Boost%29.mp3">Unduh lagu Satu Semangat, Planet TITAN</a>
+        </audio>
+      </figure>
       <div class="hero-meta">
         <div><strong data-count="9">09</strong><span>DIGITAL DESTINATIONS</span></div>
         <div><strong data-count="5">05</strong><span>PILLARS OF EXCELLENCE</span></div>
