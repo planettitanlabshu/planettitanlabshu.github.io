@@ -238,21 +238,7 @@ dialog::backdrop{background:#01040bcc;backdrop-filter:blur(4px)}
 @keyframes indet{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-weight:700;background:#e7f6ff;color:#04162b}
 
-/* ---------- Chat widget ---------- */
-#titan-chat-toggle{position:fixed;bottom:22px;right:22px;z-index:90;border:1px solid #78eaff;border-radius:40px;background:linear-gradient(125deg,#153da0,#087c79);color:#fff;padding:14px 20px;font:700 14px system-ui;cursor:pointer;box-shadow:0 0 28px #19cfff55;display:flex;align-items:center;gap:10px}
-#titan-chat-toggle::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #5ff0a0aa;animation:chatPing 2s infinite}
-@keyframes chatPing{70%{box-shadow:0 0 0 10px transparent}}
-#titan-chat-panel{position:fixed;right:22px;bottom:86px;width:min(365px,calc(100vw - 44px));z-index:91;background:#0b1729;color:#edf7ff;border:1px solid #3b7698;border-radius:20px;box-shadow:0 16px 65px #000b;overflow:hidden}
-#titan-chat-panel[hidden]{display:none}
-#titan-chat-panel .ch{display:flex;align-items:center;justify-content:space-between;padding:18px;background:linear-gradient(110deg,#681d42,#183c88,#12634b)}
-#titan-chat-panel .ch small{display:block;font-weight:400;color:#d5e7f5;margin-top:4px}
-#titan-chat-close{background:transparent;color:#fff;border:0;font-size:25px;cursor:pointer}
-#titan-chat-body{padding:20px;font-size:14px}
-#titan-chat-body p{color:#b9cde2}
-#titan-chat-body .chat-note{border:1px solid #35536c;background:#14283d;padding:12px;border-radius:12px}
-#titan-chat-body input{width:100%;padding:12px;border:1px solid #344b62;border-radius:10px;background:#101e30;color:#b9cde2;margin-top:14px}
-#titan-chat-body button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#253b50;color:#b9cde2}
-#titan-chat-toggle:focus-visible,#titan-chat-close:focus-visible,.btn:focus-visible,.motion-control:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn:focus-visible,.motion-control:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* ---------- Reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -291,8 +277,6 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
   .sat{width:40px;height:40px;margin:-20px}.sat span{font-size:9px}
   section.block{padding-top:80px}
   .closing{padding:40px 20px}
-  #titan-chat-toggle{right:12px;bottom:12px}
-  #titan-chat-panel{right:12px;bottom:76px;width:calc(100vw - 24px)}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -549,17 +533,6 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
   </div>
 </dialog>
 
-<button aria-controls="titan-chat-panel" aria-expanded="false" id="titan-chat-toggle" type="button">TITAN Live Chat</button>
-<section aria-label="TITAN Live Chat" hidden id="titan-chat-panel">
-  <div class="ch"><div><strong>TITAN Live Chat</strong><small>Ruang komunikasi sesama anggota</small></div><button aria-label="Tutup chat" id="titan-chat-close" type="button">×</button></div>
-  <div id="titan-chat-body">
-    <div class="chat-note"><strong>Coming Soon</strong><p>Selamat datang di ruang kolaborasi Planet TITAN. Fitur percakapan antaranggota sedang dipersiapkan.</p></div>
-    <p>Chat akan tersedia setelah sistem autentikasi anggota dan database pesan diaktifkan.</p>
-    <input aria-label="Pesan belum tersedia" disabled placeholder="Tulis pesan…"/>
-    <button disabled type="button">Kirim pesan</button>
-  </div>
-</section>
-
 <script>
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -639,12 +612,6 @@ nodes.forEach((n,i)=>{n.addEventListener('click',()=>{showP(i);auto=false});n.ad
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=(i+(e.key==='ArrowRight'?1:4))%5;nodes[j].focus();showP(j);auto=false}})});
 showP(0);
 let auto=!reduce,cur=0;setInterval(()=>{if(auto&&!paused){cur=(cur+1)%5;showP(cur)}},5000);
-
-/* Chat */
-const t=document.getElementById('titan-chat-toggle'),p=document.getElementById('titan-chat-panel'),c=document.getElementById('titan-chat-close');
-function show(v){p.hidden=!v;t.setAttribute('aria-expanded',String(v));if(v)c.focus();else t.focus()}
-t.addEventListener('click',()=>show(p.hidden));c.addEventListener('click',()=>show(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)show(false)});
 })();
 </script>
 </body>
