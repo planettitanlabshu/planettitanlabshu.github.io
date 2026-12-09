@@ -55,14 +55,15 @@ a{color:inherit}
 
 /* ---------- Header ---------- */
 header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);background:#030712a8;border-bottom:1px solid var(--line)}
-.top-in{max-width:1240px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top-in{max-width:1240px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand-mark{width:44px;height:44px;border-radius:50%;background:var(--logo) center/cover;box-shadow:0 0 18px #2a9dff66}
 .brand b{display:block;font-weight:800;letter-spacing:.2em;font-size:15px}
 .brand small{display:block;font-size:10px;letter-spacing:.14em;color:var(--mute)}
-nav.menu{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-nav.menu a{font-size:13px;color:#d6e8ff;text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .25s}
-nav.menu a:hover,nav.menu a:focus-visible{background:#ffffff12}
+nav.menu{display:flex;align-items:center;gap:4px;flex:0 0 100%;flex-wrap:wrap}
+.menu :is(a,button){display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-size:13px;color:#d6e8ff;text-decoration:none;padding:8px 10px;border-radius:999px;cursor:pointer;text-align:left}
+.menu :is(a,button):is(:hover,:focus-visible),.menu [aria-current="page"]{background:#ffffff12}
+.menu-status{color:#fdb4bd;font-size:10px;white-space:nowrap}
 .motion-control{border:1px solid #6ee7ff44;background:#0c1d35;color:#e4f4ff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:8px}
 .motion-control::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 .paused .motion-control::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
@@ -273,7 +274,8 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
 }
 @media (max-width:680px){
   .top-in{padding:12px 16px}.wrap{padding:0 18px}
-  nav.menu a{display:none}
+  header.top{position:static}
+  .menu :is(a,button){padding:6px 8px}
   .brand small{display:none}
   .portal{grid-template-columns:1fr}
   .hero-meta{gap:16px}.hero-meta strong{font-size:20px}.hero-meta span{font-size:9px}
@@ -286,7 +288,7 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="top">
 <div class="aurora-clip" aria-hidden="true"><div class="aurora"></div></div>
 <canvas id="molecules" aria-hidden="true"></canvas>
 <div class="grid-floor" aria-hidden="true"></div>
@@ -308,16 +310,14 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
       <span class="brand-mark" role="img" aria-label="Logo Planet TITAN"></span>
       <span><b>PLANET TITAN</b><small>CoP LABORATORIUM SHU</small></span>
     </a>
+    <button aria-pressed="false" class="motion-control" id="motion-control" type="button">Jeda animasi</button>
     <nav class="menu" aria-label="Navigasi utama">
-      <a href="#purpose">Purpose</a>
-      <a href="#portal">Explore</a>
-      <a href="#pillars">Five Pillars</a>
-      <button aria-pressed="false" class="motion-control" id="motion-control" type="button">Jeda animasi</button>
+      <a href="#top" aria-current="page">Beranda</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap" id="top">
+<main class="wrap">
   <!-- HERO -->
   <section class="hero">
     <div class="reveal">
@@ -551,6 +551,28 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let paused=false;
 
+/* Navigation follows the portal cards' order and destinations. */
+const menu=document.querySelector('nav.menu');
+document.querySelectorAll('#portal .tile').forEach(tile=>{
+  const item=tile.cloneNode(false);
+  item.removeAttribute('class');
+  item.removeAttribute('style');
+  item.textContent=tile.querySelector('h3').textContent;
+  if(item.matches('button')){
+    item.setAttribute('aria-haspopup','dialog');
+    const status=document.createElement('span');
+    status.className='menu-status';
+    status.textContent='Coming Soon';
+    item.append(status);
+  }
+  menu.append(item);
+});
+
+/* Coming-soon dialog */
+const dlg=document.getElementById('notice');
+document.querySelectorAll('button[data-name]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('noticeTitle').textContent=b.dataset.name;document.getElementById('noticeDesc').textContent=b.dataset.desc||'';dlg.showModal()}));
+
 /* Motion control */
 const mc=document.getElementById('motion-control');
 mc.addEventListener('click',()=>{paused=document.body.classList.toggle('paused');mc.setAttribute('aria-pressed',String(paused));mc.textContent=paused?'Putar animasi':'Jeda animasi';if(!paused)loop()});
@@ -604,11 +626,6 @@ document.querySelectorAll('.tile').forEach(t=>{
     if(!reduce&&!paused){t.style.setProperty('--ry',((x-.5)*10)+'deg');t.style.setProperty('--rx',((.5-y)*10)+'deg')}});
   t.addEventListener('pointerleave',()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
 });
-
-/* Coming-soon dialog */
-const dlg=document.getElementById('notice');
-document.querySelectorAll('button[data-name]').forEach(b=>b.addEventListener('click',()=>{
-  document.getElementById('noticeTitle').textContent=b.dataset.name;document.getElementById('noticeDesc').textContent=b.dataset.desc||'';dlg.showModal()}));
 
 /* Pillars */
 const P=[
