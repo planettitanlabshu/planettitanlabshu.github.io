@@ -183,6 +183,13 @@ section.block{padding:110px 0 40px}
 .tile.live{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .badge{position:absolute;left:26px;top:-1px;font-size:9px;letter-spacing:.2em;padding:4px 10px;border-radius:0 0 8px 8px;background:var(--accent);color:#04162b;font-weight:800}
 @keyframes blink{50%{opacity:.25}}
+/* Active indicator (menu 08) */
+.tile .status-active{color:#5ff0a0}
+.tile.live.active .status-active::before{opacity:1;width:9px;height:9px;background:#5ff0a0;box-shadow:0 0 0 0 #5ff0a0aa,0 0 10px #5ff0a0;animation:activeGlow 1.8s ease-out infinite}
+@keyframes activeGlow{0%{box-shadow:0 0 0 0 #5ff0a0b0,0 0 8px #5ff0a0}70%{box-shadow:0 0 0 9px #5ff0a000,0 0 16px #5ff0a0}100%{box-shadow:0 0 0 0 #5ff0a000,0 0 8px #5ff0a0}}
+.tile.active .badge{background:#5ff0a0}
+.tile.active{border-color:#5ff0a066}
+
 
 /* ---------- Pillars ---------- */
 .pillars-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -478,11 +485,12 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
         <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M7 57V23l25-15 25 15v34ZM16 57V33h32v24M26 33v24m12-24v24M16 45h32"/></svg></span>
         <h3>Laboratory Directory</h3><p>Jejaring laboratorium anggota</p><span class="status mono">COMING SOON</span>
       </button>
-      <button class="tile" data-name="Digital Laboratory Tools" data-desc="Kalkulator, simulator, dan alat bantu digital laboratorium." style="--accent:var(--blue)" type="button">
+      <a class="tile live active" href="https://planettitanlabshu.github.io/laboratory-calculator/" style="--accent:var(--blue)">
+        <span class="badge mono">LIVE</span>
         <span class="num mono">08</span>
         <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M24 5h16m-13 0v20L10 51q-4 8 6 8h32q10 0 6-8L37 25V5M18 39h28"/><circle cx="30" cy="48" r="3"/><circle cx="39" cy="54" r="2"/></svg></span>
-        <h3>Digital Laboratory Tools</h3><p>Kalkulator dan simulator</p><span class="status mono">COMING SOON</span>
-      </button>
+        <h3>Digital Laboratory Tools</h3><p>Kalkulator dan simulator</p><span class="status status-active mono">ACTIVE ↗</span>
+      </a>
       <button class="tile" data-name="Gallery &amp; News" data-desc="Berita, dokumentasi kegiatan, dan cerita dari laboratorium." style="--accent:var(--green)" type="button">
         <span class="num mono">09</span>
         <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><rect height="44" rx="5" width="54" x="5" y="10"/><circle cx="43" cy="23" r="6"/><path d="m8 49 17-20 13 14 8-8 10 14"/></svg></span>
