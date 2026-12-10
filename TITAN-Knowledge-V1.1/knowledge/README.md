@@ -1,0 +1,2 @@
+# TITAN Knowledge V1.1
+Buka index.html dengan folder assets di lokasi yang sama. Untuk GitHub Pages, unggah folder knowledge ke root branch main. Setelah deployment, uji /knowledge/ lalu hubungkan kartu Knowledge di homepage secara terpisah. Logo berasal dari paket About TITAN V2. Animasi SVG/CSS lokal; tombol pause dan preferensi reduced motion tersedia. Konten ilustratif, bukan SOP atau data aktual. Validasi teknis dan otorisasi publikasi masih diperlukan. Untuk pemeliharaan, edit index.html dan pertahankan assets/logo.webp.
