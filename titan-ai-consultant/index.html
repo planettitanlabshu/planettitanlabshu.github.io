@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030712">
+  <meta name="description" content="TITAN AI Consultant — The Future of Laboratory Intelligence. Pusat konsultasi teknis laboratorium Oil &amp; Gas, bagian dari Official Digital Hub CoP Planet TITAN Laboratorium Subholding Upstream.">
+  <title>TITAN AI Consultant | The Future of Laboratory Intelligence</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/titan.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Background layers -->
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="TITAN AI Consultant — kembali ke atas">
+        <span class="logo-wrap logo-wrap--sm">
+          <img class="logo-img" data-logo src="logo.png" alt="" width="40" height="40">
+          <span class="logo-fallback" aria-hidden="true">T</span>
+        </span>
+        <span class="brand__text">
+          <strong>TITAN AI CONSULTANT</strong>
+          <small>CoP PLANET TITAN · LABORATORIUM SHU</small>
+        </span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Buka menu</span><span></span><span></span><span></span>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Navigasi utama">
+        <a href="#expertise">Expertise</a>
+        <a href="#command-center">Command Center</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#governance">Governance</a>
+        <a class="nav__home" href="https://planettitanlabshu.github.io/">TITAN Homepage ↗</a>
+        <button class="motion-toggle" type="button" aria-pressed="false" title="Jeda / lanjutkan animasi">
+          <span class="motion-toggle__icon" aria-hidden="true"></span><span class="motion-toggle__label">Jeda animasi</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy" data-depth="0.15">
+        <p class="eyebrow"><span class="dot dot--live"></span> OFFICIAL DIGITAL HUB · CoP PLANET TITAN</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="glitch" data-text="TITAN AI">TITAN AI</span>
+          <span class="hero__title-2">CONSULTANT</span>
+        </h1>
+        <p class="hero__subtitle">The Future of Laboratory Intelligence</p>
+        <p class="hero__tagline"><em>Intelligence. Knowledge. Collaboration. Excellence.</em></p>
+        <p class="hero__desc">Pusat konsultasi teknis laboratorium yang dirancang untuk mendukung pengembangan kompetensi, pemecahan permasalahan, standardisasi, dan kolaborasi laboratorium Oil &amp; Gas melalui teknologi kecerdasan buatan.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#command-center"><span>Start Consultation</span><i aria-hidden="true">→</i></a>
+          <a class="btn btn--ghost" href="#expertise"><span>Explore Expertise</span></a>
+          <a class="btn btn--link" href="https://planettitanlabshu.github.io/"><span>← Back to TITAN Homepage</span></a>
+        </div>
+        <p class="hero__status"><span class="badge badge--dev">PROTOTYPE · PHASE 01</span> AI Integration — Coming Soon</p>
+      </div>
+
+      <div class="hero__stage" aria-hidden="true">
+        <div class="core" data-depth="0.4">
+          <svg class="core__svg" viewBox="0 0 600 600">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7dd3fc" stop-opacity=".55"/>
+                <stop offset="35%" stop-color="#1d4ed8" stop-opacity=".25"/>
+                <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ringRGB" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff3b5c"/><stop offset=".5" stop-color="#22ff9a"/><stop offset="1" stop-color="#3d8bff"/>
+              </linearGradient>
+              <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+            </defs>
+            <circle cx="300" cy="300" r="290" fill="url(#coreGlow)"/>
+            <!-- connection beams -->
+            <g class="beams">
+              <path d="M300 300 L40 120" /><path d="M300 300 L560 110" /><path d="M300 300 L30 470" />
+              <path d="M300 300 L575 480" /><path d="M300 300 L300 10" /><path d="M300 300 L300 590" />
+            </g>
+            <!-- rings -->
+            <g class="ring ring--a"><circle cx="300" cy="300" r="250" /></g>
+            <g class="ring ring--b"><circle cx="300" cy="300" r="212" /></g>
+            <g class="ring ring--c"><circle cx="300" cy="300" r="176" stroke="url(#ringRGB)"/></g>
+            <g class="ring ring--d"><circle cx="300" cy="300" r="142" /></g>
+            <g class="ring-ticks">
+              <circle cx="300" cy="300" r="232" />
+            </g>
+            <!-- orbiting molecules -->
+            <g class="orbit orbit--1">
+              <g transform="translate(300 50)">
+                <line x1="0" y1="0" x2="22" y2="14"/><line x1="0" y1="0" x2="-22" y2="14"/><line x1="0" y1="0" x2="0" y2="-24"/>
+                <circle r="9" class="atom atom--c"/><circle cx="22" cy="14" r="6" class="atom atom--h"/><circle cx="-22" cy="14" r="6" class="atom atom--h"/><circle cy="-24" r="6" class="atom atom--o"/>
+              </g>
+            </g>
+            <g class="orbit orbit--2">
+              <g transform="translate(512 300)">
+                <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" class="ring-hex"/>
+                <circle cx="0" cy="-20" r="4" class="atom atom--c"/><circle cx="17" cy="10" r="4" class="atom atom--c"/><circle cx="-17" cy="10" r="4" class="atom atom--c"/>
+                <circle cx="17" cy="-10" r="4" class="atom atom--h"/><circle cx="0" cy="20" r="4" class="atom atom--o"/><circle cx="-17" cy="-10" r="4" class="atom atom--h"/>
+              </g>
+            </g>
+            <g class="orbit orbit--3">
+              <g transform="translate(158 158)">
+                <line x1="-16" y1="0" x2="16" y2="0"/><circle cx="-16" r="7" class="atom atom--o"/><circle cx="16" r="7" class="atom atom--o"/><circle r="8" class="atom atom--c"/>
+              </g>
+            </g>
+            <!-- inner hex lattice -->
+            <g class="lattice">
+              <polygon points="300,178 406,239 406,361 300,422 194,361 194,239"/>
+              <polygon points="300,206 382,253 382,347 300,394 218,347 218,253"/>
+            </g>
+            <!-- inflow particles -->
+            <g class="inflow">
+              <circle r="3" class="p p--r"><animateMotion dur="3.2s" repeatCount="indefinite" path="M40 120 L300 300"/></circle>
+              <circle r="3" class="p p--g"><animateMotion dur="2.7s" repeatCount="indefinite" path="M560 110 L300 300"/></circle>
+              <circle r="3" class="p p--b"><animateMotion dur="3.6s" repeatCount="indefinite" path="M30 470 L300 300"/></circle>
+              <circle r="3" class="p p--c"><animateMotion dur="2.9s" repeatCount="indefinite" path="M575 480 L300 300"/></circle>
+              <circle r="2.5" class="p p--g"><animateMotion dur="2.2s" repeatCount="indefinite" path="M300 10 L300 300"/></circle>
+              <circle r="2.5" class="p p--r"><animateMotion dur="2.5s" repeatCount="indefinite" path="M300 590 L300 300"/></circle>
+            </g>
+          </svg>
+          <div class="core__logo">
+            <span class="logo-wrap logo-wrap--xl">
+              <img class="logo-img" data-logo src="logo.png" alt="Logo resmi CoP Planet TITAN" width="180" height="180">
+              <span class="logo-fallback" aria-hidden="true">TITAN</span>
+            </span>
+            <span class="core__pulse"></span>
+          </div>
+        </div>
+
+        <!-- Floating holographic panels -->
+        <div class="holo holo--chrom" data-depth="0.7">
+          <div class="holo__head"><span>GC · CHROMATOGRAM</span><span class="dot dot--live"></span></div>
+          <svg viewBox="0 0 240 90" class="chrom">
+            <path class="chrom__grid" d="M0 80 H240 M0 55 H240 M0 30 H240 M40 0 V90 M100 0 V90 M160 0 V90 M220 0 V90"/>
+            <path class="chrom__line" d="M0 80 L18 79 L24 60 L28 79 L50 80 L58 22 L64 79 L88 79 L94 50 L99 79 L120 80 L128 8 L136 79 L160 79 L166 62 L171 79 L190 80 L197 38 L204 79 L240 80"/>
+            <line class="chrom__scan" x1="0" y1="0" x2="0" y2="90"/>
+          </svg>
+          <div class="holo__foot"><span>C1</span><span>C2</span><span>C3</span><span>iC4</span><span>nC4</span><span>C5+</span></div>
+        </div>
+        <div class="holo holo--wave" data-depth="0.9">
+          <div class="holo__head"><span>SIGNAL · FID</span><span class="mono">LIVE&nbsp;FEED&nbsp;(VISUAL)</span></div>
+          <svg viewBox="0 0 200 50" class="wave"><path d="M0 25 Q12.5 5 25 25 T50 25 T75 25 T100 25 T125 25 T150 25 T175 25 T200 25 T225 25 T250 25"/></svg>
+        </div>
+        <div class="holo holo--modules" data-depth="0.55">
+          <div class="holo__head"><span>KNOWLEDGE MODULES</span></div>
+          <ul class="mod-list">
+            <li><i style="--c:#3d8bff"></i>ISO/IEC 17025</li>
+            <li><i style="--c:#22ff9a"></i>PROD. CHEMISTRY</li>
+            <li><i style="--c:#ff3b5c"></i>LAB HSSE</li>
+            <li><i style="--c:#a78bfa"></i>QA / QC</li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#expertise" aria-label="Gulir ke Laboratory Expertise Center"><span></span>SCROLL</a>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>ISO/IEC 17025</span><span>PRODUCTION CHEMISTRY</span><span>ANALYTICAL METHODS</span><span>LABORATORY HSSE</span><span>GAS CHROMATOGRAPHY</span><span>METHOD VALIDATION</span><span>MEASUREMENT UNCERTAINTY</span><span>CONTROL CHART</span><span>LABORATORY KPI</span><span>CONTINUOUS IMPROVEMENT</span>
+        <span>ISO/IEC 17025</span><span>PRODUCTION CHEMISTRY</span><span>ANALYTICAL METHODS</span><span>LABORATORY HSSE</span><span>GAS CHROMATOGRAPHY</span><span>METHOD VALIDATION</span><span>MEASUREMENT UNCERTAINTY</span><span>CONTROL CHART</span><span>LABORATORY KPI</span><span>CONTINUOUS IMPROVEMENT</span>
+      </div>
+    </div>
+
+    <!-- ============================== EXPERTISE ============================== -->
+    <section class="section" id="expertise" aria-labelledby="expertise-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">LABORATORY EXPERTISE CENTER</p>
+        <h2 id="expertise-title">Delapan Bidang Konsultasi</h2>
+        <p class="section__lead">Setiap bidang dirancang sebagai modul pengetahuan yang kelak terhubung dengan knowledge base terverifikasi dan pakar CoP Planet TITAN.</p>
+      </header>
+
+      <div class="bento">
+        <!-- 01 ISO -->
+        <article class="xcard xcard--wide reveal" data-domain="iso" style="--accent:#3d8bff">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 160 120" class="vis vis-iso">
+              <g class="seal"><circle cx="80" cy="60" r="44"/><circle cx="80" cy="60" r="36" class="seal__in"/></g>
+              <g class="seal-ticks"><circle cx="80" cy="60" r="52"/></g>
+              <path class="check" d="M64 61 L76 72 L98 48"/>
+                          </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">01</span>
+            <h3>ISO/IEC 17025</h3>
+            <p>Pendampingan pemahaman persyaratan kompetensi laboratorium pengujian dan kalibrasi, dari interpretasi klausul hingga penutupan temuan.</p>
+            <ul class="chips"><li>Interpretasi klausul</li><li>Audit internal</li><li>Ketidaksesuaian</li><li>Tindakan korektif</li><li>Sistem manajemen laboratorium</li></ul>
+            <button class="btn btn--card" type="button" data-explore="iso">Explore Expertise</button>
+          </div>
+        </article>
+
+        <!-- 02 Production Chemistry -->
+        <article class="xcard xcard--tall reveal" data-domain="chem" style="--accent:#22ff9a">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 120 150" class="vis vis-chem">
+              <path class="bottle" d="M44 10 H76 V30 L92 50 V138 H28 V50 L44 30 Z"/>
+              <rect class="oil" x="30" y="56" width="60" height="34"/>
+              <rect class="water" x="30" y="90" width="60" height="46"/>
+              <line class="iface" x1="30" y1="90" x2="90" y2="90"/>
+              <circle class="drop d1" cx="44" cy="126" r="3"/><circle class="drop d2" cx="60" cy="130" r="4"/><circle class="drop d3" cx="74" cy="124" r="2.5"/><circle class="drop d4" cx="52" cy="118" r="2"/><circle class="drop d5" cx="80" cy="132" r="3"/>
+            </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">02</span>
+            <h3>Production Chemistry</h3>
+            <p>Kimia produksi untuk menjaga kualitas crude oil dan air terproduksi — dari pemisahan emulsi hingga pengendalian scale dan korosi.</p>
+            <ul class="chips"><li>Demulsifier</li><li>Emulsion</li><li>Scale</li><li>Corrosion</li><li>Water treatment</li><li>Crude oil treatment</li></ul>
+            <button class="btn btn--card" type="button" data-explore="chem">Explore Expertise</button>
+          </div>
+        </article>
+
+        <!-- 03 Analytical Methods -->
+        <article class="xcard reveal" data-domain="method" style="--accent:#22d3ee">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 160 110" class="vis vis-method">
+              <g class="spec">
+                <rect x="14" y="70" width="10" height="30"/><rect x="30" y="50" width="10" height="50"/><rect x="46" y="62" width="10" height="38"/>
+                <rect x="62" y="30" width="10" height="70"/><rect x="78" y="56" width="10" height="44"/><rect x="94" y="40" width="10" height="60"/>
+                <rect x="110" y="66" width="10" height="34"/><rect x="126" y="48" width="10" height="52"/>
+              </g>
+              <text x="14" y="18" class="tag">ASTM</text><text x="62" y="18" class="tag">API</text><text x="104" y="18" class="tag">GPA</text>
+            </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">03</span>
+            <h3>Analytical Methods</h3>
+            <p>Pemahaman metode uji standar industri dan langkah verifikasi sebelum metode diterapkan di laboratorium.</p>
+            <ul class="chips"><li>ASTM</li><li>API</li><li>GPA</li><li>Metode pengujian</li><li>Verifikasi metode</li></ul>
+            <button class="btn btn--card" type="button" data-explore="method">Explore Expertise</button>
+          </div>
+        </article>
+
+        <!-- 04 HSSE -->
+        <article class="xcard reveal" data-domain="hsse" style="--accent:#ff3b5c">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 160 120" class="vis vis-hsse">
+              <circle cx="80" cy="60" r="50" class="radar"/><circle cx="80" cy="60" r="32" class="radar"/>
+              <g class="sweep"><path d="M80 60 L80 10 A50 50 0 0 1 123 35 Z"/></g>
+              <path class="shield" d="M80 28 L104 38 V60 C104 76 92 86 80 92 C68 86 56 76 56 60 V38 Z"/>
+              <path class="bolt" d="M82 44 L72 62 H82 L76 78 L90 56 H80 Z"/>
+            </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">04</span>
+            <h3>Laboratory HSSE</h3>
+            <p>Keselamatan bahan kimia, penilaian risiko, dan pengelolaan limbah untuk laboratorium yang aman dan patuh.</p>
+            <ul class="chips"><li>Chemical safety</li><li>Risk assessment</li><li>Laboratory safety</li><li>Waste management</li></ul>
+            <button class="btn btn--card" type="button" data-explore="hsse">Explore Expertise</button>
+          </div>
+        </article>
+
+        <!-- 05 Troubleshooting -->
+        <article class="xcard xcard--wide reveal" data-domain="trouble" style="--accent:#ffb020">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 200 110" class="vis vis-trouble">
+              <path class="base" d="M0 92 H200"/>
+              <path class="trace" d="M0 92 L20 91 L28 50 L34 91 L60 90 L70 20 L78 90 L104 89 L110 60 L116 90 L140 88 L150 34 L158 90 L200 92"/>
+              <g class="lens"><circle cx="0" cy="0" r="16"/><line x1="11" y1="11" x2="24" y2="24"/></g>
+            </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">05</span>
+            <h3>Laboratory Troubleshooting</h3>
+            <p>Pendekatan sistematis untuk menelusuri masalah instrumen dan analitik, termasuk performa gas chromatography.</p>
+            <ul class="chips"><li>Gas chromatography</li><li>Instrument performance</li><li>Analytical problems</li><li>Equipment troubleshooting</li></ul>
+            <button class="btn btn--card" type="button" data-explore="trouble">Explore Expertise</button>
+          </div>
+        </article>
+
+        <!-- 06 QAQC -->
+        <article class="xcard reveal" data-domain="qaqc" style="--accent:#a78bfa">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 160 110" class="vis vis-qaqc">
+              <line class="lim" x1="8" y1="20" x2="152" y2="20"/><line class="mean" x1="8" y1="55" x2="152" y2="55"/><line class="lim" x1="8" y1="90" x2="152" y2="90"/>
+              <text x="152" y="16" text-anchor="end">UCL</text><text x="152" y="102" text-anchor="end">LCL</text>
+              <polyline class="series" points="14,58 32,44 50,62 68,50 86,66 104,46 122,60 140,52"/>
+              <g class="pts"><circle cx="14" cy="58" r="3"/><circle cx="32" cy="44" r="3"/><circle cx="50" cy="62" r="3"/><circle cx="68" cy="50" r="3"/><circle cx="86" cy="66" r="3"/><circle cx="104" cy="46" r="3"/><circle cx="122" cy="60" r="3"/><circle cx="140" cy="52" r="3"/></g>
+            </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">06</span>
+            <h3>Quality Assurance &amp; Quality Control</h3>
+            <p>Menjamin keabsahan hasil uji melalui validasi, estimasi ketidakpastian, dan pemantauan statistik.</p>
+            <ul class="chips"><li>Method validation</li><li>Measurement uncertainty</li><li>Control chart</li><li>Proficiency testing</li><li>Quality control</li></ul>
+            <button class="btn btn--card" type="button" data-explore="qaqc">Explore Expertise</button>
+          </div>
+        </article>
+
+        <!-- 07 Calculation -->
+        <article class="xcard reveal" data-domain="calc" style="--accent:#38bdf8">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 160 110" class="vis vis-calc">
+              <g class="gauge"><path d="M30 86 A50 50 0 0 1 130 86"/></g>
+              <g class="needle"><line x1="80" y1="86" x2="80" y2="44"/><circle cx="80" cy="86" r="5"/></g>
+              <text x="22" y="22" class="sym s1">Σ</text><text x="122" y="24" class="sym s2">±</text><text x="70" y="22" class="sym s3">∂</text>
+              <text x="80" y="106" text-anchor="middle" class="unit">mg/L ⇄ ppm</text>
+            </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">07</span>
+            <h3>Laboratory Calculation</h3>
+            <p>Perhitungan kimia, analitik, statistik, dan konversi satuan — terhubung dengan <a href="https://planettitanlabshu.github.io/laboratory-calculator/">Laboratory Calculator</a> Planet TITAN.</p>
+            <ul class="chips"><li>Chemical calculation</li><li>Unit conversion</li><li>Analytical calculation</li><li>Statistical calculation</li></ul>
+            <button class="btn btn--card" type="button" data-explore="calc">Explore Expertise</button>
+          </div>
+        </article>
+
+        <!-- 08 Management -->
+        <article class="xcard xcard--wide reveal" data-domain="mgmt" style="--accent:#f472b6">
+          <div class="xcard__visual">
+            <svg viewBox="0 0 200 110" class="vis vis-mgmt">
+              <g class="bars"><rect x="20" y="70" width="18" height="30"/><rect x="46" y="56" width="18" height="44"/><rect x="72" y="44" width="18" height="56"/><rect x="98" y="30" width="18" height="70"/></g>
+              <path class="trend" d="M22 66 L54 50 L82 38 L110 22"/>
+              <g class="gear" transform="translate(160 55)"><path d="M-6 -26 h12 l2 7 6 3 6 -4 9 9 -4 6 3 6 7 2 v12 l-7 2 -3 6 4 6 -9 9 -6 -4 -6 3 -2 7 h-12 l-2 -7 -6 -3 -6 4 -9 -9 4 -6 -3 -6 -7 -2 v-12 l7 -2 3 -6 -4 -6 9 -9 6 4 6 -3 z"/><circle r="9"/></g>
+            </svg>
+          </div>
+          <div class="xcard__body">
+            <span class="xcard__num">08</span>
+            <h3>Laboratory Management</h3>
+            <p>Mengelola laboratorium sebagai unit bernilai bisnis: kinerja, kompetensi personel, aset, dan budaya perbaikan berkelanjutan.</p>
+            <ul class="chips"><li>Laboratory KPI</li><li>Competency development</li><li>Asset management</li><li>Continuous improvement</li><li>Operational excellence</li></ul>
+            <button class="btn btn--card" type="button" data-explore="mgmt">Explore Expertise</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== COMMAND CENTER ============================== -->
+    <section class="section section--cc" id="command-center" aria-labelledby="cc-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">AI CONSULTATION COMMAND CENTER</p>
+        <h2 id="cc-title">Pusat Kendali Konsultasi</h2>
+        <p class="section__lead">Simulasi antarmuka konsultasi. <strong class="txt-warn">Mode DEMO</strong> — belum terhubung ke mesin AI dan tidak menghasilkan jawaban teknis.</p>
+      </header>
+
+      <div class="cc reveal">
+        <!-- LEFT -->
+        <aside class="cc__panel cc__left" aria-label="Navigasi konsultasi">
+          <div class="cc__brand">
+            <span class="logo-wrap logo-wrap--md">
+              <img class="logo-img" data-logo src="logo.png" alt="Logo CoP Planet TITAN" width="56" height="56">
+              <span class="logo-fallback" aria-hidden="true">T</span>
+            </span>
+            <div><strong>TITAN AI</strong><small>Consultant Console</small></div>
+          </div>
+          <button class="btn btn--primary btn--block" type="button" id="cc-new"><span>+ New Consultation</span></button>
+
+          <div class="cc__block">
+            <label class="cc__label" for="cc-domain">Bidang Konsultasi</label>
+            <select id="cc-domain" class="cc__select">
+              <option value="auto">Deteksi otomatis (DEMO)</option>
+            </select>
+          </div>
+
+          <div class="cc__block">
+            <h3 class="cc__label">Suggested Topics</h3>
+            <div class="topic-cloud" id="cc-topics"></div>
+          </div>
+
+          <div class="cc__block cc__block--grow">
+            <h3 class="cc__label">Consultation History <small>(sesi ini)</small></h3>
+            <ol class="history" id="cc-history"><li class="history__empty">Belum ada konsultasi pada sesi ini.</li></ol>
+          </div>
+        </aside>
+
+        <!-- CENTER -->
+        <div class="cc__panel cc__center">
+          <div class="cc__topbar">
+            <span class="dot dot--live"></span>
+            <span class="mono">CONSOLE · <span id="cc-domain-label">AUTO</span></span>
+            <span class="badge badge--demo">DEMO MODE</span>
+          </div>
+
+          <div class="chat" id="cc-chat" role="log" aria-live="polite" aria-label="Percakapan konsultasi">
+            <div class="msg msg--sys">
+              <div class="msg__avatar" aria-hidden="true"><span></span></div>
+              <div class="msg__bubble">
+                <p class="msg__title">Welcome to TITAN AI Consultant. Your future laboratory knowledge and technical advisory partner.</p>
+                <p class="msg__note">Antarmuka ini adalah prototipe. Kirim pertanyaan untuk melihat <strong>simulasi struktur jawaban</strong> (berlabel DEMO). Belum ada jawaban teknis yang dihasilkan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="processing" id="cc-processing" hidden>
+            <div class="processing__orb" aria-hidden="true"><i></i><i></i><i></i></div>
+            <ol class="processing__steps" id="cc-steps">
+              <li>Parsing pertanyaan</li><li>Memetakan bidang keahlian</li><li>Menyusun kerangka jawaban</li><li>Menyiapkan tampilan DEMO</li>
+            </ol>
+          </div>
+
+          <div class="samples" id="cc-samples" aria-label="Contoh pertanyaan"></div>
+
+          <form class="composer" id="cc-form" autocomplete="off">
+            <label class="sr-only" for="cc-input">Tulis pertanyaan konsultasi</label>
+            <textarea id="cc-input" rows="2" maxlength="1200" placeholder="Tulis pertanyaan teknis laboratorium Anda…"></textarea>
+            <div class="composer__actions">
+              <button class="btn btn--ghost btn--sm" type="button" id="cc-clear">Clear Consultation</button>
+              <button class="btn btn--primary btn--sm" type="submit" id="cc-send"><span>Send</span><i aria-hidden="true">➤</i></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT -->
+        <aside class="cc__panel cc__right" aria-label="Informasi pendukung">
+          <details class="info" open>
+            <summary>Knowledge Base</summary>
+            <ul class="kb-list">
+              <li><span>Laboratory Standards</span><em>Planned</em></li>
+              <li><span>Production Chemistry</span><em>Planned</em></li>
+              <li><span>Analytical Methods</span><em>Planned</em></li>
+              <li><span>HSSE &amp; QA/QC</span><em>Planned</em></li>
+            </ul>
+          </details>
+          <details class="info" open>
+            <summary>Reference Sources</summary>
+            <p class="info__empty">Belum ada sumber yang terhubung. Referensi hanya akan ditampilkan dari dokumen yang terverifikasi dan sah digunakan.</p>
+          </details>
+          <details class="info">
+            <summary>Technical Advisory</summary>
+            <p>Setiap rekomendasi teknis di masa depan wajib diverifikasi terhadap standar yang berlaku, prosedur resmi perusahaan, dan personel laboratorium yang kompeten.</p>
+          </details>
+          <details class="info" open>
+            <summary>Consultation Summary</summary>
+            <dl class="summary" id="cc-summary">
+              <div><dt>Status</dt><dd>Menunggu pertanyaan</dd></div>
+              <div><dt>Bidang</dt><dd>—</dd></div>
+              <div><dt>Pertanyaan sesi ini</dt><dd>0</dd></div>
+            </dl>
+          </details>
+          <details class="info" open>
+            <summary>System Development Status</summary>
+            <ol class="mini-road" id="cc-miniroad"></ol>
+            <p class="coming"><span class="dot dot--warn"></span> AI Integration — Coming Soon</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== ECOSYSTEM ============================== -->
+    <section class="section" id="ecosystem" aria-labelledby="eco-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">KNOWLEDGE ECOSYSTEM</p>
+        <h2 id="eco-title">Satu Ekosistem, Banyak Laboratorium</h2>
+        <p class="section__lead">TITAN AI Consultant sebagai pusat integrasi pengetahuan dan kolaborasi antarlaboratorium Planet TITAN. Pilih sebuah node untuk melihat perannya.</p>
+      </header>
+      <div class="eco reveal">
+        <div class="eco__stage">
+          <svg class="eco__svg" id="eco-svg" viewBox="-90 0 980 640" role="group" aria-label="Peta jaringan pengetahuan TITAN AI Consultant"></svg>
+        </div>
+        <aside class="eco__info" id="eco-info" aria-live="polite">
+          <p class="eyebrow">NODE</p>
+          <h3>TITAN AI Consultant</h3>
+          <p>Pusat yang menghubungkan standar, metode, kimia produksi, keselamatan, mutu, perhitungan, dan manajemen laboratorium dalam satu ekosistem pengetahuan.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== ROADMAP ============================== -->
+    <section class="section" id="roadmap" aria-labelledby="road-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">SYSTEM DEVELOPMENT STATUS</p>
+        <h2 id="road-title">Roadmap Pengembangan</h2>
+        <p class="section__lead">Phase 01 sedang dikembangkan. <strong class="txt-warn">AI Integration — Coming Soon.</strong></p>
+      </header>
+      <div class="road reveal">
+        <div class="road__rail" aria-hidden="true"><span></span></div>
+        <div class="road__list" id="road-list" role="tablist" aria-label="Tahapan pengembangan"></div>
+        <div class="road__panel" id="road-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================== GOVERNANCE ============================== -->
+    <section class="section" id="governance" aria-labelledby="gov-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">TECHNICAL GOVERNANCE</p>
+        <h2 id="gov-title">Prinsip Pengembangan</h2>
+      </header>
+      <ul class="gov">
+        <li class="gov__item reveal" style="--accent:#3d8bff"><span class="gov__ico" aria-hidden="true">◎</span><h3>Technical Accuracy</h3><p>Ketepatan teknis menjadi syarat utama setiap keluaran.</p></li>
+        <li class="gov__item reveal" style="--accent:#22ff9a"><span class="gov__ico" aria-hidden="true">✓</span><h3>Verified Knowledge</h3><p>Hanya pengetahuan yang telah diverifikasi yang masuk ke knowledge base.</p></li>
+        <li class="gov__item reveal" style="--accent:#ff3b5c"><span class="gov__ico" aria-hidden="true">⛨</span><h3>Data Confidentiality</h3><p>Dokumen rahasia dan standar berlisensi tidak disimpan di repository publik.</p></li>
+        <li class="gov__item reveal" style="--accent:#22d3ee"><span class="gov__ico" aria-hidden="true">⚇</span><h3>Human Expert Validation</h3><p>Pakar laboratorium tetap menjadi penentu akhir setiap rekomendasi.</p></li>
+        <li class="gov__item reveal" style="--accent:#a78bfa"><span class="gov__ico" aria-hidden="true">◈</span><h3>Responsible AI</h3><p>Transparan tentang kemampuan dan batasan sistem.</p></li>
+        <li class="gov__item reveal" style="--accent:#ffb020"><span class="gov__ico" aria-hidden="true">↻</span><h3>Continuous Improvement</h3><p>Dikembangkan bertahap berdasarkan umpan balik pengguna laboratorium.</p></li>
+      </ul>
+      <div class="disclaimer reveal" role="note">
+        <span class="disclaimer__tag">DISCLAIMER</span>
+        <p>TITAN AI Consultant is currently under development. This interface is a prototype and does not yet provide live AI-generated technical consultation. All future technical recommendations must be verified against applicable standards, authorized procedures, and competent laboratory personnel.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="logo-wrap logo-wrap--md">
+          <img class="logo-img" data-logo src="logo.png" alt="Logo CoP Planet TITAN" width="56" height="56">
+          <span class="logo-fallback" aria-hidden="true">T</span>
+        </span>
+        <div><strong>TITAN AI CONSULTANT</strong><small>Official Digital Hub · CoP Planet TITAN Laboratorium SHU</small></div>
+      </div>
+      <nav class="footer__links" aria-label="Tautan footer">
+        <a href="https://planettitanlabshu.github.io/">TITAN Homepage</a>
+        <a href="https://planettitanlabshu.github.io/laboratory-calculator/">Laboratory Calculator</a>
+        <a href="#command-center">Command Center</a>
+        <a href="#governance">Governance</a>
+      </nav>
+      <p class="footer__note">ONE UNIVERSE · MANY LABORATORIES — Prototype Phase 01</p>
+    </div>
+  </footer>
+
+  <!-- ============================== MODAL ============================== -->
+  <div class="modal" id="x-modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="x-modal-title" tabindex="-1">
+      <button class="modal__close" type="button" data-close aria-label="Tutup">×</button>
+      <p class="eyebrow" id="x-modal-code">EXPERTISE</p>
+      <h3 id="x-modal-title">—</h3>
+      <p id="x-modal-desc"></p>
+      <h4>Cakupan Topik</h4>
+      <ul class="chips chips--lg" id="x-modal-topics"></ul>
+      <p class="modal__note">Status modul pengetahuan: <strong>Planned</strong> (Phase 02 — Knowledge Base Development).</p>
+      <div class="modal__actions">
+        <button class="btn btn--primary" type="button" id="x-modal-consult"><span>Konsultasikan bidang ini</span><i aria-hidden="true">→</i></button>
+        <button class="btn btn--ghost" type="button" data-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/visuals.js"></script>
+  <script src="assets/js/consultant.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
