@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITAN Knowledge Center — CoP Planet TITAN</title>
+  <meta name="description" content="TITAN Knowledge Center: a collaborative digital knowledge ecosystem for laboratory competence, technical excellence and knowledge sharing across Pertamina Upstream Laboratories.">
+  <meta name="theme-color" content="#050b1a">
+  <meta property="og:title" content="TITAN Knowledge Center">
+  <meta property="og:description" content="Connecting Knowledge. Empowering Laboratories.">
+  <meta property="og:image" content="knowledge-center.png">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/titan-knowledge.css">
+</head>
+<body class="is-loading">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TITAN Knowledge Center — back to top">
+        <span class="brand-logo">
+          <img src="logo.png" alt="CoP Planet TITAN logo" width="44" height="44"
+               onerror="this.parentNode.classList.add('is-fallback')">
+          <svg class="brand-fallback" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="11" fill="url(#bfg)"/>
+            <ellipse cx="24" cy="24" rx="21" ry="7" fill="none" stroke="#e5383b" stroke-width="2" transform="rotate(-24 24 24)"/>
+            <circle cx="43" cy="16" r="2.6" fill="#34d399"/>
+            <defs><radialGradient id="bfg" cx=".35" cy=".35"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>TITAN</strong>
+          <small>Knowledge Center</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#explore">Explore</a>
+        <a href="#featured">Featured</a>
+        <a href="#latest">Latest</a>
+        <a href="#library">Library</a>
+        <a href="#governance">Governance</a>
+        <a class="nav-home js-transition" href="https://planettitanlabshu.github.io/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Planet TITAN
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-banner" src="knowledge-center.png" alt="" fetchpriority="high"
+             onerror="this.remove()">
+        <canvas id="hero-canvas"></canvas>
+        <svg class="hero-orbits" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="orbitA" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".75"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+            <linearGradient id="orbitB" x1="0" x2="1"><stop offset="0" stop-color="#e5383b" stop-opacity="0"/><stop offset=".5" stop-color="#e5383b" stop-opacity=".6"/><stop offset="1" stop-color="#e5383b" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g class="orbit orbit-1"><ellipse cx="400" cy="400" rx="330" ry="120" fill="none" stroke="url(#orbitA)" stroke-width="1.2"/><circle cx="730" cy="400" r="4" fill="#22d3ee"/></g>
+          <g class="orbit orbit-2"><ellipse cx="400" cy="400" rx="260" ry="90" fill="none" stroke="url(#orbitB)" stroke-width="1"/><circle cx="140" cy="400" r="3.5" fill="#e5383b"/></g>
+          <g class="orbit orbit-3"><ellipse cx="400" cy="400" rx="370" ry="160" fill="none" stroke="rgba(52,211,153,.28)" stroke-width="1" stroke-dasharray="2 10"/><circle cx="400" cy="240" r="3" fill="#34d399"/></g>
+        </svg>
+        <div class="hero-sweep"></div>
+        <div class="hero-shade"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow reveal"><span class="pulse-dot"></span> Official Digital Hub · CoP Planet TITAN Laboratorium SHU</p>
+        <h1 id="hero-title" class="hero-title reveal">
+          <span class="t-line">TITAN</span>
+          <span class="t-line t-accent">KNOWLEDGE CENTER</span>
+        </h1>
+        <p class="hero-tagline reveal">Connecting Knowledge. Empowering Laboratories.</p>
+        <p class="hero-desc reveal">A collaborative digital knowledge ecosystem designed to advance laboratory competence, technical excellence, innovation, and knowledge sharing across Pertamina Upstream Laboratories.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#explore">
+            Explore Knowledge
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-glass" href="#library">Browse Resources</a>
+          <a class="btn btn-ghost js-transition" href="https://planettitanlabshu.github.io/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back to Homepage
+          </a>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#explore" aria-label="Scroll to Explore">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ FIVE MAIN MENUS ============ -->
+    <section class="section" id="explore" aria-labelledby="explore-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Knowledge Pillars</p>
+          <h2 id="explore-title">Explore the Knowledge Center</h2>
+          <p class="section-lead">Five pillars of technical knowledge, curated for laboratory personnel across Pertamina Upstream. Select a pillar to open its resources in the library.</p>
+        </header>
+
+        <div class="pillar-grid" id="pillar-grid">
+          <!-- Rendered from TITAN_SECTIONS in resources.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED KNOWLEDGE ============ -->
+    <section class="section section-featured" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Featured Knowledge</p>
+          <h2 id="featured-title">Competency Development Priority</h2>
+        </header>
+        <div id="featured-slot" class="featured reveal">
+          <!-- Rendered from resources.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LATEST RESOURCES ============ -->
+    <section class="section" id="latest" aria-labelledby="latest-title">
+      <div class="container">
+        <header class="section-head section-head-row reveal">
+          <div>
+            <p class="kicker">Latest Resources</p>
+            <h2 id="latest-title">Recently Added</h2>
+          </div>
+          <a class="link-arrow" href="#library">View full library →</a>
+        </header>
+        <div class="resource-grid" id="latest-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ LIBRARY: SEARCH + FILTER ============ -->
+    <section class="section section-library" id="library" aria-labelledby="library-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Resource Library</p>
+          <h2 id="library-title">Search &amp; Filter Knowledge</h2>
+          <p class="section-lead">Filter by the five Operational Excellence fields of CoP Planet TITAN, or search across titles, keywords, categories, document types and descriptions.</p>
+        </header>
+
+        <div class="library-tools glass reveal">
+          <label class="search" for="search-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="sr-only">Search resources</span>
+            <input id="search-input" type="search" autocomplete="off"
+                   placeholder="Search knowledge, standards, modules and publications...">
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </label>
+
+          <div class="filter-row" role="group" aria-label="Filter by Operational Excellence category" id="category-filters">
+            <!-- Rendered from TITAN_CATEGORIES -->
+          </div>
+
+          <div class="filter-meta">
+            <div class="active-pillar" id="active-pillar" hidden></div>
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+            <button class="btn-reset" id="reset-filters" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 15a7.5 7.5 0 0 0 12.9 2.4M18.5 9A7.5 7.5 0 0 0 5.6 6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Reset filters
+            </button>
+          </div>
+        </div>
+
+        <div class="resource-grid" id="library-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="52" cy="52" r="30" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/>
+            <path d="m74 74 22 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+            <path d="M40 46h24M40 58h14" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>No resources found</h3>
+          <p>Try a different keyword or category, or reset the filters to see all resources.</p>
+          <button class="btn btn-glass" type="button" data-action="reset">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GOVERNANCE ============ -->
+    <section class="section" id="governance" aria-labelledby="gov-title">
+      <div class="container">
+        <div class="governance glass reveal">
+          <div class="gov-intro">
+            <p class="kicker">Content Governance</p>
+            <h2 id="gov-title">Shared Responsibly</h2>
+            <p>This Knowledge Center is published from a public repository. Every resource is reviewed and approved for publication before it appears here.</p>
+          </div>
+          <ul class="gov-list">
+            <li><span class="gov-ico gi-red"></span><div><strong>Approved content only</strong><p>Only materials with publication approval are shared.</p></div></li>
+            <li><span class="gov-ico gi-blue"></span><div><strong>No confidential data</strong><p>Internal documents and sensitive operational data are never published.</p></div></li>
+            <li><span class="gov-ico gi-cyan"></span><div><strong>Respect for copyright</strong><p>Standards are referenced with links to official publishers — copies are not distributed.</p></div></li>
+            <li><span class="gov-ico gi-green"></span><div><strong>Knowledge, not training records</strong><p>A reference hub — no logins, exams, scores or personal data.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo brand-logo-lg">
+          <img src="logo.png" alt="CoP Planet TITAN logo" width="56" height="56" loading="lazy"
+               onerror="this.parentNode.classList.add('is-fallback')">
+          <svg class="brand-fallback" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="11" fill="url(#bfg2)"/>
+            <ellipse cx="24" cy="24" rx="21" ry="7" fill="none" stroke="#e5383b" stroke-width="2" transform="rotate(-24 24 24)"/>
+            <circle cx="43" cy="16" r="2.6" fill="#34d399"/>
+            <defs><radialGradient id="bfg2" cx=".35" cy=".35"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient></defs>
+          </svg>
+        </span>
+        <div>
+          <p class="footer-org">CoP Planet TITAN</p>
+          <p class="footer-sub">Laboratorium Subholding Upstream</p>
+        </div>
+      </div>
+
+      <div class="footer-mottos">
+        <p class="footer-tagline">Connecting Knowledge. Empowering Laboratories.</p>
+        <p class="footer-motto">One Pertamina. One Collaboration. One Excellence.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a class="js-transition" href="https://planettitanlabshu.github.io/">← Planet TITAN Homepage</a>
+        <a href="#explore">Knowledge Pillars</a>
+        <a href="#library">Resource Library</a>
+        <a href="#governance">Content Governance</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>TITAN Knowledge Center · Official Digital Hub of CoP Planet TITAN</p>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ DOCUMENT VIEWER MODAL ============ -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer-backdrop" data-close></div>
+    <div class="viewer-panel">
+      <header class="viewer-head">
+        <div>
+          <p class="viewer-kicker" id="viewer-kicker"></p>
+          <h3 id="viewer-title"></h3>
+        </div>
+        <div class="viewer-actions">
+          <a class="btn btn-small btn-glass" id="viewer-newtab" target="_blank" rel="noopener">Open in new tab</a>
+          <a class="btn btn-small btn-primary" id="viewer-download" download hidden>Download</a>
+          <button class="viewer-close" type="button" data-close aria-label="Close viewer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="viewer-body">
+        <iframe id="viewer-frame" title="Document viewer" loading="lazy"></iframe>
+        <p class="viewer-note">If the document does not display on your device, use <strong>Open in new tab</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">JavaScript is required to load the resource library. Please enable JavaScript in your browser.</div>
+  </noscript>
+
+  <script src="assets/js/resources.js"></script>
+  <script src="assets/js/visuals.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

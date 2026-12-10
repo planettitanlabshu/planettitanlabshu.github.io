@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITAN Knowledge Center Orientation — Learning Module</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#060d1f; --panel:rgba(14,27,61,.6); --line:rgba(148,178,255,.16); --text:#e8eefc; --soft:#b4c1de; --mute:#8796b8;
+          --red:#e5383b; --blue:#3b82f6; --cyan:#22d3ee; --green:#34d399; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family:"IBM Plex Sans",system-ui,sans-serif; color:var(--text); overflow:hidden;
+         background: radial-gradient(900px 500px at 80% 0%, rgba(59,130,246,.18), transparent 60%),
+                     radial-gradient(700px 500px at 0% 100%, rgba(34,211,238,.08), transparent 60%), var(--bg); }
+  h1,h2,h3 { font-family:"Sora",system-ui,sans-serif; margin:0; line-height:1.15; }
+  .top { position:fixed; inset:0 0 auto; display:flex; justify-content:space-between; align-items:center; padding:1rem 1.4rem; z-index:5; }
+  .top a { color:var(--soft); text-decoration:none; font-size:.9rem; padding:.45rem .8rem; border:1px solid var(--line); border-radius:999px; }
+  .top a:hover { color:var(--text); border-color:var(--cyan); }
+  .label { font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  .deck { height:100%; position:relative; }
+  .slide { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:5rem 1.5rem 6rem;
+           opacity:0; visibility:hidden; transform:translateX(30px); transition:opacity .5s ease, transform .5s ease, visibility .5s; }
+  .slide.active { opacity:1; visibility:visible; transform:none; }
+  .slide.prev { transform:translateX(-30px); }
+  .inner { width:min(980px,100%); max-height:100%; overflow:auto; }
+  .slide h1 { font-size:clamp(2rem,1.2rem + 4vw,4rem); font-weight:800; }
+  .slide h2 { font-size:clamp(1.6rem,1.1rem + 2vw,2.6rem); font-weight:700; margin:.6rem 0 1.4rem; }
+  .slide p { color:var(--soft); font-size:clamp(1rem,.95rem + .3vw,1.2rem); line-height:1.65; max-width:720px; }
+  .grad { background:linear-gradient(90deg,#e8eefc,#7dd3fc 45%,var(--cyan) 70%,#6ee7b7); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:1.2rem 1.2rem 1.1rem; }
+  .card h3 { font-size:1.05rem; margin-bottom:.4rem; }
+  .card p { font-size:.95rem; margin:0; }
+  .num { font-family:"JetBrains Mono",monospace; color:var(--mute); font-size:.8rem; display:block; margin-bottom:.6rem; }
+  .bar { height:3px; width:40px; border-radius:3px; margin-bottom:.8rem; }
+  .steps { list-style:none; padding:0; margin:1rem 0 0; counter-reset:s; display:grid; gap:.8rem; }
+  .steps li { counter-increment:s; display:flex; gap:1rem; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; }
+  .steps li::before { content:counter(s,decimal-leading-zero); font-family:"JetBrains Mono",monospace; color:var(--cyan); font-size:.9rem; padding-top:.1rem; }
+  .steps strong { display:block; }
+  .steps span { color:var(--soft); font-size:.95rem; }
+  .not { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem; }
+  .not span { font-size:.85rem; color:var(--mute); border:1px dashed var(--line); border-radius:999px; padding:.3rem .8rem; }
+  code { font-family:"JetBrains Mono",monospace; font-size:.9em; color:#7dd3fc; background:rgba(34,211,238,.08); padding:.1rem .4rem; border-radius:5px; }
+  .motto { margin-top:1.6rem; font-family:"JetBrains Mono",monospace; color:var(--green); letter-spacing:.02em; }
+  .controls { position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:.8rem; z-index:5;
+              background:rgba(6,13,31,.8); border:1px solid var(--line); border-radius:999px; padding:.4rem; backdrop-filter:blur(10px); }
+  .controls button { width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; font-size:1.1rem; }
+  .controls button:hover:not(:disabled) { border-color:var(--cyan); color:var(--cyan); }
+  .controls button:disabled { opacity:.35; cursor:default; }
+  .counter { font-family:"JetBrains Mono",monospace; font-size:.85rem; color:var(--soft); min-width:56px; text-align:center; }
+  .progress { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--red),var(--blue),var(--cyan),var(--green)); transition:width .4s ease; z-index:6; }
+  :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition:none; transform:none !important; } .progress { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top">
+  <span class="label">Learning Module · Orientation</span>
+  <a href="../../index.html">← Knowledge Center</a>
+</header>
+
+<main class="deck" id="deck" aria-live="polite">
+
+  <section class="slide" aria-label="Slide 1">
+    <div class="inner">
+      <p class="label">CoP Planet TITAN · Laboratorium SHU</p>
+      <h1 style="margin-top:1rem">TITAN <span class="grad">Knowledge Center</span></h1>
+      <p style="margin-top:1.2rem">An orientation to our digital knowledge hub: what it is, how to find resources, and how to share approved knowledge with fellow laboratories.</p>
+      <p class="motto">Connecting Knowledge. Empowering Laboratories.</p>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 2">
+    <div class="inner">
+      <p class="label">Purpose</p>
+      <h2>A knowledge and technical reference hub</h2>
+      <div class="grid">
+        <div class="card"><div class="bar" style="background:var(--cyan)"></div><h3>Competence</h3><p>Develop the capability of laboratory personnel.</p></div>
+        <div class="card"><div class="bar" style="background:var(--blue)"></div><h3>Standardisation</h3><p>Support consistent test methods across laboratories.</p></div>
+        <div class="card"><div class="bar" style="background:var(--green)"></div><h3>Collaboration</h3><p>Share technical experience between sites.</p></div>
+        <div class="card"><div class="bar" style="background:var(--red)"></div><h3>Excellence</h3><p>Drive continuous improvement and operational excellence.</p></div>
+      </div>
+      <div class="not" aria-label="Not included">
+        <span>Not an LMS</span><span>No quizzes or exams</span><span>No logins</span><span>No scores or leaderboards</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 3">
+    <div class="inner">
+      <p class="label">Five Knowledge Pillars</p>
+      <h2>Where knowledge is organised</h2>
+      <div class="grid">
+        <div class="card"><span class="num">01</span><h3>Learning Modules</h3><p>Interactive HTML presentations.</p></div>
+        <div class="card"><span class="num">02</span><h3>Standards &amp; References</h3><p>Reference information and official links.</p></div>
+        <div class="card"><span class="num">03</span><h3>Technical Knowledge</h3><p>Applied oil &amp; gas laboratory topics.</p></div>
+        <div class="card"><span class="num">04</span><h3>Best Practices &amp; Case Studies</h3><p>Troubleshooting, innovation, lessons learned.</p></div>
+        <div class="card"><span class="num">05</span><h3>Digital Publications</h3><p>Bulletins, articles, pocketbooks, handbooks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 4">
+    <div class="inner">
+      <p class="label">Finding Resources</p>
+      <h2>Search, filter, open</h2>
+      <ol class="steps">
+        <li><div><strong>Search</strong><span>Type a title, keyword, category or document type. Press <code>/</code> anywhere to jump to the search box.</span></div></li>
+        <li><div><strong>Filter by Operational Excellence field</strong><span>ISO/IEC 17025 · HSSE · Interlaboratory Collaboration · Laboratory Standards · Production Chemistry.</span></div></li>
+        <li><div><strong>Open a resource</strong><span>PDFs open in the built-in viewer, presentations open in the browser, and standards link to their official publishers.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 5">
+    <div class="inner">
+      <p class="label">Contributing Knowledge</p>
+      <h2>From draft to publication</h2>
+      <ol class="steps">
+        <li><div><strong>Prepare</strong><span>Create the material as a PDF or an HTML presentation. Remove confidential and sensitive operational data.</span></div></li>
+        <li><div><strong>Review &amp; approve</strong><span>Submit to the CoP Planet TITAN pillar lead for technical review and publication approval.</span></div></li>
+        <li><div><strong>Publish</strong><span>The administrator uploads the file to <code>/resources/</code> and adds an entry to <code>resources.js</code>.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 6">
+    <div class="inner">
+      <p class="label">Content Governance</p>
+      <h2>Shared responsibly</h2>
+      <div class="grid">
+        <div class="card"><div class="bar" style="background:var(--red)"></div><h3>Approved only</h3><p>Only materials approved for publication.</p></div>
+        <div class="card"><div class="bar" style="background:var(--blue)"></div><h3>No confidential data</h3><p>No internal documents or sensitive operational data.</p></div>
+        <div class="card"><div class="bar" style="background:var(--cyan)"></div><h3>Respect copyright</h3><p>Standards are referenced and linked, never copied.</p></div>
+        <div class="card"><div class="bar" style="background:var(--green)"></div><h3>No secrets</h3><p>No passwords or API keys in the public repository.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Slide 7">
+    <div class="inner" style="text-align:center">
+      <p class="label">Thank you</p>
+      <h1 style="margin-top:1rem"><span class="grad">One Pertamina.</span><br>One Collaboration. One Excellence.</h1>
+      <p style="margin:1.4rem auto 0">Explore the Knowledge Center and share what you know.</p>
+      <p style="margin-top:1.6rem"><a href="../../index.html#library" style="color:var(--cyan)">Browse the Resource Library →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="controls" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span class="counter" id="counter">1 / 7</span>
+  <button id="next" aria-label="Next slide">→</button>
+</nav>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var i = 0, prev = document.getElementById("prev"), next = document.getElementById("next");
+  var counter = document.getElementById("counter"), progress = document.getElementById("progress");
+  var start = parseInt((location.hash || "").replace("#", ""), 10);
+  if (start >= 1 && start <= slides.length) i = start - 1;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === i); s.classList.toggle("prev", k < i); s.setAttribute("aria-hidden", k !== i); });
+    counter.textContent = (i + 1) + " / " + slides.length;
+    progress.style.width = ((i + 1) / slides.length * 100) + "%";
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+  prev.addEventListener("click", function () { show(i - 1); });
+  next.addEventListener("click", function () { show(i + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (["ArrowRight", "PageDown", " "].indexOf(e.key) > -1) { e.preventDefault(); show(i + 1); }
+    if (["ArrowLeft", "PageUp"].indexOf(e.key) > -1) { e.preventDefault(); show(i - 1); }
+    if (e.key === "Home") show(0);
+    if (e.key === "End") show(slides.length - 1);
+  });
+  var x0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  show(i);
+})();
+</script>
+</body>
+</html>
