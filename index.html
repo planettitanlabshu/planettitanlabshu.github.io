@@ -293,6 +293,17 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
   section.block{padding-top:80px}
   .closing{padding:40px 20px}
 }
+
+/* Purpose visuals: scoped to the three knowledge-to-value cards */
+#purpose .stage .idx{position:relative;display:block;top:auto;right:auto;margin:0 0 14px;text-align:right}
+#purpose .titan-purpose-visual{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/3;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 65%,transparent);margin:0 0 20px;background:#091322;box-shadow:0 0 22px color-mix(in srgb,var(--c) 22%,transparent)}
+#purpose .titan-purpose-visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s ease;animation:titanPurposeDrift 12s ease-in-out infinite alternate}
+#purpose .titan-purpose-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#03071255,transparent 45%);box-shadow:inset 0 0 20px color-mix(in srgb,var(--c) 22%,transparent)}
+#purpose .titan-purpose-scan{position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 38%,color-mix(in srgb,var(--c) 22%,transparent) 49%,var(--c) 50%,transparent 52%);opacity:.55;transform:translateY(-100%);animation:titanPurposeSweep 6s linear infinite}
+#purpose .stage:nth-of-type(2) .titan-purpose-scan{animation-delay:-2s}#purpose .stage:nth-of-type(3) .titan-purpose-scan{animation-delay:-4s}
+#purpose .stage{transition:box-shadow .35s ease,border-color .35s ease}#purpose .stage:hover{border-color:var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 25%,transparent)}#purpose .stage:hover .titan-purpose-visual img{animation:none;transform:scale(1.07)}
+@keyframes titanPurposeDrift{from{transform:scale(1)}to{transform:scale(1.045)}}@keyframes titanPurposeSweep{0%{transform:translateY(-100%)}70%,100%{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){#purpose .titan-purpose-visual img,#purpose .titan-purpose-scan,#purpose .stage::after{animation:none}#purpose .titan-purpose-scan{display:none}#purpose .stage:hover .titan-purpose-visual img{transform:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -454,21 +465,21 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
       </svg></div>
       <article class="stage" style="--c:var(--red)">
         <span class="idx mono">01 / KNOWLEDGE</span>
-        <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4h12M20 4v14L8 38q-3 6 4 6h24q7 0 4-6L28 18V4M13 30h22"/><circle cx="21" cy="36" r="2"/><circle cx="28" cy="38" r="1.5"/></svg></div>
+        <div class="titan-purpose-visual"><img src="./knowledge.png" alt="Laboratorium analitik futuristik" loading="lazy" decoding="async" width="1248" height="1248"/><span aria-hidden="true" class="titan-purpose-scan"></span></div>
         <h3>Hasil uji laboratorium</h3>
         <p>Data kualitas crude, air, dan gas yang andal, tertelusur, dan terkendali mutunya.</p>
         <ul><li>Crude oil</li><li>Produced water</li><li>Natural gas</li></ul>
       </article>
       <article class="stage" style="--c:var(--blue)">
         <span class="idx mono">02 / APPLICATION</span>
-        <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M9 39l5-5M34 14l5-5"/></svg></div>
+        <div class="titan-purpose-visual"><img src="./application.png" alt="Fasilitas produksi dan separator futuristik" loading="lazy" decoding="async" width="1248" height="1248"/><span aria-hidden="true" class="titan-purpose-scan"></span></div>
         <h3>Keputusan operasi</h3>
         <p>Pengetahuan laboratorium untuk mendukung produksi, separasi, dan treating.</p>
         <ul><li>Chemical treatment</li><li>Separasi</li><li>Treating</li></ul>
       </article>
       <article class="stage" style="--c:var(--green)">
         <span class="idx mono">03 / VALUE</span>
-        <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 40h38M9 34l9-10 7 6 14-16"/><path d="M31 14h8v8"/></svg></div>
+        <div class="titan-purpose-visual"><img src="./value.png" alt="Visualisasi kontribusi bisnis industri migas" loading="lazy" decoding="async" width="1248" height="1248"/><span aria-hidden="true" class="titan-purpose-scan"></span></div>
         <h3>Kontribusi bisnis</h3>
         <p>Menuju operasi yang aman, efisien, dan sesuai spesifikasi produk.</p>
         <ul><li>Aman</li><li>Efisien</li><li>On-spec</li></ul>
