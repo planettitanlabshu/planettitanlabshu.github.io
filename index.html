@@ -319,6 +319,25 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
 @keyframes titanNetworkPulse{0%{transform:scale(.65);opacity:.9}100%{transform:scale(3);opacity:0}}
 @keyframes titanNetworkShine{0%,20%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){#lab-network .titan-network-flow,#lab-network .titan-network-pulse,#lab-network .titan-network-orbit,#lab-network .titan-network-shine{animation:none}#lab-network .titan-network-shine{display:none}}
+
+/* TITAN Immersive Digital Gateway */
+.tile.titan-cinema{isolation:isolate;min-height:0;aspect-ratio: 1.38;justify-content:flex-end;padding:18px;background:#080e1b;transform-style:flat}
+.tile.titan-cinema .titan-cinema-art{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+.tile.titan-cinema .titan-cinema-art img{width:100%;height:100%;display:block;object-fit:contain;object-position:center top;animation:titanGatewayDrift 14s ease-in-out infinite alternate;transition:filter .4s}
+.tile.titan-cinema .titan-cinema-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#080e1b80 65%,#080e1bf5 84%,#080e1b 100%)}
+.tile.titan-cinema .titan-cinema-sweep{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff15 49%,transparent 63%);transform:translateX(-110%);animation:titanGatewaySweep 9s ease-in-out infinite}
+.tile.titan-cinema:nth-child(3n+2) .titan-cinema-sweep{animation-delay:-3s}
+.tile.titan-cinema:nth-child(3n) .titan-cinema-sweep{animation-delay:-6s}
+.tile.titan-cinema h3{margin:0 0 4px;transform:none;color:white;text-shadow:0 2px 8px #000;font-size:clamp(16px,1.5vw,20px)}
+.tile.titan-cinema p{flex:0;margin:0 0 9px;color:#d2ddeb;font-size:12px;text-shadow:0 2px 5px #000}
+.tile.titan-cinema .status{font-size:10px;text-shadow:0 1px 5px #000}
+.tile.titan-cinema .num{z-index:2;color:white;background:#080e1bcc;padding:4px 7px;border-radius:5px;top:10px;right:10px}
+.tile.titan-cinema:hover .titan-cinema-art img{filter:brightness(1.12) saturate(1.1)}
+.tile.titan-cinema:hover,.tile.titan-cinema:focus-visible{box-shadow:0 0 32px color-mix(in srgb,var(--accent) 45%,transparent)}
+@keyframes titanGatewayDrift{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes titanGatewaySweep{0%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}
+@media(max-width:600px){.tile.titan-cinema{aspect-ratio:1.35;padding:15px}}
+@media(prefers-reduced-motion:reduce){.tile.titan-cinema .titan-cinema-art img,.tile.titan-cinema .titan-cinema-sweep{animation:none}.tile.titan-cinema .titan-cinema-sweep{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -530,51 +549,51 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
     </div>
 
     <div class="portal stagger">
-      <button class="tile" data-name="About TITAN" data-desc="Profil, sejarah, visi dan misi CoP Planet TITAN." style="--accent:var(--red)" type="button">
+      <button class="tile titan-cinema" data-name="About TITAN" data-desc="Profil, sejarah, visi dan misi CoP Planet TITAN." style="--accent:var(--red)" type="button">
         <span class="num mono">01</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><circle cx="32" cy="32" r="8"/><ellipse cx="32" cy="32" rx="29" ry="12"/><ellipse cx="32" cy="32" rx="29" ry="12" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="29" ry="12" transform="rotate(120 32 32)"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./about-titan.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>About TITAN</h3><p>Profil, sejarah, visi dan misi</p><span class="status mono">COMING SOON</span>
       </button>
-      <a class="tile live" href="https://planettitanlabshu.github.io/organization-structure/" style="--accent:var(--blue)">
+      <a class="tile titan-cinema live" href="https://planettitanlabshu.github.io/organization-structure/" style="--accent:var(--blue)">
         <span class="badge mono">LIVE</span>
         <span class="num mono">02</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M32 12v15M12 27h40M12 27v12M32 27v12M52 27v12"/><rect height="10" rx="3" width="16" x="24" y="3"/><rect height="15" rx="3" width="16" x="4" y="39"/><rect height="15" rx="3" width="16" x="24" y="39"/><rect height="15" rx="3" width="16" x="44" y="39"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./organization.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>Organization Structure</h3><p>Struktur kepengurusan 2026–2028</p><span class="status mono">EXPLORE ↗</span>
       </a>
-      <button class="tile" data-name="Five Pillars" data-desc="Halaman khusus lima bidang keunggulan laboratorium." style="--accent:var(--green)" type="button">
+      <button class="tile titan-cinema" data-name="Five Pillars" data-desc="Halaman khusus lima bidang keunggulan laboratorium." style="--accent:var(--green)" type="button">
         <span class="num mono">03</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M32 3 58 18v28L32 61 6 46V18Z M6 18l26 15 26-15M32 33v28"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./five-pillars.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>Five Pillars</h3><p>Lima bidang keunggulan laboratorium</p><span class="status mono">COMING SOON</span>
       </button>
-      <a class="tile live active" href="/titan-ai-consultant/" style="--accent:var(--red)">
+      <a class="tile titan-cinema live active" href="/titan-ai-consultant/" style="--accent:var(--red)">
         <span class="num mono">04</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><rect height="40" rx="8" width="40" x="12" y="12"/><path d="M22 4v8m10-8v8m10-8v8M22 52v8m10-8v8m10-8v8M4 22h8m-8 10h8m-8 10h8m40-20h8m-8 10h8m-8 10h8"/><circle cx="25" cy="30" r="3"/><circle cx="39" cy="30" r="3"/><path d="M24 40h16"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./ai-consultant.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>TITAN AI Consultant</h3><p>Prototipe konsultasi teknis laboratorium</p><span class="status mono">PROTOTYPE — EXPLORE NOW</span>
       </a>
-      <button class="tile" data-name="Knowledge Center" data-desc="Pusat referensi, standar metode, dan materi pembelajaran." style="--accent:var(--blue)" type="button">
+      <button class="tile titan-cinema" data-name="Knowledge Center" data-desc="Pusat referensi, standar metode, dan materi pembelajaran." style="--accent:var(--blue)" type="button">
         <span class="num mono">05</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M32 15Q18 5 5 10v43q15-5 27 5 12-10 27-5V10Q46 5 32 15v43M12 23h12m-12 9h12m16-9h12m-12 9h12"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./knowledge-center.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>Knowledge Center</h3><p>Referensi dan pembelajaran</p><span class="status mono">COMING SOON</span>
       </button>
-      <a class="tile live active" href="/events/" style="--accent:var(--green)">
+      <a class="tile titan-cinema live active" href="/events/" style="--accent:var(--green)">
         <span class="num mono">06</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M20 6h24v15c0 15-24 15-24 0ZM20 10H8v9q0 12 14 12m22-21h12v9q0 12-14 12M32 34v16m-13 8h26M24 50h16v8"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./events-competition.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>Events &amp; Competition</h3><p>Kompetisi dan agenda komunitas</p><span class="status mono">ACTIVE</span>
       </a>
-      <button class="tile" data-name="Laboratory Directory" data-desc="Peta jejaring laboratorium anggota beserta kapabilitas ujinya." style="--accent:var(--red)" type="button">
+      <button class="tile titan-cinema" data-name="Laboratory Directory" data-desc="Peta jejaring laboratorium anggota beserta kapabilitas ujinya." style="--accent:var(--red)" type="button">
         <span class="num mono">07</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M7 57V23l25-15 25 15v34ZM16 57V33h32v24M26 33v24m12-24v24M16 45h32"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./laboratory-directory.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>Laboratory Directory</h3><p>Jejaring laboratorium anggota</p><span class="status mono">COMING SOON</span>
       </button>
-      <a class="tile live active" href="https://planettitanlabshu.github.io/laboratory-calculator/" style="--accent:var(--blue)">
+      <a class="tile titan-cinema live active" href="https://planettitanlabshu.github.io/laboratory-calculator/" style="--accent:var(--blue)">
         <span class="badge mono">LIVE</span>
         <span class="num mono">08</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M24 5h16m-13 0v20L10 51q-4 8 6 8h32q10 0 6-8L37 25V5M18 39h28"/><circle cx="30" cy="48" r="3"/><circle cx="39" cy="54" r="2"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./digital-tools.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>Digital Laboratory Tools</h3><p>Kalkulator dan simulator</p><span class="status status-active mono">ACTIVE ↗</span>
       </a>
-      <button class="tile" data-name="Gallery &amp; News" data-desc="Berita, dokumentasi kegiatan, dan cerita dari laboratorium." style="--accent:var(--green)" type="button">
+      <button class="tile titan-cinema" data-name="Gallery &amp; News" data-desc="Berita, dokumentasi kegiatan, dan cerita dari laboratorium." style="--accent:var(--green)" type="button">
         <span class="num mono">09</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><rect height="44" rx="5" width="54" x="5" y="10"/><circle cx="43" cy="23" r="6"/><path d="m8 49 17-20 13 14 8-8 10 14"/></svg></span>
+        <span class="titan-cinema-art" aria-hidden="true"><img src="./gallery-news.png" alt="" loading="lazy" decoding="async"><span class="titan-cinema-sweep"></span></span>
         <h3>Gallery &amp; News</h3><p>Berita dan dokumentasi</p><span class="status mono">COMING SOON</span>
       </button>
     </div>
