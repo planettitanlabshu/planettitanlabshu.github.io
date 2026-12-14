@@ -242,12 +242,12 @@ const CONFIG = {
   HIDE_RESULTS_UNTIL_ALL_FINAL: true,
   // PIN demo (SHA-256). Di mode online, PIN dicek di server (Script Properties) dan nilai di sini tidak dipakai.
   JURORS: [
-    {id:'J1', name:'Dewan Juri SC 1', pinHash:'bcb15f821479b4d5772bd0ca866c00ad5f926e3580720659cc80d39c9d09802a'},
-    {id:'J2', name:'Dewan Juri SC 2', pinHash:'4cc8f4d609b717356701c57a03e737e5ac8fe885da8c7163d3de47e01849c635'},
-    {id:'J3', name:'Dewan Juri SC 3', pinHash:'68487dc295052aa79c530e283ce698b8c6bb1b42ff0944252e1910dbecdc5425'}
+    {id:'J1', name:'Dewan Juri SC 1', pinHash:'186b3d0f9f4652c056861c2e6217399c03350c5a1e11167b93af1b5490bd07fb'},
+    {id:'J2', name:'Dewan Juri SC 2', pinHash:'10aa07c0346a09f9d54236e1b706ddbfaa6742b225e28f043b2d93fd511c79a1'},
+    {id:'J3', name:'Dewan Juri SC 3', pinHash:'c2021e48f3cc4ea68c08e99ab30b2ed9d5c52d1b5eb75754d5e64d009b248707'}
   ],
-  ADMIN: {id:'ADM', name:'Admin Panitia', pinHash:'937377f056160fc4b15e0b770c67136a5f03c15205b4d3bf918268fefa2c6d0a'},
-  DEMO_HINT: 'PIN demo preview — Juri 1: 111111 · Juri 2: 222222 · Juri 3: 333333 · Admin: 999999',
+  ADMIN: {id:'ADM', name:'Admin Panitia', pinHash:'2f72d2fe37556d6f7eaf14f436d5a95517157f194cdeb3f224a798191970e8c6'},
+  DEMO_HINT: 'Gunakan PIN dari panitia.',
   CRITERIA: [
     {id:'k1', name:'Relevansi identitas Planet TITAN & laboratorium', w:25, d:'Mencerminkan CoP Planet TITAN, dunia laboratorium SHU, dan semangat keilmuan.'},
     {id:'k2', name:'Kreativitas & orisinalitas', w:25, d:'Ide segar dan unik, bukan tiruan karakter yang sudah ada.'},
@@ -326,7 +326,7 @@ $('#loginForm').onsubmit=async e=>{e.preventDefault();const err=$('#lgErr');err.
 };
 
 async function enter(r,token){
-  S={role:r.kind,user:r,token,data:null,cur:0};SS.set('titanSess',{id:r.id,token,at:Date.now()});
+  S={role:r.kind,user:r,token,data:null,cur:0};SS.set('titanSessOfficial2026',{id:r.id,token,at:Date.now()});
   $('#who').textContent=r.name+(r.kind==='admin'?'':' · penilaian independen');
   if(r.kind==='admin'){await openAdmin();return}
   S.data=LS.get(KEY(r.id),blank());
@@ -335,7 +335,7 @@ async function enter(r,token){
   renderHome();show('home');
 }
 function mergeServer(rows,submitted){const d=blank();d.submitted=!!submitted;for(const r of rows||[])d.scores[r.no]={k:r.k.map(v=>v===''||v==null?null:+v),note:r.note||'',t:r.t};return d}
-function logout(msg){S={role:null};SS.del('titanSess');$('#ovl').innerHTML='';show('login');if(msg)$('#lgErr').textContent=msg}
+function logout(msg){S={role:null};SS.del('titanSessOfficial2026');$('#ovl').innerHTML='';show('login');if(msg)$('#lgErr').textContent=msg}
 $('#logout').onclick=()=>logout();
 let idle;const bump=()=>{clearTimeout(idle);if(S.role)idle=setTimeout(()=>logout('Sesi berakhir karena tidak ada aktivitas. Silakan masuk kembali.'),CONFIG.IDLE_MINUTES*60000)};
 ['click','keydown','touchstart'].forEach(ev=>addEventListener(ev,bump,{passive:true}));
@@ -465,7 +465,7 @@ renderAdmin=function(){oldAdmin();if(ONLINE||A.tab!=='tools')return;
 };
 
 /* ---------- resume session (same tab only) ---------- */
-const sess=SS.get('titanSess');
+const sess=SS.get('titanSessOfficial2026');
 if(sess&&Date.now()-sess.at<CONFIG.IDLE_MINUTES*60000){const r=roles.find(x=>x.id===sess.id);if(r)enter(r,sess.token).catch(()=>logout())}else show('login');
 }
 </script>
