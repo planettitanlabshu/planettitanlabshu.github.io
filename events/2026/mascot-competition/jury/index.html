@@ -312,7 +312,7 @@ const roles=[...CONFIG.JURORS.map(j=>({...j,kind:'jury'})),{...CONFIG.ADMIN,kind
 let pick=roles[0];
 $('#roles').innerHTML=roles.map((r,i)=>`<button type="button" class="role" data-i="${i}" aria-pressed="${i===0}"><b>${esc(r.name)}</b><small>${r.kind==='admin'?'Rekap & peringkat':'Penilai independen'}</small></button>`).join('');
 $('#roles').onclick=e=>{const b=e.target.closest('.role');if(!b)return;pick=roles[+b.dataset.i];document.querySelectorAll('.role').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pin').focus()};
-if(!ONLINE)$('#demoHint').textContent=CONFIG.DEMO_HINT;
+if(!ONLINE)$('#demoHint').textContent='Gunakan PIN yang diberikan panitia.';
 let fails=0,lockUntil=0;
 $('#loginForm').onsubmit=async e=>{e.preventDefault();const err=$('#lgErr');err.textContent='';
   if(Date.now()<lockUntil){err.textContent='Terlalu banyak percobaan. Coba lagi dalam '+Math.ceil((lockUntil-Date.now())/1000)+' detik.';return}
@@ -344,8 +344,8 @@ let idle;const bump=()=>{clearTimeout(idle);if(S.role)idle=setTimeout(()=>logout
 function ringSVG(n,t){const R=50,L=2*Math.PI*R,p=t?n/t:0;return `<svg width="118" height="118" viewBox="0 0 118 118"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff3348"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#5fe04a"/></linearGradient></defs><circle cx="59" cy="59" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle cx="59" cy="59" r="${R}" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)" data-to="${L*(1-p)}"/></svg><div class="v">${n}/${t}<small>dinilai</small></div>`}
 function renderHome(){const d=S.data,n=doneCount(d);
   $('#ring').innerHTML=ringSVG(n,M.length);requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('#ring circle[data-to]');if(c)c.style.strokeDashoffset=c.dataset.to}));
-  $('#homeTitle').textContent=d.submitted?'Penilaian final sudah terkirim':`Selamat bertugas, ${S.user.name}`;
-  $('#homeSub').textContent=d.submitted?'Terima kasih. Nilai Anda terkunci dan bersifat rahasia.':n===M.length?'Semua maskot sudah dinilai. Silakan review lalu kirim final.':`${M.length-n} maskot belum dinilai lengkap. Progres tersimpan otomatis.`;
+  $('#homeTitle').textContent=d.submitted?'Penilaian final sudah dikunci':`Selamat bertugas, ${S.user.name}`;
+  $('#homeSub').textContent=d.submitted?'Nilai terkunci. Buka review untuk mengunduh file final.':n===M.length?'Semua maskot sudah dinilai. Silakan review lalu kirim final.':`${M.length-n} maskot belum dinilai lengkap. Progres tersimpan otomatis.`;
   $('#goNext').classList.toggle('hide',d.submitted||n===M.length);
   $('#goReview').textContent=d.submitted?'Lihat nilai saya':'Review & kirim final';
   $('#grid').innerHTML=M.map((m,i)=>{const e=d.scores[m.no],s=scoreOf(e),st=d.submitted?'lock':status(e);
@@ -401,9 +401,9 @@ function openReview(){const d=S.data,n=doneCount(d);
 $('#revTable').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openAssess(+b.dataset.i)};
 $('#revBack').onclick=()=>{renderHome();show('home')};
 $('#submit').onclick=async()=>{
-  if(!await dialog('Kirim penilaian final?','Nilai 20 maskot akan dikunci dan dikirim ke panitia. Setelah ini Anda tidak dapat mengubah nilai.','Kirim final'))return;
+  if(!await dialog('Kirim penilaian final?','Nilai 20 maskot akan dikunci. Unduh file hasil final dan kirim secara pribadi kepada koordinator. Setelah ini Anda tidak dapat mengubah nilai.','Kirim final'))return;
   try{if(ONLINE){await flush();await api('submit',{token:S.token})}
-    S.data.submitted=true;S.data.submittedAt=Date.now();LS.set(KEY(S.user.id),S.data);burst();toast('Penilaian final terkirim. Terima kasih!');openReview()}
+    S.data.submitted=true;S.data.submittedAt=Date.now();LS.set(KEY(S.user.id),S.data);burst();toast(ONLINE?'Penilaian final terkirim. Terima kasih!':'Final tersimpan. Unduh file hasil untuk koordinator.');openReview()}
   catch(x){toast('Gagal mengirim: '+x.message)}};
 function burst(){if(reduce)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:25;pointer-events:none';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const g=c.getContext('2d');
   const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,c:cols[Math.random()*4|0],s:3+Math.random()*4}));let f=0;
@@ -448,6 +448,21 @@ function csv(){const q=v=>{const s=String(v??'');return /[",\n;]/.test(s)?'"'+s.
   L.push([]);L.push(['DETAIL PER JURI']);L.push(['Juri','Status','No','Maskot',...C.map((c,i)=>`K${i+1} ${c.name} (${c.w}%)`),'Total','Catatan']);
   A.juries.forEach(j=>M.forEach(m=>{const e=j.data.scores[m.no];L.push([j.name,j.data.submitted?'FINAL':'DRAF',m.no,label(m),...C.map((c,ci)=>e&&e.k[ci]!=null?e.k[ci]:''),scoreOf(e)!=null?scoreOf(e).toFixed(2):'',e?e.note:''])}));
   return L.map(r=>r.map(q).join(',')).join('\n')}
+
+
+/* Offline final-file transfer */
+function exportFinal(){
+ if(!S.data?.submitted)return;
+ const payload={format:'TITAN-MASCOT-2026-v1',juror:S.user.id,data:S.data};
+ const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.href=url;a.download='TITAN_FINAL_'+S.user.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const oldReview=openReview;
+openReview=function(){oldReview();let b=document.querySelector('#exportFinal');if(!b){b=document.createElement('button');b.id='exportFinal';b.className='btn pri';b.textContent='Unduh file hasil final';b.onclick=exportFinal;document.querySelector('#review .bar').appendChild(b)}b.classList.toggle('hide',!S.data.submitted||ONLINE);};
+const oldAdmin=renderAdmin;
+renderAdmin=function(){oldAdmin();if(ONLINE||A.tab!=='tools')return;
+ const p=document.createElement('div');p.className='glass';p.style.cssText='padding:20px;margin-top:16px';p.innerHTML='<h3>Impor hasil final juri</h3><p class="lead">Pilih file JSON final dari masing-masing juri. Simpan file asli sebagai bukti.</p><input type="file" accept=".json,application/json" multiple id="importFinal"><p id="importStatus" role="status"></p>';$('#apane').appendChild(p);
+ $('#importFinal').onchange=async e=>{const messages=[];for(const f of e.target.files){try{const x=JSON.parse(await f.text());const j=CONFIG.JURORS.find(j=>j.id===x.juror);if(x.format!=='TITAN-MASCOT-2026-v1'||!j||x.data?.submitted!==true)throw Error('Format atau status final tidak valid');const d=blank();for(const m of M){const v=x.data.scores?.[m.no];if(!v||!Array.isArray(v.k)||v.k.length!==C.length||!v.k.every(n=>Number.isInteger(n)&&n>=1&&n<=10))throw Error('Nilai tidak lengkap atau tidak valid');d.scores[m.no]={k:v.k,note:String(v.note||'').slice(0,1000),t:null}}d.submitted=true;d.submittedAt=Number(x.data.submittedAt)||Date.now();if(LS.get(KEY(j.id),blank()).submitted&&!confirm('Ganti hasil final '+j.name+'?'))continue;LS.set(KEY(j.id),d);messages.push(j.name+': berhasil diimpor')}catch(err){messages.push(f.name+': '+err.message)}}await openAdmin();const out=$('#importStatus');if(out)out.textContent=messages.join(' | ');};
+};
 
 /* ---------- resume session (same tab only) ---------- */
 const sess=SS.get('titanSess');
