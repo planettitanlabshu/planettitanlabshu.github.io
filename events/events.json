@@ -3,16 +3,55 @@
     "name": "TITAN Events & Competition Center",
     "owner": "CoP Planet TITAN Laboratorium SHU",
     "version": "1.0",
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-14"
   },
   "categories": {
-    "Interlaboratory Comparison": { "color": "#39ff8f", "icon": "flask" },
-    "Competition": { "color": "#ffc542", "icon": "trophy" },
-    "Training & Workshop": { "color": "#22e5ff", "icon": "book" },
-    "Webinar": { "color": "#b48cff", "icon": "broadcast" },
-    "Community Gathering": { "color": "#ff7aa8", "icon": "people" }
+    "Interlaboratory Comparison": {
+      "color": "#39ff8f",
+      "icon": "flask"
+    },
+    "Competition": {
+      "color": "#ffc542",
+      "icon": "trophy"
+    },
+    "Training & Workshop": {
+      "color": "#22e5ff",
+      "icon": "book"
+    },
+    "Webinar": {
+      "color": "#b48cff",
+      "icon": "broadcast"
+    },
+    "Community Gathering": {
+      "color": "#ff7aa8",
+      "icon": "people"
+    },
+    "Exhibition": {
+      "color": "#38c8ff",
+      "icon": "people"
+    }
   },
   "events": [
+    {
+      "id": "TITAN-EVT-2026-001",
+      "title": "TITAN Virtual Expo 2026",
+      "category": "Exhibition",
+      "type": "event",
+      "description": "Jelajahi booth CoP Planet TITAN Laboratorium SHU pada UIIA 2026 melalui pengalaman virtual 3D interaktif dengan rotasi 360°.",
+      "startDate": "2026-12-17T12:00:00+07:00",
+      "endDate": "2026-12-17T14:00:00+07:00",
+      "displayDate": "17 Desember 2026 · 12.00–14.00",
+      "timezone": "WIB",
+      "location": "Mercure Kemayoran, Jakarta",
+      "coordinator": "CoP Planet TITAN Laboratorium SHU",
+      "host": "UIIA 2026",
+      "thumbnail": "",
+      "detailUrl": "./2026/titan-virtual-expo/",
+      "featured": true,
+      "statusOverride": null,
+      "year": 2026,
+      "documents": []
+    },
     {
       "id": "TITAN-EVT-2027-001",
       "title": "Witness Sampling Uji Banding Crude Oil ke-9",
