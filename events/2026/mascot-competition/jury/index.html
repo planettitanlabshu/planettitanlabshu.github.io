@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITAN Mascot Jury Portal</title>
+<meta name="claude:search" content="Portal penilaian juri untuk kompetisi desain maskot 2026. Tiga juri masuk dengan PIN, menilai 20 maskot satu per satu dengan lima kriteria berbobot, lalu mengirim nilai final; admin melihat rekap dan peringkat. Tampilan gelap futuristis dengan jaringan molekul bergerak, mirip sistem skoring lomba atau dashboard penjurian.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a18;--panel:rgba(14,22,48,.72);--line:rgba(120,160,255,.18);--ink:#eef3ff;--mute:#9fb0d6;--red:#ff3348;--blue:#2f7bff;--green:#5fe04a;--cyan:#38d6ff;--gold:#ffd25a;--card:#f4f7fc;--grad:linear-gradient(110deg,var(--red),var(--blue) 50%,var(--green))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#13255a 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#2a0f2a 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Orbitron,Sora,sans-serif;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.scroll{overflow-x:auto}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<style>
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+.view{position:relative;z-index:1;min-height:100vh;animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:46px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:.2s}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 30px rgba(47,123,255,.35)}
+.btn.pri:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(255,255,255,.08)}
+.chip.ok{background:rgba(95,224,74,.16);color:#9dff8a}.chip.draft{background:rgba(255,210,90,.15);color:var(--gold)}.chip.none{color:var(--mute)}.chip.lock{background:rgba(56,214,255,.15);color:var(--cyan)}
+.mode{position:fixed;right:14px;bottom:14px;z-index:5;font-size:13px;pointer-events:none}
+</style>
+<div class="chip mode" id="modeChip"></div>
+
+<!-- ================= LOGIN ================= -->
+<style>
+#login{display:grid;place-items:center;padding:28px 16px}
+.lg{width:min(1080px,100%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
+.emblem{position:relative;width:min(400px,78vw);aspect-ratio:1;margin:auto}
+.emblem img{position:absolute;inset:11%;width:78%;border-radius:50%;box-shadow:0 0 80px rgba(47,123,255,.45)}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;background:conic-gradient(from 0deg,var(--red),var(--blue),var(--green),var(--red)) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 9s linear infinite}
+.ring.r2{inset:5%;opacity:.5;animation-duration:14s;animation-direction:reverse;border-style:dashed}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lg h1{font-size:clamp(30px,4.6vw,50px);letter-spacing:.5px}
+.lg h1 span{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:10px 0 22px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.role{padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:left;min-height:64px;transition:.2s}
+.role b{display:block;font-size:15px}.role small{color:var(--mute)}
+.role[aria-pressed=true]{border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 0 24px rgba(47,123,255,.3)}
+.pinrow{display:flex;gap:10px}
+.pin{flex:1;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);font-size:18px;letter-spacing:6px;min-height:50px}
+.err{color:#ff8c98;min-height:24px;font-size:14px;margin-top:8px}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:820px){.lg{grid-template-columns:minmax(0,1fr);text-align:center}.emblem{width:min(260px,62vw)}.roles{text-align:left}}
+</style>
+<section id="login" class="view">
+  <div class="lg">
+    <div class="emblem"><div class="ring"></div><div class="ring r2"></div><img src="assets/logo_planet_titan.jpg" alt="Logo resmi Planet TITAN"></div>
+    <div class="glass" style="padding:26px">
+      <h1>TITAN MASCOT<span>DESIGN COMPETITION 2026</span></h1>
+      <p class="sub">Jury Assessment Portal · CoP Planet TITAN Laboratorium SHU</p>
+      <div class="roles" id="roles" role="group" aria-label="Pilih peran"></div>
+      <form id="loginForm" autocomplete="off">
+        <div class="pinrow"><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN" aria-label="PIN"><button class="btn pri" type="submit">Masuk</button></div>
+        <div class="err" id="lgErr"></div>
+        <div class="hint" id="demoHint"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOP BAR ================= -->
+<style>
+.top{position:sticky;top:0;z-index:4;background:rgba(6,10,24,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.top img{width:40px;height:40px;border-radius:50%}
+.top .t{flex:1;line-height:1.2}.top .t b{font-family:Orbitron;font-size:14px;display:block}.top .t small{color:var(--mute);font-size:13px}
+.sync{font-size:13px;color:var(--mute)}
+@media(max-width:640px){.top .wrap{flex-wrap:nowrap;min-height:58px;gap:10px}.top img{width:34px;height:34px}.top .t b{font-size:13px}.top .t small{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sync{display:none}.top .btn{padding:8px 12px;min-height:40px;font-size:14px}}
+</style>
+<header class="top hide" id="top"><div class="wrap">
+  <img src="assets/logo_planet_titan.jpg" alt="">
+  <div class="t"><b>TITAN MASCOT 2026</b><small id="who"></small></div>
+  <span class="sync" id="sync"></span>
+  <button class="btn" id="logout">Keluar</button>
+</div></header>
+
+<!-- ================= JUROR HOME ================= -->
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:22px;margin:22px 0}
+.ringp{width:118px;height:118px;position:relative}
+.ringp svg{transform:rotate(-90deg)}
+.ringp .v{position:absolute;inset:0;display:grid;place-items:center;font-family:Orbitron;font-size:24px;text-align:center;line-height:1}
+.ringp .v small{display:block;font-family:Sora;font-size:12px;color:var(--mute);margin-top:4px}
+.hero h2{font-size:clamp(22px,3vw,32px)}
+.hero p{color:var(--mute);margin:6px 0 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding-bottom:60px}
+.card{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel);text-align:left;padding:0;transition:transform .25s,box-shadow .25s;animation:rise .5s backwards}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(47,123,255,.3)}
+.card .im{aspect-ratio:1;background:var(--card);position:relative}
+.card img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px;flex-wrap:wrap}
+.card .no{font-family:Orbitron;font-size:15px}
+.card .sc{position:absolute;top:10px;right:10px;font-family:Orbitron;font-size:15px;background:rgba(6,10,24,.85);padding:5px 10px;border-radius:10px;color:#fff}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+<main id="home" class="view hide"><div class="wrap">
+  <div class="hero glass">
+    <div class="ringp" id="ring"></div>
+    <div><h2 id="homeTitle">Selamat datang</h2><p id="homeSub"></p></div>
+    <div class="acts"><button class="btn pri" id="goNext">Lanjutkan penilaian</button><button class="btn" id="goReview">Review &amp; kirim final</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<!-- ================= ASSESS ================= -->
+<style>
+.as{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 0 120px}
+.stage{position:sticky;top:84px;align-self:start;border-radius:22px;overflow:hidden;background:var(--card);aspect-ratio:1;display:grid;place-items:center}
+.stage img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.stage .tag{position:absolute;top:14px;left:14px;font-family:Orbitron;font-size:clamp(20px,3vw,30px);color:#0b1a3c}
+.stage .zoom{position:absolute;bottom:12px;right:12px;background:rgba(6,10,24,.85);color:#fff}
+.stage .orig{position:absolute;bottom:14px;left:14px;font-size:13px;color:#33476e}
+.panel{padding:20px}
+.crit{padding:14px 0;border-bottom:1px solid var(--line)}
+.crit h3{font-family:Sora;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.crit h3 em{font-style:normal;color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
+.crit p{margin:4px 0 10px;color:var(--mute);font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-family:Orbitron;font-size:15px;transition:.15s}
+.seg button:hover{background:rgba(255,255,255,.12)}
+.seg button.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(47,123,255,.45);transform:scale(1.06)}
+.seg:has(.on) button:not(.on){opacity:.75}
+.lvl{font-size:13px;margin-top:6px;color:var(--cyan);min-height:20px}
+textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3);padding:12px;font-size:16px;resize:vertical}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;background:rgba(6,10,24,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .wrap{display:flex;align-items:center;gap:12px;min-height:74px;flex-wrap:wrap;padding-block:8px}
+.total{flex:1;display:flex;align-items:baseline;gap:10px}
+.total b{font-family:Orbitron;font-size:34px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.total small{color:var(--mute)}
+.ro .seg button,.ro textarea{pointer-events:none}
+@media(max-width:860px){.as{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;aspect-ratio:4/3}.seg{grid-template-columns:repeat(5,minmax(0,1fr))}.total b{font-size:26px}}
+@media(max-width:640px){.dock .wrap{flex-wrap:nowrap;gap:8px;min-height:64px}.total{flex-direction:column;gap:0}.total small{font-size:12px;white-space:nowrap}.dock .btn{padding:10px 12px}.dock .lbl{display:none}.stage .orig{display:none}.stage .zoom{padding:8px 12px;min-height:40px}}
+</style>
+<main id="assess" class="view hide"><div class="wrap">
+  <div class="as">
+    <div class="stage" id="stage"></div>
+    <div class="glass panel" id="panel"></div>
+  </div>
+</div>
+<div class="dock"><div class="wrap">
+  <div class="total"><b id="tot">—</b><small>/ 100 nilai tertimbang</small></div>
+  <button class="btn" id="prev" aria-label="Maskot sebelumnya">‹<span class="lbl"> Sebelumnya</span></button>
+  <button class="btn" id="toGrid" aria-label="Semua maskot">▦<span class="lbl"> Semua maskot</span></button>
+  <button class="btn pri" id="next">Simpan &amp; lanjut ›</button>
+</div></div></main>
+
+<!-- ================= REVIEW ================= -->
+<style>
+.pad{padding:22px 0 60px}
+.pad h2{font-size:clamp(24px,3vw,34px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td.num{font-family:Orbitron}
+tr.miss td{color:#ff9aa5}
+.thumb{width:44px;height:44px;border-radius:10px;background:var(--card);object-fit:contain;vertical-align:middle;margin-right:8px}
+.bar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:18px}
+</style>
+<main id="review" class="view hide"><div class="wrap pad">
+  <h2>Review penilaian</h2>
+  <p class="lead" id="revLead"></p>
+  <div class="glass scroll" style="padding:8px 14px"><table id="revTable"></table></div>
+  <div class="bar"><button class="btn" id="revBack">‹ Kembali</button><button class="btn pri" id="submit">Kirim penilaian final</button></div>
+</div></main>
+
+<!-- ================= ADMIN ================= -->
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff}
+.jst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jst .glass{padding:18px}
+.jst h3{font-family:Sora;font-size:17px}
+.prog{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 8px}
+.prog i{display:block;height:100%;background:var(--grad);border-radius:9px;transition:width 1s}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:10px 0 22px}
+.pd{text-align:center;border-radius:20px 20px 12px 12px;padding:14px 10px;background:var(--panel);border:1px solid var(--line);animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}
+.pd img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--card);border-radius:14px}
+.pd b{font-family:Orbitron;font-size:26px;display:block;margin-top:8px}
+.pd.p1{order:2;border-color:var(--gold);box-shadow:0 0 40px rgba(255,210,90,.25)}.pd.p2{order:1}.pd.p3{order:3}
+.pd .rk{font-family:Orbitron;font-size:14px;color:var(--gold)}
+@keyframes up{from{opacity:0;transform:translateY(60px)}}
+.locked{padding:26px;text-align:center}
+.locked h3{font-family:Sora;font-size:20px;margin-bottom:6px}
+.rk1{color:var(--gold);font-weight:700}
+@media(max-width:700px){.jst{grid-template-columns:minmax(0,1fr)}.podium{gap:8px}.pd b{font-size:18px}}
+</style>
+<main id="admin" class="view hide"><div class="wrap pad">
+  <h2>Rekap penilaian Dewan Juri</h2>
+  <p class="lead">Hanya Admin/Panitia yang dapat melihat halaman ini. Nilai akhir = rata-rata nilai tertimbang dari juri yang sudah mengirim final.</p>
+  <div class="tabs" role="tablist" id="atabs"></div>
+  <div id="apane"></div>
+</div></main>
+
+<!-- ================= DIALOG + ZOOM ================= -->
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(3,6,16,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.dlg{max-width:480px;width:100%;padding:24px}
+.dlg h3{font-family:Sora;font-size:20px;margin-bottom:8px}
+.dlg p{color:var(--mute);margin:0 0 18px}
+.dlg .acts{justify-content:flex-end}
+.zoomv{width:min(96vw,1100px);height:min(92vh,1100px);background:var(--card);border-radius:22px;position:relative;display:grid;place-items:center}
+.zoomv img{max-width:96%;max-height:96%;object-fit:contain}
+.zoomv button{position:absolute;top:12px;right:12px;background:rgba(6,10,24,.85);color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:30;padding:12px 18px;border-radius:14px;background:#0f1a3a;border:1px solid var(--line);animation:rise .3s}
+</style>
+<div id="ovl"></div>
+
+<script>
+{
+/* =====================================================================
+   KONFIGURASI — ubah bagian ini saja sebelum deployment
+   ===================================================================== */
+const CONFIG = {
+  APPS_SCRIPT_URL: '',          // kosong = Mode Preview (data di browser ini). Isi URL Web App Apps Script untuk mode online.
+  IDLE_MINUTES: 20,             // keluar otomatis bila tidak ada aktivitas
+  HIDE_RESULTS_UNTIL_ALL_FINAL: true,
+  // PIN demo (SHA-256). Di mode online, PIN dicek di server (Script Properties) dan nilai di sini tidak dipakai.
+  JURORS: [
+    {id:'J1', name:'Dewan Juri SC 1', pinHash:'bcb15f821479b4d5772bd0ca866c00ad5f926e3580720659cc80d39c9d09802a'},
+    {id:'J2', name:'Dewan Juri SC 2', pinHash:'4cc8f4d609b717356701c57a03e737e5ac8fe885da8c7163d3de47e01849c635'},
+    {id:'J3', name:'Dewan Juri SC 3', pinHash:'68487dc295052aa79c530e283ce698b8c6bb1b42ff0944252e1910dbecdc5425'}
+  ],
+  ADMIN: {id:'ADM', name:'Admin Panitia', pinHash:'937377f056160fc4b15e0b770c67136a5f03c15205b4d3bf918268fefa2c6d0a'},
+  DEMO_HINT: 'PIN demo preview — Juri 1: 111111 · Juri 2: 222222 · Juri 3: 333333 · Admin: 999999',
+  CRITERIA: [
+    {id:'k1', name:'Relevansi identitas Planet TITAN & laboratorium', w:25, d:'Mencerminkan CoP Planet TITAN, dunia laboratorium SHU, dan semangat keilmuan.'},
+    {id:'k2', name:'Kreativitas & orisinalitas', w:25, d:'Ide segar dan unik, bukan tiruan karakter yang sudah ada.'},
+    {id:'k3', name:'Estetika & kualitas visual', w:20, d:'Komposisi, harmoni warna, detail, dan kerapian gambar.'},
+    {id:'k4', name:'Pesan K3 & profesionalisme', w:15, d:'Penggunaan APD, perilaku aman, dan citra profesional pekerja lab.'},
+    {id:'k5', name:'Fleksibilitas penerapan', w:15, d:'Mudah dipakai di buletin, merchandise, media digital, dan ukuran kecil.'}
+  ],
+  // Nama maskot boleh diisi bila sudah resmi, mis. name:'ORBI'. Kosong = tampil "Maskot 01".
+  MASCOTS: Array.from({length:20},(_,i)=>{const n=String(i+1).padStart(2,'0');return {no:n,name:'',file:'assets/mascots/maskot_'+n+'.png'}})
+};
+/* ===================================================================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ONLINE=!!CONFIG.APPS_SCRIPT_URL;
+const C=CONFIG.CRITERIA, M=CONFIG.MASCOTS;
+const label=m=>m.name?`${m.name}`:`Maskot ${m.no}`;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const KEY=id=>'titanMascotJury.v1.'+id;
+
+async function sha(s){
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  throw new Error('Browser tidak mendukung enkripsi. Gunakan Chrome/Edge/Safari versi terbaru.');
+}
+async function api(action,body={}){
+  const r=await fetch(CONFIG.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...body})});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||'Gagal terhubung ke server'); return j;
+}
+
+/* ---------- state ---------- */
+let S={role:null,user:null,token:null,data:null,cur:0};
+const blank=()=>({v:1,scores:{},submitted:false,submittedAt:null});
+const scoreOf=e=>{if(!e||!e.k||e.k.some(v=>v==null))return null;return Math.round(e.k.reduce((a,v,i)=>a+v/10*C[i].w,0)*100)/100};
+const doneCount=d=>M.filter(m=>scoreOf(d.scores[m.no])!=null).length;
+const status=e=>scoreOf(e)!=null?'ok':(e&&e.k&&e.k.some(v=>v!=null))?'draft':'none';
+
+/* ---------- background molecular network ---------- */
+const cv=$('#net'),cx=cv.getContext('2d');let P=[],W,H,anim;
+const cols=['#ff3348','#2f7bff','#5fe04a','#38d6ff'];
+function sizeNet(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;const n=innerWidth<700?34:70;P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*devicePixelRatio,vy:(Math.random()-.5)*.35*devicePixelRatio,r:(1.2+Math.random()*2.4)*devicePixelRatio,c:cols[Math.random()*4|0]}))}
+function drawNet(){cx.clearRect(0,0,W,H);const L=150*devicePixelRatio;
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){cx.strokeStyle=`rgba(120,170,255,${(1-d/L)*.35})`;cx.lineWidth=devicePixelRatio;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  for(const p of P){cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=12*devicePixelRatio;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}cx.shadowBlur=0;
+  anim=requestAnimationFrame(drawNet)}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+sizeNet();addEventListener('resize',sizeNet);if(!reduce)drawNet();else{drawNet();cancelAnimationFrame(anim)}
+document.addEventListener('visibilitychange',()=>{if(reduce)return;if(document.hidden)cancelAnimationFrame(anim);else drawNet()});
+
+/* ---------- UI helpers ---------- */
+function show(id){for(const v of ['login','home','assess','review','admin'])$('#'+v).classList.toggle('hide',v!==id);$('#top').classList.toggle('hide',id==='login');$('#modeChip').classList.toggle('hide',id!=='login');scrollTo(0,0)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+function dialog(title,text,okLabel='Ya, lanjutkan',danger){return new Promise(res=>{const o=$('#ovl');o.innerHTML=`<div class="ov"><div class="glass dlg" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="acts"><button class="btn" id="dN">Batal</button><button class="btn pri" id="dY">${esc(okLabel)}</button></div></div></div>`;$('#dY').focus();$('#dN').onclick=()=>{o.innerHTML='';res(false)};$('#dY').onclick=()=>{o.innerHTML='';res(true)}})}
+function zoom(m){const o=$('#ovl');o.innerHTML=`<div class="ov" id="zo"><div class="zoomv"><img src="${m.file}" alt="${esc(label(m))} ukuran penuh"><button class="btn" id="zc">Tutup ✕</button></div></div>`;$('#zc').onclick=()=>o.innerHTML='';$('#zo').onclick=e=>{if(e.target.id==='zo')o.innerHTML=''}}
+function setSync(t){$('#sync').textContent=t}
+$('#modeChip').textContent=ONLINE?'● Online · Google Sheets':'● Mode preview · data tersimpan di browser ini';
+$('#modeChip').className='chip mode '+(ONLINE?'ok':'draft');
+
+/* ---------- login ---------- */
+const roles=[...CONFIG.JURORS.map(j=>({...j,kind:'jury'})),{...CONFIG.ADMIN,kind:'admin'}];
+let pick=roles[0];
+$('#roles').innerHTML=roles.map((r,i)=>`<button type="button" class="role" data-i="${i}" aria-pressed="${i===0}"><b>${esc(r.name)}</b><small>${r.kind==='admin'?'Rekap & peringkat':'Penilai independen'}</small></button>`).join('');
+$('#roles').onclick=e=>{const b=e.target.closest('.role');if(!b)return;pick=roles[+b.dataset.i];document.querySelectorAll('.role').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pin').focus()};
+if(!ONLINE)$('#demoHint').textContent=CONFIG.DEMO_HINT;
+let fails=0,lockUntil=0;
+$('#loginForm').onsubmit=async e=>{e.preventDefault();const err=$('#lgErr');err.textContent='';
+  if(Date.now()<lockUntil){err.textContent='Terlalu banyak percobaan. Coba lagi dalam '+Math.ceil((lockUntil-Date.now())/1000)+' detik.';return}
+  const pin=$('#pin').value.trim();if(!pin){err.textContent='Masukkan PIN.';return}
+  try{
+    let token=null;
+    if(ONLINE){const r=await api('login',{role:pick.id,pin});token=r.token}
+    else if(await sha(pin)!==pick.pinHash) throw new Error('PIN tidak sesuai.');
+    fails=0;$('#pin').value='';await enter(pick,token);
+  }catch(x){fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}err.textContent=x.message}
+};
+
+async function enter(r,token){
+  S={role:r.kind,user:r,token,data:null,cur:0};SS.set('titanSess',{id:r.id,token,at:Date.now()});
+  $('#who').textContent=r.name+(r.kind==='admin'?'':' · penilaian independen');
+  if(r.kind==='admin'){await openAdmin();return}
+  S.data=LS.get(KEY(r.id),blank());
+  if(ONLINE){try{setSync('Memuat dari server…');const j=await api('mine',{token});S.data=mergeServer(j.rows,j.submitted);LS.set(KEY(r.id),S.data);setSync('Tersinkron ✓')}catch(x){setSync('Offline · tersimpan lokal')}}
+  else setSync('Mode preview · tersimpan di browser');
+  renderHome();show('home');
+}
+function mergeServer(rows,submitted){const d=blank();d.submitted=!!submitted;for(const r of rows||[])d.scores[r.no]={k:r.k.map(v=>v===''||v==null?null:+v),note:r.note||'',t:r.t};return d}
+function logout(msg){S={role:null};SS.del('titanSess');$('#ovl').innerHTML='';show('login');if(msg)$('#lgErr').textContent=msg}
+$('#logout').onclick=()=>logout();
+let idle;const bump=()=>{clearTimeout(idle);if(S.role)idle=setTimeout(()=>logout('Sesi berakhir karena tidak ada aktivitas. Silakan masuk kembali.'),CONFIG.IDLE_MINUTES*60000)};
+['click','keydown','touchstart'].forEach(ev=>addEventListener(ev,bump,{passive:true}));
+
+/* ---------- juror home ---------- */
+function ringSVG(n,t){const R=50,L=2*Math.PI*R,p=t?n/t:0;return `<svg width="118" height="118" viewBox="0 0 118 118"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff3348"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#5fe04a"/></linearGradient></defs><circle cx="59" cy="59" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle cx="59" cy="59" r="${R}" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)" data-to="${L*(1-p)}"/></svg><div class="v">${n}/${t}<small>dinilai</small></div>`}
+function renderHome(){const d=S.data,n=doneCount(d);
+  $('#ring').innerHTML=ringSVG(n,M.length);requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('#ring circle[data-to]');if(c)c.style.strokeDashoffset=c.dataset.to}));
+  $('#homeTitle').textContent=d.submitted?'Penilaian final sudah terkirim':`Selamat bertugas, ${S.user.name}`;
+  $('#homeSub').textContent=d.submitted?'Terima kasih. Nilai Anda terkunci dan bersifat rahasia.':n===M.length?'Semua maskot sudah dinilai. Silakan review lalu kirim final.':`${M.length-n} maskot belum dinilai lengkap. Progres tersimpan otomatis.`;
+  $('#goNext').classList.toggle('hide',d.submitted||n===M.length);
+  $('#goReview').textContent=d.submitted?'Lihat nilai saya':'Review & kirim final';
+  $('#grid').innerHTML=M.map((m,i)=>{const e=d.scores[m.no],s=scoreOf(e),st=d.submitted?'lock':status(e);
+    return `<button class="card" data-i="${i}" style="animation-delay:${i*35}ms"><div class="im"><img src="${m.file}" alt="${esc(label(m))}" loading="lazy" decoding="async"></div>${s!=null?`<span class="sc">${s.toFixed(1)}</span>`:''}<div class="meta"><span class="no">${esc(label(m))}</span><span class="chip ${st}">${{ok:'Lengkap',draft:'Draf',none:'Belum',lock:'Final'}[st]}</span></div></button>`}).join('');
+}
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)openAssess(+c.dataset.i)};
+$('#goNext').onclick=()=>{const i=M.findIndex(m=>scoreOf(S.data.scores[m.no])==null);openAssess(i<0?0:i)};
+$('#goReview').onclick=()=>openReview();
+
+/* ---------- assessment ---------- */
+const lvl=v=>v==null?'':v<=4?'Kurang':v<=6?'Cukup':v<=8?'Baik':'Sangat baik';
+function openAssess(i){S.cur=i;renderAssess();show('assess')}
+function renderAssess(){const m=M[S.cur],d=S.data,e=d.scores[m.no]||{k:C.map(()=>null),note:''},ro=d.submitted;
+  $('#stage').innerHTML=`<span class="tag">${m.no}</span><img src="${m.file}" alt="${esc(label(m))}"><span class="orig">File asli peserta</span><button class="btn zoom" id="zb">⤢ Perbesar</button>`;
+  $('#zb').onclick=()=>zoom(m);
+  $('#panel').className='glass panel'+(ro?' ro':'');
+  $('#panel').innerHTML=`<h2 style="font-size:26px">${esc(label(m))}</h2><p class="lead" style="margin:4px 0 0">${ro?'Penilaian final — hanya baca.':'Beri nilai 1–10 untuk setiap kriteria. Tersimpan otomatis.'}</p>`+
+   C.map((c,ci)=>`<div class="crit"><h3>${esc(c.name)}<em>bobot ${c.w}%</em></h3><p>${esc(c.d)}</p><div class="seg" data-c="${ci}" role="radiogroup" aria-label="${esc(c.name)}">${Array.from({length:10},(_,v)=>`<button type="button" role="radio" aria-checked="${e.k[ci]===v+1}" class="${e.k[ci]===v+1?'on':''}" data-v="${v+1}">${v+1}</button>`).join('')}</div><div class="lvl">${lvl(e.k[ci])}</div></div>`).join('')+
+   `<div class="crit" style="border:0"><h3>Catatan juri <em>opsional · rahasia</em></h3><textarea id="note" placeholder="Kelebihan, kekurangan, atau saran untuk desain ini">${esc(e.note)}</textarea></div>`;
+  $('#prev').disabled=S.cur===0;const sm=innerWidth<640;$('#next').textContent=S.cur===M.length-1?(sm?'Review ›':'Simpan & review ›'):(ro?'Berikutnya ›':(sm?'Lanjut ›':'Simpan & lanjut ›'));
+  updTot(e,false);
+}
+let lastTot=null;
+function updTot(e,animate=true){const s=scoreOf(e),el=$('#tot');if(s==null){el.textContent='—';lastTot=null;return}
+  if(!animate||reduce||lastTot==null){el.textContent=s.toFixed(2);lastTot=s;return}
+  const a=lastTot,t0=performance.now();lastTot=s;const step=t=>{const p=Math.min(1,(t-t0)/450);el.textContent=(a+(s-a)*(1-(1-p)**3)).toFixed(2);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function entry(){const m=M[S.cur];return S.data.scores[m.no]||(S.data.scores[m.no]={k:C.map(()=>null),note:'',t:null})}
+$('#panel').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b||S.data.submitted)return;
+  const ci=+b.parentElement.dataset.c,v=+b.dataset.v,en=entry();en.k[ci]=v;en.t=Date.now();
+  b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
+  b.parentElement.nextElementSibling.textContent=lvl(v);updTot(en);persist(M[S.cur].no)});
+$('#panel').addEventListener('input',e=>{if(e.target.id!=='note'||S.data.submitted)return;const en=entry();en.note=e.target.value.slice(0,1000);en.t=Date.now();persist(M[S.cur].no)});
+$('#prev').onclick=()=>{if(S.cur>0){S.cur--;renderAssess();scrollTo(0,0)}};
+$('#next').onclick=()=>{if(S.cur<M.length-1){S.cur++;renderAssess();scrollTo(0,0)}else openReview()};
+$('#toGrid').onclick=()=>{renderHome();show('home')};
+addEventListener('keydown',e=>{if($('#assess').classList.contains('hide')||e.target.tagName==='TEXTAREA'||$('#ovl').innerHTML)return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+
+/* ---------- persistence ---------- */
+const pending=new Set();let tmr;
+function persist(no){LS.set(KEY(S.user.id),S.data);if(!ONLINE){setSync('Tersimpan otomatis ✓');return}
+  pending.add(no);setSync('Menyimpan…');clearTimeout(tmr);tmr=setTimeout(flush,900)}
+async function flush(){const nos=[...pending];pending.clear();
+  try{await api('save',{token:S.token,items:nos.map(no=>({no,k:S.data.scores[no].k,note:S.data.scores[no].note}))});setSync('Tersinkron ✓')}
+  catch(x){nos.forEach(n=>pending.add(n));setSync('Gagal sinkron · tersimpan lokal');if(/sesi/i.test(x.message))logout(x.message)}}
+addEventListener('beforeunload',e=>{if(pending.size){e.preventDefault();e.returnValue=''}});
+
+/* ---------- review & submit ---------- */
+function openReview(){const d=S.data,n=doneCount(d);
+  $('#revLead').textContent=d.submitted?`Dikirim final pada ${new Date(d.submittedAt||Date.now()).toLocaleString('id-ID')}. Nilai terkunci.`:n<M.length?`${M.length-n} maskot belum lengkap (baris merah). Lengkapi dulu sebelum mengirim final.`:'Semua maskot sudah dinilai. Periksa sekali lagi, lalu kirim final. Setelah dikirim, nilai tidak dapat diubah.';
+  $('#revTable').innerHTML=`<thead><tr><th>Maskot</th>${C.map((c,i)=>`<th title="${esc(c.name)}">K${i+1}<br>${c.w}%</th>`).join('')}<th>Total</th><th></th></tr></thead><tbody>`+
+   M.map((m,i)=>{const e=d.scores[m.no],s=scoreOf(e);return `<tr class="${s==null?'miss':''}"><td><img class="thumb" src="${m.file}" alt="" loading="lazy">${esc(label(m))}</td>${C.map((c,ci)=>`<td class="num">${e&&e.k[ci]!=null?e.k[ci]:'–'}</td>`).join('')}<td class="num"><b>${s!=null?s.toFixed(2):'–'}</b></td><td><button class="btn" data-i="${i}" style="min-height:36px;padding:6px 12px">${d.submitted?'Lihat':'Ubah'}</button></td></tr>`}).join('')+'</tbody>';
+  $('#submit').classList.toggle('hide',d.submitted);$('#submit').disabled=n<M.length;show('review')}
+$('#revTable').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openAssess(+b.dataset.i)};
+$('#revBack').onclick=()=>{renderHome();show('home')};
+$('#submit').onclick=async()=>{
+  if(!await dialog('Kirim penilaian final?','Nilai 20 maskot akan dikunci dan dikirim ke panitia. Setelah ini Anda tidak dapat mengubah nilai.','Kirim final'))return;
+  try{if(ONLINE){await flush();await api('submit',{token:S.token})}
+    S.data.submitted=true;S.data.submittedAt=Date.now();LS.set(KEY(S.user.id),S.data);burst();toast('Penilaian final terkirim. Terima kasih!');openReview()}
+  catch(x){toast('Gagal mengirim: '+x.message)}};
+function burst(){if(reduce)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:25;pointer-events:none';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const g=c.getContext('2d');
+  const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,c:cols[Math.random()*4|0],s:3+Math.random()*4}));let f=0;
+  (function t(){g.clearRect(0,0,c.width,c.height);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s)}if(++f<110)requestAnimationFrame(t);else c.remove()})()}
+
+/* ---------- admin ---------- */
+let A={tab:'status',juries:[],force:false};
+async function openAdmin(){show('admin');$('#apane').innerHTML='<p class="lead">Memuat data…</p>';
+  try{
+    if(ONLINE){const j=await api('results',{token:S.token});A.juries=CONFIG.JURORS.map(J=>({...J,data:mergeServer(j.rows.filter(r=>r.juror===J.id),j.submitted[J.id])}))}
+    else A.juries=CONFIG.JURORS.map(J=>({...J,data:LS.get(KEY(J.id),blank())}));
+    setSync(ONLINE?'Data server ✓':'Data browser ini');renderAdmin()
+  }catch(x){$('#apane').innerHTML=`<p class="err">${esc(x.message)}</p>`}}
+function ranking(){const fin=A.juries.filter(j=>j.data.submitted||A.force);
+  const rows=M.map(m=>{const per=A.juries.map(j=>(j.data.submitted||A.force)?scoreOf(j.data.scores[m.no]):null),got=per.filter(v=>v!=null);
+    const kav=C.map((c,ci)=>{const v=fin.map(j=>j.data.scores[m.no]).filter(e=>scoreOf(e)!=null).map(e=>e.k[ci]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+    return {m,per,avg:got.length?got.reduce((a,b)=>a+b,0)/got.length:null,n:got.length,kav}});
+  rows.sort((a,b)=>(b.avg??-1)-(a.avg??-1)||(b.kav[1]??0)-(a.kav[1]??0)||(b.kav[0]??0)-(a.kav[0]??0));
+  const same=(a,b)=>a&&b&&a.avg!=null&&b.avg!=null&&Math.abs(a.avg-b.avg)<1e-9&&Math.abs((a.kav[1]??0)-(b.kav[1]??0))<1e-9&&Math.abs((a.kav[0]??0)-(b.kav[0]??0))<1e-9;
+  rows.forEach((r,i)=>{if(r.avg==null){r.rank='–';return}r.rank=same(r,rows[i-1])?rows[i-1].rank:i+1;r.tie=same(r,rows[i-1])||same(r,rows[i+1])});return rows}
+function renderAdmin(){const tabs=[['status','Status juri'],['rank','Peringkat'],['matrix','Matriks nilai'],['tools','Ekspor & data']];
+  $('#atabs').innerHTML=tabs.map(([k,t])=>`<button class="btn" role="tab" aria-selected="${A.tab===k}" data-k="${k}">${t}</button>`).join('');
+  const allFinal=A.juries.every(j=>j.data.submitted),gate=CONFIG.HIDE_RESULTS_UNTIL_ALL_FINAL&&!allFinal&&!A.force,P=$('#apane');
+  if(A.tab==='status'){P.innerHTML=`<div class="jst">${A.juries.map((j,i)=>{const n=doneCount(j.data);return `<div class="glass" style="animation:rise .5s ${i*.1}s backwards"><h3>${esc(j.name)}</h3><div class="prog"><i style="width:0" data-w="${n/M.length*100}%"></i></div><span class="chip ${j.data.submitted?'lock':n?'draft':'none'}">${j.data.submitted?'Final terkirim':n?`Draf ${n}/${M.length}`:'Belum mulai'}</span></div>`}).join('')}</div><p class="lead" style="margin-top:16px">${allFinal?'Ketiga juri sudah mengirim final. Hasil siap direkap.':'Isi nilai juri tidak ditampilkan di sini agar penilaian tetap independen sampai semua juri mengirim final.'}</p>`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>P.querySelectorAll('.prog i').forEach(i=>i.style.width=i.dataset.w)));return}
+  if(A.tab!=='tools'&&gate){P.innerHTML=`<div class="glass locked"><h3>Hasil masih tersegel</h3><p class="lead">Peringkat dibuka setelah ketiga juri mengirim penilaian final (${A.juries.filter(j=>j.data.submitted).length}/3).</p><button class="btn" id="force">Buka sementara (khusus admin)</button></div>`;$('#force').onclick=async()=>{if(await dialog('Buka hasil sementara?','Hasil sementara hanya memakai nilai juri yang sudah final. Jangan bagikan sebelum penilaian selesai.','Buka')){A.force=true;renderAdmin()}};return}
+  const R=ranking();
+  if(A.tab==='rank'){const top=R.filter(r=>r.avg!=null).slice(0,3);
+    P.innerHTML=(top.length?`<div class="podium">${top.map((r,i)=>`<div class="pd p${i+1}" style="animation-delay:${[.3,0,.5][i]}s"><span class="rk">JUARA ${r.rank}${r.tie?' · SERI':''}</span><img src="${r.m.file}" alt="${esc(label(r.m))}"><b>${r.avg.toFixed(2)}</b><div>${esc(label(r.m))}</div></div>`).join('')}</div>`:'')+
+     `<div class="glass scroll" style="padding:8px 14px"><table class="stack"><thead><tr><th>Peringkat</th><th>Maskot</th>${A.juries.map(j=>`<th>${esc(j.name.replace('Dewan Juri ',''))}</th>`).join('')}<th>Rata-rata</th></tr></thead><tbody>${R.map(r=>`<tr><td class="num ${r.rank===1?'rk1':''}">${r.rank}${r.tie?' <span class="chip draft">seri</span>':''}</td><td><img class="thumb" src="${r.m.file}" alt="" loading="lazy">${esc(label(r.m))}</td>${r.per.map(v=>`<td class="num">${v!=null?v.toFixed(2):'–'}</td>`).join('')}<td class="num"><b>${r.avg!=null?r.avg.toFixed(2):'–'}</b></td></tr>`).join('')}</tbody></table></div><p class="lead" style="margin-top:12px">Nilai sama dibedakan dulu dengan rata-rata Kreativitas, lalu Relevansi identitas. Bila tetap sama, maskot ditandai <b>seri</b> dan diputuskan melalui rapat Dewan Juri.</p>`;return}
+  if(A.tab==='matrix'){P.innerHTML=`<div class="glass scroll" style="padding:8px 14px"><table><thead><tr><th>Maskot</th>${C.map((c,i)=>`<th title="${esc(c.name)}">K${i+1} rata²<br>${c.w}%</th>`).join('')}<th>Nilai akhir</th><th>Juri</th></tr></thead><tbody>${[...R].sort((a,b)=>a.m.no.localeCompare(b.m.no)).map(r=>`<tr><td><img class="thumb" src="${r.m.file}" alt="" loading="lazy">${esc(label(r.m))}</td>${r.kav.map(v=>`<td class="num">${v!=null?v.toFixed(2):'–'}</td>`).join('')}<td class="num"><b>${r.avg!=null?r.avg.toFixed(2):'–'}</b></td><td>${r.n}/3</td></tr>`).join('')}</tbody></table></div><p class="lead" style="margin-top:12px">${C.map((c,i)=>`K${i+1} = ${esc(c.name)}`).join(' · ')}</p>`;return}
+  if(A.tab==='tools'){P.innerHTML=`<div class="glass" style="padding:20px"><h3 style="font-family:Sora;font-size:18px;margin-bottom:8px">Ekspor rekap (CSV)</h3><p class="lead">Rekap peringkat + nilai rinci per juri, per kriteria, beserta catatan juri. Bisa dibuka di Excel atau Google Sheets.</p><div class="acts"><button class="btn pri" id="dl">Unduh CSV</button><button class="btn" id="cp">Salin CSV</button><button class="btn" id="rf">Muat ulang data</button></div>${ONLINE?'':`<hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3 style="font-family:Sora;font-size:18px;margin-bottom:8px">Data preview</h3><p class="lead">Hapus semua nilai uji coba di browser ini sebelum dipakai juri sungguhan.</p><button class="btn" id="rs">Hapus data preview</button>`}</div>`;
+    $('#dl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));a.download='Rekap_TITAN_Mascot_2026.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV diunduh')}catch(x){toast('Unduhan diblokir di preview, gunakan Salin CSV')}};
+    $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(csv());toast('CSV disalin ke clipboard')}catch(x){toast('Gagal menyalin')}};
+    $('#rf').onclick=()=>openAdmin();
+    if($('#rs'))$('#rs').onclick=async()=>{if(await dialog('Hapus data preview?','Semua nilai uji coba ketiga juri di browser ini akan dihapus permanen.','Hapus')){CONFIG.JURORS.forEach(j=>LS.del(KEY(j.id)));A.force=false;toast('Data preview dihapus');openAdmin()}}}
+}
+$('#atabs').onclick=e=>{const b=e.target.closest('button');if(b){A.tab=b.dataset.k;renderAdmin()}};
+function csv(){const q=v=>{const s=String(v??'');return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};const R=ranking(),L=[];
+  L.push(['REKAP TITAN MASCOT DESIGN COMPETITION 2026']);L.push(['Peringkat','No','Maskot',...A.juries.map(j=>j.name),'Rata-rata',...C.map((c,i)=>`K${i+1} rata-rata`)]);
+  R.forEach(r=>L.push([r.rank,r.m.no,label(r.m),...r.per.map(v=>v!=null?v.toFixed(2):''),r.avg!=null?r.avg.toFixed(2):'',...r.kav.map(v=>v!=null?v.toFixed(2):'')]));
+  L.push([]);L.push(['DETAIL PER JURI']);L.push(['Juri','Status','No','Maskot',...C.map((c,i)=>`K${i+1} ${c.name} (${c.w}%)`),'Total','Catatan']);
+  A.juries.forEach(j=>M.forEach(m=>{const e=j.data.scores[m.no];L.push([j.name,j.data.submitted?'FINAL':'DRAF',m.no,label(m),...C.map((c,ci)=>e&&e.k[ci]!=null?e.k[ci]:''),scoreOf(e)!=null?scoreOf(e).toFixed(2):'',e?e.note:''])}));
+  return L.map(r=>r.map(q).join(',')).join('\n')}
+
+/* ---------- resume session (same tab only) ---------- */
+const sess=SS.get('titanSess');
+if(sess&&Date.now()-sess.at<CONFIG.IDLE_MINUTES*60000){const r=roles.find(x=>x.id===sess.id);if(r)enter(r,sess.token).catch(()=>logout())}else show('login');
+}
+</script>
+</body>
+</html>
