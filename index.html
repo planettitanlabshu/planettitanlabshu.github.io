@@ -509,14 +509,22 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
   <section class="block" id="lab-network">
     <div class="sectionhead reveal"><div><div class="eyebrow">ONE PERTAMINA · COLLABORATION</div><h2>TITAN Connected Laboratory Universe</h2><p class="lead">Many Islands. Many Laboratories. One Spirit of Collaboration.</p></div></div>
     <figure class="titan-network-frame">
-      <img src="./laboratory-network.png" alt="Ilustrasi futuristik kepulauan Indonesia dan kolaborasi antarlaboratorium Planet TITAN" width="1648" height="928" loading="lazy" decoding="async"/>
-      <svg class="titan-network-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M 11 29 Q 25 18 42 45" class="titan-network-flow" style="--delay:0s;--beam:#9af7ff"/><path d="M 17 45 Q 29 25 42 45" class="titan-network-flow" style="--delay:-0.6s;--beam:#fff"/><path d="M 26 61 Q 33 44 42 45" class="titan-network-flow" style="--delay:-1.2s;--beam:#72ffb6"/><path d="M 42 45 Q 53 20 65 37" class="titan-network-flow" style="--delay:-1.7999999999999998s;--beam:#9af7ff"/><path d="M 65 37 Q 79 23 91 49" class="titan-network-flow" style="--delay:-2.4s;--beam:#fff"/><path d="M 42 45 Q 52 42 63 65" class="titan-network-flow" style="--delay:-3s;--beam:#72ffb6"/><path d="M 63 65 Q 77 41 91 49" class="titan-network-flow" style="--delay:-3.5999999999999996s;--beam:#9af7ff"/><path d="M 26 61 Q 44 48 63 65" class="titan-network-flow" style="--delay:-4.2s;--beam:#fff"/><path d="M 11 29 Q 31 8 50 14" class="titan-network-flow" style="--delay:-4.8s;--beam:#72ffb6"/><path d="M 91 49 Q 77 12 50 14" class="titan-network-flow" style="--delay:-5.3999999999999995s;--beam:#9af7ff"/>
-        <circle cx="11" cy="29" r=".85" class="titan-network-pulse" style="--delay:0s"/><circle cx="17" cy="45" r=".85" class="titan-network-pulse" style="--delay:-0.4s"/><circle cx="26" cy="61" r=".85" class="titan-network-pulse" style="--delay:-0.8s"/><circle cx="42" cy="45" r=".85" class="titan-network-pulse" style="--delay:-1.2000000000000002s"/><circle cx="65" cy="37" r=".85" class="titan-network-pulse" style="--delay:-1.6s"/><circle cx="63" cy="65" r=".85" class="titan-network-pulse" style="--delay:-2s"/><circle cx="91" cy="49" r=".85" class="titan-network-pulse" style="--delay:-2.4000000000000004s"/>
-        <ellipse cx="50" cy="15" rx="12" ry="4" class="titan-network-orbit"/>
-      </svg>
-      <span class="titan-network-shine" aria-hidden="true"></span>
+      <video id="titan-network-video" autoplay muted loop playsinline controls preload="metadata" poster="./laboratory-network.png" width="1280" height="720" aria-label="Video TITAN Connected Laboratory Universe" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain">
+        <source src="./titan-homepage.mp4" type="video/mp4"/>
+      </video>
+      <img id="titan-network-fallback" src="./laboratory-network.png" alt="Ilustrasi futuristik kepulauan Indonesia dan kolaborasi antarlaboratorium Planet TITAN" width="1648" height="928" loading="lazy" decoding="async" style="display:none"/>
     </figure>
+    <script>
+    (function(){
+      const video=document.getElementById('titan-network-video');
+      const fallback=document.getElementById('titan-network-fallback');
+      const showFallback=()=>{video.style.display='none';fallback.style.display='block';};
+      video.muted=true;
+      video.addEventListener('error',showFallback);
+      video.querySelector('source').addEventListener('error',showFallback);
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause();}
+    })();
+    </script>
     <p class="titan-network-caption">Menghubungkan laboratorium, berbagi pengetahuan, dan menciptakan nilai melalui semangat One Pertamina.</p>
     <p class="titan-network-note">Visualisasi visi kolaborasi; bukan peta lokasi atau status integrasi digital aktual.</p>
   </section>
