@@ -400,7 +400,7 @@ function openReview(){const d=S.data,n=doneCount(d);
 $('#revTable').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openAssess(+b.dataset.i)};
 $('#revBack').onclick=()=>{renderHome();show('home')};
 $('#submit').onclick=async()=>{
-  if(!await dialog('Kirim penilaian final?','Nilai 20 maskot akan dikunci. Unduh file hasil final dan kirim secara pribadi kepada koordinator. Setelah ini Anda tidak dapat mengubah nilai.','Kirim final'))return;
+  if(!await dialog('Kirim penilaian final?','Nilai 20 maskot akan dikunci. Simpan hasil final sebagai PDF dan kirim secara pribadi kepada koordinator. Setelah ini Anda tidak dapat mengubah nilai.','Kirim final'))return;
   try{if(ONLINE){await flush();await api('submit',{token:S.token})}
     S.data.submitted=true;S.data.submittedAt=Date.now();LS.set(KEY(S.user.id),S.data);burst();toast(ONLINE?'Penilaian final terkirim. Terima kasih!':'Final tersimpan. Unduh file hasil untuk koordinator.');openReview()}
   catch(x){toast('Gagal mengirim: '+x.message)}};
@@ -452,11 +452,14 @@ function csv(){const q=v=>{const s=String(v??'');return /[",\n;]/.test(s)?'"'+s.
 /* Offline final-file transfer */
 function exportFinal(){
  if(!S.data?.submitted)return;
- const payload={format:'TITAN-MASCOT-2026-v1',juror:S.user.id,data:S.data};
- const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.href=url;a.download='TITAN_FINAL_'+S.user.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const w=window.open('','_blank');if(!w){toast('Izinkan pop-up untuk menyimpan PDF.');return;}
+ const logo=new URL('logo_planet_titan.jpg',location.href).href;
+ const rows=M.map(m=>{const e=S.data.scores[m.no];return '<tr><td>'+esc(label(m))+'</td>'+C.map((c,i)=>'<td>'+esc(e?.k?.[i]??'–')+'</td>').join('')+'<td><b>'+esc(scoreOf(e)?.toFixed(2)??'–')+'</b></td></tr>'}).join('');
+ w.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>TITAN_FINAL_'+esc(S.user.id)+'</title><style>@page{size:A4 portrait;margin:12mm}body{font:11px Arial,sans-serif;color:#17283e;margin:0}header{display:flex;align-items:center;gap:16px;border-bottom:2px solid #244b78;padding-bottom:10px}header img{width:58px;height:58px;object-fit:contain}h1{font-size:18px;margin:4px 0}h2{font-size:13px;margin:4px 0}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #aab8c8;padding:5px;text-align:center}th{background:#e8eff7}td:first-child{text-align:left}tr{break-inside:avoid}p{margin:5px 0}.sign{text-align:right;margin-top:15px;break-inside:avoid}.sign div{margin-top:35px}button{padding:10px;margin:12px 0}@media print{button{display:none}}</style></head><body><header><img src="'+esc(logo)+'" alt="Logo Planet TITAN"><div>CoP PLANET TITAN LABORATORIUM SHU<h1>HASIL PENILAIAN DEWAN JURI</h1><h2>TITAN Mascot Design Competition 2026</h2></div></header><p><b>Juri:</b> '+esc(S.user.name)+' | <b>Jumlah kandidat:</b> '+M.length+'</p><p><b>Final:</b> '+esc(new Date(S.data.submittedAt||Date.now()).toLocaleString('id-ID'))+'</p><table><thead><tr><th>Kandidat</th>'+C.map((c,i)=>'<th>K'+(i+1)+' ('+c.w+'%)</th>').join('')+'<th>Nilai akhir</th></tr></thead><tbody>'+rows+'</tbody></table><h2>Kriteria penilaian</h2>'+C.map((c,i)=>'<p>K'+(i+1)+' — '+esc(c.name)+' ('+c.w+'%)</p>').join('')+'<div class="sign">'+esc(S.user.name)+'<div>(................................)</div></div><button onclick="window.print()">Simpan sebagai PDF / Cetak</button></body></html>');
+ w.document.close();const print=()=>{w.focus();w.print()};const im=w.document.querySelector('img');if(im&&!im.complete){im.addEventListener('load',print,{once:true});im.addEventListener('error',print,{once:true})}else print();
 }
 const oldReview=openReview;
-openReview=function(){oldReview();let b=document.querySelector('#exportFinal');if(!b){b=document.createElement('button');b.id='exportFinal';b.className='btn pri';b.textContent='Unduh file hasil final';b.onclick=exportFinal;document.querySelector('#review .bar').appendChild(b)}b.classList.toggle('hide',!S.data.submitted||ONLINE);};
+openReview=function(){oldReview();let b=document.querySelector('#exportFinal');if(!b){b=document.createElement('button');b.id='exportFinal';b.className='btn pri';b.textContent='Unduh Hasil Penilaian (PDF)';b.onclick=exportFinal;document.querySelector('#review .bar').appendChild(b)}b.classList.toggle('hide',!S.data.submitted||ONLINE);};
 const oldAdmin=renderAdmin;
 renderAdmin=function(){oldAdmin();if(ONLINE||A.tab!=='tools')return;
  const p=document.createElement('div');p.className='glass';p.style.cssText='padding:20px;margin-top:16px';p.innerHTML='<h3>Impor hasil final juri</h3><p class="lead">Pilih file JSON final dari masing-masing juri. Simpan file asli sebagai bukti.</p><input type="file" accept=".json,application/json" multiple id="importFinal"><p id="importStatus" role="status"></p>';$('#apane').appendChild(p);
