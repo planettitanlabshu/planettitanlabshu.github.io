@@ -519,6 +519,13 @@ footer{padding:90px 0 36px;overflow:hidden;border-top:1px solid rgba(77,255,46,.
   .reveal{opacity:1;transform:none}
   .ev-media::after,.trail,.cursor-glow{display:none}
 }
+
+.ev-media .mascot-slides{position:absolute;inset:0;background:radial-gradient(ellipse at center,#233e73,#080e24 75%);overflow:hidden}
+.ev-media .mascot-slide{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:22% 3% 8%;opacity:0;animation:mascotCardFade 16s infinite;animation-delay:var(--delay)}
+.ev-media .mascot-slide img,.ev-card:hover .ev-media .mascot-slide img{width:100%;height:100%;min-height:0;object-fit:contain;transform:none;filter:none}
+.ev-media .mascot-slide:first-child{opacity:1}
+@keyframes mascotCardFade{0%,22%{opacity:1}25%,97%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ev-media .mascot-slide{animation:none;opacity:0}.ev-media .mascot-slide:first-child{opacity:1}}
 </style>
 </head>
 <body>
@@ -916,7 +923,7 @@ function docsHtml(ev){
 }
 function mediaHtml(ev, featured){
   const src = esc(safeUrl(ev.thumbnail));
-  const img = ev.thumbnail ? (featured?'<img class="bg" src="'+src+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<img class="main" src="'+src+'" alt="Thumbnail '+esc(ev.title)+'" loading="lazy" decoding="async" onerror="this.remove()">' : "";
+  const img = ev.id === "TITAN-EVT-2026-002" ? "<div class=\"mascot-slides\" role=\"img\" aria-label=\"Galeri 20 kandidat maskot bergantian\"><div class=\"mascot-slide\" style=\"--delay:0s\"><img src=\"2026/mascot-competition/jury/maskot_01.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_02.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_03.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_04.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_05.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"></div><div class=\"mascot-slide\" style=\"--delay:-12s\"><img src=\"2026/mascot-competition/jury/maskot_06.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_07.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_08.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_09.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_10.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"></div><div class=\"mascot-slide\" style=\"--delay:-8s\"><img src=\"2026/mascot-competition/jury/maskot_11.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_12.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_13.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_14.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_15.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"></div><div class=\"mascot-slide\" style=\"--delay:-4s\"><img src=\"2026/mascot-competition/jury/maskot_16.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_17.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_18.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_19.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"><img src=\"2026/mascot-competition/jury/maskot_20.png\" alt=\"\" decoding=\"async\" loading=\"lazy\"></div></div>" : ev.thumbnail ? (featured?'<img class="bg" src="'+src+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<img class="main" src="'+src+'" alt="Thumbnail '+esc(ev.title)+'" loading="lazy" decoding="async" onerror="this.remove()">' : "";
   return '<div class="ev-media"><div class="noimg">'+ICON.flask+'</div>'+img+
     '<div class="ev-chips"><span class="cat" style="--cc:'+esc(colorOf(ev.category))+'"><i></i>'+esc(ev.category)+'</span>'+statusBadge(ev)+'</div>'+
     '<span class="corner tl"></span><span class="ev-id">'+esc(ev.id)+'</span></div>';
