@@ -3,7 +3,7 @@
     "name": "TITAN Events & Competition Center",
     "owner": "CoP Planet TITAN Laboratorium SHU",
     "version": "1.0",
-    "lastUpdated": "2026-12-14"
+    "lastUpdated": "2026-12-15"
   },
   "categories": {
     "Interlaboratory Comparison": {
@@ -70,6 +70,26 @@
       "featured": true,
       "statusOverride": null,
       "year": 2027,
+      "documents": []
+    },
+    {
+      "id": "TITAN-EVT-2026-002",
+      "title": "TITAN Mascot Design Competition 2026",
+      "category": "Competition",
+      "type": "competition",
+      "description": "Kompetisi desain maskot resmi CoP Planet TITAN Laboratorium SHU dengan 20 kandidat. Pengumpulan karya ditutup 14 Desember 2026, dilanjutkan penilaian Dewan Juri dan pengumuman juara pada 18 Desember 2026.",
+      "startDate": "2026-12-07T00:00:00+07:00",
+      "endDate": "2026-12-19T00:00:00+07:00",
+      "displayDate": "7–18 Desember 2026",
+      "timezone": "WIB",
+      "location": "Online",
+      "coordinator": "CoP Planet TITAN Laboratorium SHU",
+      "host": "CoP Planet TITAN Laboratorium SHU",
+      "thumbnail": "2026/mascot-competition/jury/logo_planet_titan.jpg",
+      "detailUrl": "../#mascot-galaxy",
+      "featured": false,
+      "statusOverride": null,
+      "year": 2026,
       "documents": []
     }
   ]
