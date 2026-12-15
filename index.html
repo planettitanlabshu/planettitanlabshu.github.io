@@ -738,19 +738,19 @@ let auto=!reduce,cur=0;setInterval(()=>{if(auto&&!paused){cur=(cur+1)%5;showP(cu
 })();
 </script>
 <audio id="titan-background-music" preload="auto" loop src="./Satu%20Semangat%2C%20Planet%20TITAN%20%28Bass%20Boost%29.mp3"></audio>
-<button type="button" id="titan-music-toggle" aria-pressed="false" aria-label="Putar musik Satu Semangat, Planet TITAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3"/></svg><span>Music OFF</span></button>
+<button type="button" id="titan-music-toggle" aria-pressed="true" aria-label="Nonaktifkan musik Satu Semangat, Planet TITAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3"/></svg><span>Music ON</span></button>
 <script>
 (function(){
  const music=document.getElementById('titan-background-music'),button=document.getElementById('titan-music-toggle'),label=button.querySelector('span');
  let wanted=true;
  try{wanted=localStorage.getItem('titan-music-enabled')!=='false'}catch(e){}
  music.volume=.3;
- function sync(){const playing=!music.paused;label.textContent=playing?'Music ON':'Music OFF';button.setAttribute('aria-pressed',String(playing));button.setAttribute('aria-label',playing?'Hentikan musik Satu Semangat, Planet TITAN':'Putar musik Satu Semangat, Planet TITAN')}
+ function sync(){label.textContent=wanted?'Music ON':'Music OFF';button.setAttribute('aria-pressed',String(wanted));button.setAttribute('aria-label',wanted?'Nonaktifkan musik Satu Semangat, Planet TITAN':'Aktifkan musik Satu Semangat, Planet TITAN');button.title=wanted&&music.paused?'Musik aktif; menunggu izin pemutaran browser':''}
  function start(){if(wanted&&music.paused)music.play().catch(sync)}
  function first(e){if(button.contains(e.target))return;start()}
  music.addEventListener('play',sync);music.addEventListener('pause',sync);music.addEventListener('error',sync);
  document.addEventListener('click',first,true);document.addEventListener('keydown',first,true);
- button.addEventListener('click',()=>{wanted=music.paused;try{localStorage.setItem('titan-music-enabled',String(wanted))}catch(e){}if(wanted)start();else music.pause();sync()});
+ button.addEventListener('click',()=>{wanted=!wanted;try{localStorage.setItem('titan-music-enabled',String(wanted))}catch(e){}if(wanted)start();else music.pause();sync()});
  sync();start();
 })();
 </script>
