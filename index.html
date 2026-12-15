@@ -91,7 +91,7 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .btn:hover{transform:translateY(-3px)}
 .hero-anthem{margin:20px 0 0;width:min(100%,380px)}
 .hero-anthem figcaption{margin-bottom:8px;color:#b7c9de;font-size:14px;font-weight:650}
-.hero-anthem audio{display:block;width:100%;height:44px;color-scheme:dark}
+#titan-music-toggle{position:fixed;right:18px;bottom:18px;z-index:1000;display:flex;align-items:center;gap:8px;padding:12px 17px;border:1px solid #65b9db;border-radius:999px;background:#101e32;color:#bceaff;font:600 13px system-ui;cursor:pointer;box-shadow:0 0 18px #65b9db30}#titan-music-toggle:focus-visible{outline:2px solid white;outline-offset:4px}#titan-music-toggle svg{width:18px;height:18px}
 .hero-meta{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
 .hero-meta div{border-left:2px solid var(--blue);padding-left:12px}
 .hero-meta div:nth-child(1){border-color:var(--red)}.hero-meta div:nth-child(3){border-color:var(--green)}
@@ -363,13 +363,7 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
         <a class="btn btn-primary" href="#portal">Explore the Universe <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#pillars">Five Pillars</a>
       </div>
-      <figure class="hero-anthem">
-        <figcaption id="hero-anthem-title">Satu Semangat, Planet TITAN</figcaption>
-        <audio controls preload="none" aria-labelledby="hero-anthem-title">
-          <source src="./Satu%20Semangat%2C%20Planet%20TITAN%20%28Bass%20Boost%29.mp3" type="audio/mpeg"/>
-          <a href="./Satu%20Semangat%2C%20Planet%20TITAN%20%28Bass%20Boost%29.mp3">Unduh lagu Satu Semangat, Planet TITAN</a>
-        </audio>
-      </figure>
+      
       <div class="hero-meta">
         <div><strong data-count="10">10</strong><span>DIGITAL DESTINATIONS</span></div>
         <div><strong data-count="5">05</strong><span>PILLARS OF EXCELLENCE</span></div>
@@ -741,6 +735,23 @@ document.querySelectorAll('.sat-link').forEach(link=>link.addEventListener('clic
 }));
 showP(0);
 let auto=!reduce,cur=0;setInterval(()=>{if(auto&&!paused){cur=(cur+1)%5;showP(cur)}},5000);
+})();
+</script>
+<audio id="titan-background-music" preload="auto" loop src="./Satu%20Semangat%2C%20Planet%20TITAN%20%28Bass%20Boost%29.mp3"></audio>
+<button type="button" id="titan-music-toggle" aria-pressed="false" aria-label="Putar musik Satu Semangat, Planet TITAN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3"/></svg><span>Music OFF</span></button>
+<script>
+(function(){
+ const music=document.getElementById('titan-background-music'),button=document.getElementById('titan-music-toggle'),label=button.querySelector('span');
+ let wanted=true;
+ try{wanted=localStorage.getItem('titan-music-enabled')!=='false'}catch(e){}
+ music.volume=.3;
+ function sync(){const playing=!music.paused;label.textContent=playing?'Music ON':'Music OFF';button.setAttribute('aria-pressed',String(playing));button.setAttribute('aria-label',playing?'Hentikan musik Satu Semangat, Planet TITAN':'Putar musik Satu Semangat, Planet TITAN')}
+ function start(){if(wanted&&music.paused)music.play().catch(sync)}
+ function first(e){if(button.contains(e.target))return;start()}
+ music.addEventListener('play',sync);music.addEventListener('pause',sync);music.addEventListener('error',sync);
+ document.addEventListener('click',first,true);document.addEventListener('keydown',first,true);
+ button.addEventListener('click',()=>{wanted=music.paused;try{localStorage.setItem('titan-music-enabled',String(wanted))}catch(e){}if(wanted)start();else music.pause();sync()});
+ sync();start();
 })();
 </script>
 </body>
