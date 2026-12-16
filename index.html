@@ -321,6 +321,7 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
 @media(prefers-reduced-motion:reduce){#lab-network .titan-network-flow,#lab-network .titan-network-pulse,#lab-network .titan-network-orbit,#lab-network .titan-network-shine{animation:none}#lab-network .titan-network-shine{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<style>@media (max-width: 767px){#lab-network .titan-network-frame{width:100% !important;}}</style>
 </head>
 <body id="top">
 <div class="aurora-clip" aria-hidden="true"><div class="aurora"></div></div>
@@ -502,7 +503,7 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
   <!-- TITAN LABORATORY NETWORK -->
   <section class="block" id="lab-network">
     <div class="sectionhead reveal"><div><div class="eyebrow">ONE PERTAMINA · COLLABORATION</div><h2>TITAN Connected Laboratory Universe</h2><p class="lead">Many Islands. Many Laboratories. One Spirit of Collaboration.</p></div></div>
-    <figure class="titan-network-frame">
+    <figure class="titan-network-frame" style="width:min(70%, 1000px);margin-inline:auto;border-radius:18px;box-shadow:0 0 22px rgba(56,189,248,.16)">
       <video id="titan-network-video" autoplay muted loop playsinline controls preload="metadata" poster="./laboratory-network.png" width="1280" height="720" aria-label="Video TITAN Connected Laboratory Universe" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain">
         <source src="./titan-homepage.mp4" type="video/mp4"/>
       </video>
