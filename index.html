@@ -170,6 +170,7 @@ section.block{padding:110px 0 40px}
 
 /* ---------- Portal ---------- */
 .portal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (min-width:1101px){.portal{grid-template-columns:repeat(8,minmax(0,1fr))}.portal>.tile{grid-column:span 2}.portal>.tile:nth-child(5){grid-column:2/span 2}}
 @media (max-width:1100px){.portal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;text-decoration:none;
   background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 18%,transparent),transparent 45%),var(--glass);
@@ -367,7 +368,7 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
       </div>
       
       <div class="hero-meta">
-        <div><strong data-count="8">8</strong><span>DIGITAL DESTINATIONS</span></div>
+        <div><strong data-count="7">7</strong><span>DIGITAL DESTINATIONS</span></div>
         <div><strong data-count="5">05</strong><span>PILLARS OF EXCELLENCE</span></div>
         <div><strong>2026–28</strong><span>MASA KEPENGURUSAN</span></div>
       </div>
@@ -531,9 +532,9 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
       <div>
         <div class="eyebrow">DISCOVER YOUR NEXT FRONTIER</div>
         <h2>Explore TITAN</h2>
-        <p class="lead">Delapan destinasi digital dalam satu ekosistem laboratorium.</p>
+        <p class="lead">Tujuh destinasi digital dalam satu ekosistem laboratorium.</p>
       </div>
-      <div class="counter mono"><b data-count="8">8</b>DIGITAL DESTINATIONS</div>
+      <div class="counter mono"><b data-count="7">7</b>DIGITAL DESTINATIONS</div>
     </div>
 
     <div class="portal stagger">
@@ -574,11 +575,6 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
         <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><rect height="44" rx="5" width="54" x="5" y="10"/><circle cx="43" cy="23" r="6"/><path d="m8 49 17-20 13 14 8-8 10 14"/></svg></span>
         <h3>Gallery &amp; News</h3><p>Berita dan dokumentasi</p><span class="status mono">COMING SOON</span>
       </button>
-      <a class="tile live active" href="/play-zone/" style="--accent:var(--cyan)">
-        <span class="num mono">08</span>
-        <span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 64 64"><path d="M20 20h24q10 0 13 12l4 13q2 10-7 9l-12-10H22L10 54q-9 1-7-9l4-13q3-12 13-12Z M19 28v14m-7-7h14"/><circle cx="45" cy="30" r="2"/><circle cx="51" cy="37" r="2"/></svg></span>
-        <h3>TITAN Play Zone</h3><p>Permainan interaktif dan petualangan digital</p><span class="status mono">EXPLORE ↗</span>
-      </a>
     </div>
   </section>
 
