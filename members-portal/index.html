@@ -403,6 +403,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 const API_URL="https://gxvionzsqhtrfpfnghxb.supabase.co";
 const PUBLISHABLE_KEY="sb_publishable_1YuGYJ7RgRqMvc_1pt870A_jGmwywEs";
 let titanSession=null, expiryTimer=null, contentRequest=0;
+let currentPrivateModule=null, privateViewGeneration=0, snapshotInFlight=null;
 const moduleKeys=['ai-consultant','strategic-work-plan','collaboration-engagement','performance-business-impact','administrator-command-center'];
 const AuthGateway={
   async signIn(credentials){
@@ -427,14 +428,16 @@ const AuthGateway={
   }
 };
 function closePrivateViewer(){
+  currentPrivateModule=null; privateViewGeneration++; snapshotInFlight=null;
   const d=document.getElementById('private-viewer'), f=document.getElementById('private-frame');
   f.removeAttribute('srcdoc'); f.src='about:blank';
   if(d.open)d.close();
 }
-function openPrivateViewer(item){
+function openPrivateViewer(item,key){
   const d=document.getElementById('private-viewer'), f=document.getElementById('private-frame');
   if(!titanSession||Date.now()>=titanSession.expiresAt)return;
   document.getElementById('private-viewer-title').textContent=item.title;
+  currentPrivateModule=key; privateViewGeneration++; snapshotInFlight=null;
   f.title=item.title; f.removeAttribute('src'); f.srcdoc=item.body.html;
   if(!d.open)d.showModal();
   document.getElementById('module-back').focus();
@@ -442,9 +445,25 @@ function openPrivateViewer(item){
 document.getElementById('module-back').addEventListener('click',()=>{closePrivateViewer();selectPortal(-1);});
 document.getElementById('module-logout').addEventListener('click',()=>backToGateway());
 document.getElementById('private-viewer').addEventListener('cancel',e=>{e.preventDefault();closePrivateViewer();selectPortal(-1);});
-addEventListener('message',e=>{
+addEventListener('message',async e=>{
   const frame=document.getElementById('private-frame'), viewer=document.getElementById('private-viewer');
-  if(e.source!==frame.contentWindow||e.origin!=='null'||!viewer.open||!titanSession||Date.now()>=titanSession.expiresAt||e.data?.type!=='titan-module-nav')return;
+  if(e.source!==frame.contentWindow||e.origin!=='null'||!viewer.open||!titanSession||Date.now()>=titanSession.expiresAt)return;
+  if(e.data?.type==='titan-admin-snapshot-request'){
+    if(currentPrivateModule!=='administrator-command-center'||titanSession.member.access_role!=='administrator'||typeof e.data.requestId!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(e.data.requestId)||snapshotInFlight!==null)return;
+    const session=titanSession, generation=privateViewGeneration, requestId=e.data.requestId, flight={};
+    snapshotInFlight=flight;
+    const valid=()=>titanSession===session&&privateViewGeneration===generation&&currentPrivateModule==='administrator-command-center'&&viewer.open&&Date.now()<session.expiresAt&&e.source===frame.contentWindow;
+    try{
+      const response=await fetch(API_URL+'/rest/v1/rpc/titan_admin_read_snapshot',{method:'POST',headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.token,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(12000)});
+      if(!response.ok)throw Error('Snapshot unavailable');
+      const data=await response.json();
+      if(!Array.isArray(data.members)||!Array.isArray(data.modules))throw Error('Invalid snapshot');
+      if(valid())frame.contentWindow.postMessage({type:'titan-admin-snapshot-response',requestId,ok:true,snapshot:data},'*');
+    }catch{if(valid())frame.contentWindow.postMessage({type:'titan-admin-snapshot-response',requestId,ok:false},'*');}
+    finally{if(snapshotInFlight===flight)snapshotInFlight=null;}
+    return;
+  }
+  if(e.data?.type!=='titan-module-nav')return;
   const dest=e.data.module;
   if(dest!=='universe'&&dest!=='strategic-work-plan')return;
   closePrivateViewer();selectPortal(-1);
@@ -467,7 +486,7 @@ async function loadProtectedModule(i){
     const rows=await res.json(); if(request!==contentRequest||titanSession!==session)return;
     if(Date.now()>=session.expiresAt){backToGateway('Sesi berakhir. Silakan masuk kembali.');return;}
     const page=rows.find(item=>item.body?.format==='sandboxed-html-v1'&&typeof item.body.html==='string');
-    if(page){target.textContent='Akses Administrator terverifikasi.';openPrivateViewer(page);return;}
+    if(page){target.textContent='Akses Administrator terverifikasi.';openPrivateViewer(page,moduleKeys[i]);return;}
     target.replaceChildren();
     if(!rows.length){target.textContent='Konten belum tersedia. Silakan coba lagi nanti.';return;}
     for(const item of rows){const el=document.createElement('p');el.textContent=item.title;target.appendChild(el);if(typeof item.body?.text==='string'){const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=item.body.text;target.appendChild(body);}}
