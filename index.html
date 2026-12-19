@@ -68,6 +68,29 @@ nav.menu{display:flex;align-items:center;gap:4px;flex:0 0 100%;flex-wrap:wrap}
 .motion-control::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 .paused .motion-control::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
 
+/* Floating Navigation — scoped exclusively to homepage header */
+header.top{background:linear-gradient(150deg,#0b1728ed,#050b17f5 56%,#101c30ed);border-bottom:1px solid #8db6db30;box-shadow:0 12px 28px #0005,inset 0 1px 0 #ffffff12;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+header.top .top-in{padding-block:11px 12px;gap:10px 16px}
+header.top .brand{gap:12px;align-items:center;min-width:0}
+header.top .brand-mark{position:relative;flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid #caecff8c;box-shadow:0 5px 0 #050b14,0 7px 13px #0009,0 0 18px #39c4ff27,inset 0 1px 2px #ffffff9c}
+header.top .brand-mark::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 2px 4px #ffffff40,inset 0 -3px 5px #0005}
+header.top .brand b{color:#f0f7ff;letter-spacing:.17em;font-size:15px;line-height:1.25;text-shadow:0 1px 0 #8291ab,0 2px 0 #34465e,0 4px 6px #0009}
+header.top .brand small{margin-top:4px;color:#aabbd2;font-size:10px;letter-spacing:.12em;line-height:1.2}
+header.top nav.menu{isolation:isolate;display:flex;align-items:stretch;flex:0 0 100%;min-width:0;gap:6px;padding:7px;border-radius:12px;background:linear-gradient(180deg,#080f1dcf,#152439b8);border:1px solid #4b617b52;box-shadow:inset 0 2px 7px #0005,0 4px 12px #0003;flex-wrap:wrap;justify-content:flex-start}
+header.top .menu :is(a,button){--nav-edge:#7797b34a;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 auto;min-height:34px;min-width:0;white-space:nowrap;text-align:center;padding:7px 9px;border:1px solid var(--nav-edge);border-radius:8px;background:linear-gradient(180deg,#27374c,#172538 54%,#111d2f);box-shadow:0 3px 0 #080f1b,0 5px 7px #0005,inset 0 1px 0 #ffffff20;color:#dce8f7;font-size:12px;font-weight:550;line-height:1.2;text-shadow:0 1px 2px #0008;cursor:pointer;transition:transform .19s ease,box-shadow .19s ease,border-color .19s ease,background .19s ease}
+header.top .menu :is(a,button) svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#9ebad4;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #0007)}
+header.top .menu :is(a,button):is(:hover,:focus-visible){transform:translateY(-2px);background:linear-gradient(180deg,#304b66,#1a334c 60%,#142a40);border-color:#76c9e6a6;box-shadow:0 5px 0 #080f1b,0 8px 13px #0006,0 0 10px #50caff20,inset 0 1px 0 #ffffff35;color:#f3fbff;outline:0}
+header.top .menu :is(a,button):focus-visible{outline:2px solid #a7e9ff;outline-offset:2px}
+header.top .menu :is(a,button):active{transform:translateY(1px);box-shadow:0 1px 0 #080f1b,inset 0 2px 4px #0004}
+header.top .menu [aria-current="page"]{background:linear-gradient(180deg,#2d516a,#1c354d 65%,#13283c);border-color:#70d1ed8c;box-shadow:0 3px 0 #091625,0 0 12px #52caff26,inset 0 1px 0 #e1f9ff38;color:#eafaff}
+header.top .menu [aria-current="page"] svg,header.top .menu :is(a,button):is(:hover,:focus-visible) svg{stroke:#a6eaff}
+header.top .menu-status{color:#d8c3ad;font-size:9px;font-weight:500;letter-spacing:0;white-space:nowrap;padding:2px 4px;border-radius:4px;background:#9f8c7521;border:1px solid #d8c3ad2b;text-shadow:none}
+header.top .motion-control{min-height:30px;font-size:11px;border-radius:8px;padding:6px 10px;background:linear-gradient(180deg,#1d3449,#101e31);box-shadow:0 2px 0 #080f1b,inset 0 1px 0 #ffffff16}
+@media(max-width:1100px){header.top .menu :is(a,button){font-size:11.5px;padding:7px 8px;gap:5px}}
+@media(max-width:680px){header.top .top-in{padding:10px 16px 12px;gap:10px 8px}header.top .brand-mark{width:36px;height:36px;flex-basis:36px}header.top .brand{gap:9px}header.top .brand b{font-size:13px;letter-spacing:.105em}header.top .brand small{display:block;font-size:8px;letter-spacing:.07em}header.top nav.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}header.top .menu :is(a,button){justify-content:flex-start;font-size:11px;white-space:normal;text-align:left;padding:7px 8px;gap:5px}header.top .menu :is(a,button):last-child{grid-column:1/-1;justify-content:center}header.top .menu :is(a,button) svg{width:13px;height:13px;flex-basis:13px}header.top .menu-status{font-size:8px;white-space:nowrap}header.top .motion-control{font-size:10px;padding:5px 7px;gap:5px}}
+@media(max-width:350px){header.top .brand b{font-size:11px}header.top .brand small{font-size:7px}header.top .motion-control{font-size:9px}header.top .menu :is(a,button){font-size:10.5px;gap:4px;padding-inline:6px}header.top .menu-status{white-space:normal}}
+@media(prefers-reduced-motion:reduce){header.top .menu :is(a,button){transition:none}header.top .menu :is(a,button):is(:hover,:focus-visible){transform:none}}
+
 .wrap{max-width:1240px;margin:auto;padding:0 28px}
 .eyebrow{font-size:11px;letter-spacing:.34em;color:var(--cyan);font-weight:700;display:inline-flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
@@ -346,7 +369,7 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
     </a>
     <button aria-pressed="false" class="motion-control" id="motion-control" type="button">Jeda animasi</button>
     <nav class="menu" aria-label="Navigasi utama">
-      <a href="#top" aria-current="page">Beranda</a>
+      <a href="#top" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Beranda</a>
     </nav>
   </div>
 </header>
@@ -539,6 +562,8 @@ document.querySelectorAll('#portal .tile').forEach(tile=>{
   item.removeAttribute('class');
   item.removeAttribute('style');
   item.textContent=tile.querySelector('h3').textContent;
+  const navIcon=tile.querySelector('.dimension-art svg');
+  if(navIcon){const icon=navIcon.cloneNode(true);icon.setAttribute('aria-hidden','true');item.prepend(icon)}
   if(item.matches('button')){
     item.setAttribute('aria-haspopup','dialog');
     const status=document.createElement('span');
