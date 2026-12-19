@@ -554,15 +554,15 @@ body.modal-open { overflow: hidden; }
 /* === TITAN Smart Digital Library === */
 #explore.section{padding-bottom:2.1rem}
 #explore .pillar[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 1px 0 #fff2,0 5px 0 #070e19,0 0 19px color-mix(in srgb,var(--accent) 18%,transparent)}
-#library.section{padding:2rem 0 2.5rem;scroll-margin-top:var(--header-h)}
+#library.section{padding:2rem 0 2.5rem;scroll-margin-top:0}
 #library .container,#governance .container{max-width:1050px}
 #library [hidden]{display:none!important}
 #library .section-head{margin:0 0 1rem}
 #library h2{font-size:clamp(1.5rem,2.65vw,2.05rem)}
 #library .library-tools{position:relative;top:auto;padding:12px 14px;margin:0 0 12px;border-radius:13px;background:linear-gradient(145deg,#17263d,#101b2c);border:1px solid #819bb943;box-shadow:inset 0 1px 0 #ffffff13,0 5px 0 #070e19,0 10px 22px #0003;gap:9px}
-#library .search{padding:0 11px;border-radius:8px;min-height:40px}
-#library .search input{font-size:.9rem;padding:9px 0}
-#library .filter-row{gap:6px;margin-top:9px}
+#library .search{padding:0;border-radius:8px;min-height:40px}
+#library .search input{font-size:.9rem;padding:9px 40px 9px 43px;height:42px;border-radius:8px}
+#library .filter-row{gap:6px;margin-top:9px;flex-wrap:wrap;overflow:visible}
 #library .chip{font-size:.76rem;min-height:32px;padding:5px 10px;gap:5px;border-radius:7px}
 #library .filter-meta{gap:8px;margin-top:8px}
 #library .result-count,#library .btn-reset,#library .active-pillar{font-size:.78rem}
