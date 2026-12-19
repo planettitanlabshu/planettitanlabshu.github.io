@@ -436,6 +436,14 @@ function openPrivateViewer(item){
 document.getElementById('module-back').addEventListener('click',()=>{closePrivateViewer();selectPortal(-1);});
 document.getElementById('module-logout').addEventListener('click',()=>backToGateway());
 document.getElementById('private-viewer').addEventListener('cancel',e=>{e.preventDefault();closePrivateViewer();selectPortal(-1);});
+addEventListener('message',e=>{
+  const frame=document.getElementById('private-frame'), viewer=document.getElementById('private-viewer');
+  if(e.source!==frame.contentWindow||e.origin!=='null'||!viewer.open||!titanSession||Date.now()>=titanSession.expiresAt||e.data?.type!=='titan-module-nav')return;
+  const dest=e.data.module;
+  if(dest!=='universe'&&dest!=='strategic-work-plan')return;
+  closePrivateViewer();selectPortal(-1);
+  if(dest==='strategic-work-plan')selectPortal(1);
+});
 addEventListener('pagehide',()=>{closePrivateViewer();titanSession=null;contentRequest++;clearTimeout(expiryTimer);});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 async function loadProtectedModule(i){
