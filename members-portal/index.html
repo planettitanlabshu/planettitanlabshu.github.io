@@ -284,7 +284,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
   </a>
   <div class="ctrls">
     <button class="chip" id="skip-intro" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l9 7-9 7zM17 5v14"/></svg><span class="t">Lewati intro</span><span class="sr-only">Lewati animasi pembuka</span></button>
-    <button class="chip" id="sound-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="snd-wave" d="M16 9l5 6M21 9l-5 6"/></svg><span class="t" id="sound-lbl">Suara: Mati</span><span class="sr-only">Nyalakan atau matikan suara</span></button>
+    <button class="chip" id="sound-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="snd-wave" d="M16 9l5 6M21 9l-5 6"/></svg><span class="t" id="sound-lbl">Suara: Ketuk</span><span class="sr-only">Nyalakan atau matikan suara</span></button>
     <button class="chip" id="pause-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path id="pause-ic" d="M8 5v14M16 5v14"/></svg><span class="t" id="pause-lbl">Jeda animasi</span><span class="sr-only">Jeda atau lanjutkan animasi</span></button>
   </div>
 </header>
@@ -374,6 +374,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 
 <dialog id="private-viewer" aria-labelledby="private-viewer-title">
   <div class="module-bar"><h2 id="private-viewer-title">TITAN Members Universe</h2><div class="module-actions">
+    <button type="button" class="btn ghost" id="module-sound" aria-pressed="false">Suara: Ketuk</button>
     <button type="button" class="btn ghost" id="module-back">← Members Universe</button>
     <button type="button" class="btn ghost" id="module-logout">Logout</button>
   </div></div>
@@ -551,9 +552,9 @@ PILLARS.forEach((p,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='pl'; b.style.setProperty('--c',p.hex);
   b.innerHTML=`<i aria-hidden="true"></i><span><span class="mono" style="font-size:10px;opacity:.7">${p.code}</span> ${p.name}</span><em>${p.meaning}</em>`;
   b.setAttribute('aria-label',`Pilar ${p.code}, ${p.name}: ${p.meaning}`);
-  b.addEventListener('mouseenter',()=>S.focusPillar=i); b.addEventListener('mouseleave',()=>S.focusPillar=-1);
+  b.addEventListener('mouseenter',()=>{S.focusPillar=i;Sound.note(i)}); b.addEventListener('mouseleave',()=>S.focusPillar=-1);
   b.addEventListener('focus',()=>S.focusPillar=i); b.addEventListener('blur',()=>S.focusPillar=-1);
-  b.addEventListener('click',()=>{ S.focusPillar = S.focusPillar===i ? -1 : i; announce(`${p.name}. ${p.meaning}.`); });
+  b.addEventListener('click',()=>{ if(matchMedia('(hover: none)').matches)Sound.note(i); S.focusPillar = S.focusPillar===i ? -1 : i; announce(`${p.name}. ${p.meaning}.`); });
   legend.appendChild(b);
   const t=document.createElement('div'); t.className='p-tag mono'; t.style.setProperty('--c',p.hex); t.textContent=`${p.code} · ${p.name}`; tags.appendChild(t);
 });
@@ -629,11 +630,8 @@ $('#pause-btn').addEventListener('click',()=>{
   $('#pause-btn').setAttribute('aria-pressed',String(S.paused)); $('#pause-lbl').textContent = S.paused?'Lanjutkan animasi':'Jeda animasi';
   $('#pause-ic').setAttribute('d', S.paused ? 'M7 5l12 7-12 7z' : 'M8 5v14M16 5v14');
 });
-$('#sound-btn').addEventListener('click',()=>{
-  const on=Sound.toggle(); $('#sound-btn').setAttribute('aria-pressed',String(on));
-  $('#sound-lbl').textContent = on ? 'Suara: Nyala' : 'Suara: Mati';
-  $('#snd-wave').setAttribute('d', on ? 'M16 8.5a5 5 0 010 7M19 6a9 9 0 010 12' : 'M16 9l5 6M21 9l-5 6');
-});
+$('#sound-btn').addEventListener('click',()=>Sound.toggle());
+$('#module-sound').addEventListener('click',()=>Sound.toggle());
 mqReduce.addEventListener?.('change',e=>{ S.reduced=e.matches; });
 addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
@@ -648,6 +646,84 @@ addEventListener('pointermove',e=>{ S.pointer.x=e.clientX/innerWidth*2-1; S.poin
    --------------------------------------------------------------------- */
 const Sound = {
   ctx:null, master:null, on:false, amb:null, noise:null, els:{},
+  wanted:true, starting:false, activated:false, visiblePaused:false, phraseTimer:null, phraseIndex:0,
+  welcomeGateway:false, welcomeUniverse:false, utterance:null, pillarMask:0,
+  sync(){
+    const label=this.on?'Suara: Nyala':this.wanted?'Suara: Ketuk':'Suara: Mati';
+    $('#sound-lbl').textContent=label; $('#module-sound').textContent=label;
+    for(const id of ['#sound-btn','#module-sound']) $(id).setAttribute('aria-pressed',String(this.on));
+    $('#snd-wave').setAttribute('d',this.on?'M16 8.5a5 5 0 010 7M19 6a9 9 0 010 12':'M16 9l5 6M21 9l-5 6');
+  },
+  save(){try{localStorage.setItem('titan-members-sonic-v1',String(this.wanted))}catch(e){}},
+  toggle(){
+    if(this.on||this.starting){this.wanted=false;this.save();this.disable();return}
+    this.wanted=true;this.save();this.enable();
+  },
+  async enable(resumeOnly=false){
+    if(this.on||!this.wanted||this.starting||document.hidden)return;
+    this.starting=true;
+    try{
+      if(!this.ctx&&!this.init())return;
+      await this.ctx.resume();
+      if(!this.wanted||document.hidden||this.ctx.state!=='running')return;
+      this.on=true;this.activated=true;
+      const t=this.ctx.currentTime;this.master.gain.cancelScheduledValues(t);this.master.gain.setTargetAtTime(.42,t,.35);
+      if(this.els.ambient){this.els.ambient.volume=.35;this.els.ambient.play().catch(()=>{})}
+      else if(!this.amb)this.startAmbient();
+      this.startPhrase();
+      if(!resumeOnly){
+        if(S.phase==='boot'||S.phase==='awakening')this.play('awakening');
+        else if(S.phase==='access'){this.play('activation');this.welcome(false)}
+        else if(S.phase==='universe'){this.play('activation');this.welcome(true)}
+      }
+    }catch(e){this.on=false}
+    finally{this.starting=false;this.sync()}
+  },
+  disable(){
+    this.on=false;clearInterval(this.phraseTimer);this.phraseTimer=null;
+    if(this.utterance){try{speechSynthesis.cancel()}catch(e){}this.utterance=null}
+    if(this.ctx&&this.master){
+      const t=this.ctx.currentTime;this.master.gain.cancelScheduledValues(t);this.master.gain.setTargetAtTime(0,t,.06);
+      if(this.amb)this.amb.gain.setTargetAtTime(.5,t,.1);
+      const ctx=this.ctx;setTimeout(()=>{if(!this.on&&!this.starting)ctx.suspend().catch(()=>{})},250);
+    }
+    if(this.els.ambient)this.els.ambient.pause();
+    this.sync();
+  },
+  startPhrase(){
+    if(this.phraseTimer||this.els.ambient)return;
+    const phrase=()=>{
+      if(!this.on||document.hidden)return;
+      const root=[220,196,246.94,261.63][this.phraseIndex++%4];
+      [1,1.5,2,2.5].forEach((r,i)=>this.tone(root*r,root*r,2.5,'sine',.024,.65*i));
+      this.tone(root/2,root/2,5.2,'sine',.035);
+    };
+    phrase();this.phraseTimer=setInterval(phrase,8400);
+  },
+  pillar(i){
+    if(!this.on||(this.pillarMask&(1<<i)))return;
+    this.pillarMask|=1<<i;this.note(i);
+  },
+  note(i){
+    if(!this.on||document.hidden)return;
+    const f=[392,493.88,587.33,659.25,783.99][i%5];
+    this.tone(f,f,.48,'sine',.08);this.tone(f*2,f*2,.31,'sine',.025,.035);
+  },
+  welcome(inside){
+    if(!this.on||document.hidden||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+    const key=inside?'welcomeUniverse':'welcomeGateway';if(this[key])return;this[key]=true;
+    try{
+      if(this.utterance){speechSynthesis.cancel();this.utterance=null}
+      if(speechSynthesis.speaking)return;
+      const u=new SpeechSynthesisUtterance(inside?'Welcome to the TITAN Universe.':'Welcome to Planet TITAN. The future of laboratory excellence.');
+      this.utterance=u;u.lang='en-US';u.rate=.88;u.pitch=.92;u.volume=.75;
+      const v=speechSynthesis.getVoices().find(v=>v.localService&&v.lang==='en-US');if(v)u.voice=v;
+      if(this.amb)this.amb.gain.setTargetAtTime(.16,this.ctx.currentTime,.2);
+      const done=()=>{if(this.utterance===u){this.utterance=null;if(this.amb)this.amb.gain.setTargetAtTime(.5,this.ctx.currentTime,.5)}};
+      u.onend=done;u.onerror=done;speechSynthesis.speak(u);
+      setTimeout(()=>{if(this.utterance===u){speechSynthesis.cancel();done()}},12000);
+    }catch(e){this.utterance=null;if(this.amb)this.amb.gain.setTargetAtTime(.5,this.ctx.currentTime,.5)}
+  },
   init(){
     const AC = window.AudioContext||window.webkitAudioContext; if(!AC) return false;
     this.ctx = new AC();
@@ -658,17 +734,6 @@ const Sound = {
     for(let i=0;i<len;i++) d[i]=Math.random()*2-1; this.noise=buf;
     for(const k in AUDIO_ASSETS){ if(AUDIO_ASSETS[k]){ const a=new Audio(AUDIO_ASSETS[k]); a.preload='auto'; if(k==='ambient') a.loop=true; this.els[k]=a; } }
     return true;
-  },
-  toggle(){
-    if(!this.ctx && !this.init()) return false;
-    this.on=!this.on; const t=this.ctx.currentTime;
-    if(this.on){
-      this.ctx.resume(); this.master.gain.cancelScheduledValues(t); this.master.gain.setTargetAtTime(.55,t,.4);
-      if(this.els.ambient){ this.els.ambient.volume=.5; this.els.ambient.play().catch(()=>{}); } else if(!this.amb) this.startAmbient();
-    } else {
-      this.master.gain.setTargetAtTime(0,t,.15); if(this.els.ambient) this.els.ambient.pause();
-    }
-    return this.on;
   },
   startAmbient(){
     const c=this.ctx, out=c.createGain(); out.gain.value=0; out.gain.setTargetAtTime(.5,c.currentTime,2.5);
@@ -696,12 +761,25 @@ const Sound = {
   play(name){
     if(!this.on||!this.ctx) return;
     if(this.els[name]){ const a=this.els[name].cloneNode(); a.volume=.7; a.play().catch(()=>{}); return; }
-    if(name==='activation'){ this.tone(330,660,.5,'sine',.12); this.tone(990,990,1.4,'triangle',.05,.12); this.tone(1320,1320,1.2,'sine',.03,.22); }
+    if(name==='awakening'){ this.tone(90,220,1.25,'sine',.10); this.whoosh(1.4,250,1700,.06); this.tone(440,880,1.0,'triangle',.035,.4); }
+    else if(name==='activation'){ this.tone(330,660,.5,'sine',.12); this.tone(990,990,1.4,'triangle',.05,.12); this.tone(1320,1320,1.2,'sine',.03,.22); }
     else if(name==='gateway'){ this.tone(72,44,2.2,'sine',.25); this.whoosh(1.6,300,2200,.10); this.tone(660,1320,1.6,'sine',.04,.3); }
     else if(name==='transition'){ this.whoosh(2.4,180,5200,.16); this.tone(110,440,2.3,'triangle',.06); this.tone(220,880,2.3,'sine',.04,.1); }
     else if(name==='denied'){ this.tone(420,300,.35,'sine',.07); }
   }
 };
+
+/* Sonic Gateway remains in this parent page across login, universe and private modules. */
+try{Sound.wanted=localStorage.getItem('titan-members-sonic-v1')!=='false'}catch(e){}
+Sound.sync();
+function unlockSonic(e){if(e.isTrusted&&Sound.wanted&&!Sound.on&&!e.target.closest?.('#sound-btn,#module-sound'))Sound.enable()}
+document.addEventListener('click',unlockSonic,true);
+document.addEventListener('keydown',unlockSonic,true);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){Sound.visiblePaused=Sound.on;Sound.disable()}
+  else if(Sound.visiblePaused&&Sound.wanted&&Sound.activated){Sound.visiblePaused=false;Sound.enable(true)}
+});
+addEventListener('pagehide',()=>Sound.disable());
 
 /* ---------------------------------------------------------------------
    7) LAYOUT
@@ -733,10 +811,10 @@ function startIntro(){
   if(S.reduced){ gvFinal(); body.classList.add('title-on','docked'); setPhase('access'); applyFallbackVars(); layout(); return; }
   setPhase('awakening'); S.t0=performance.now(); layout();
 }
-function startPillars(){ setPhase('pillars'); Sound.play('activation'); }
+function startPillars(){ Sound.pillarMask=0;setPhase('pillars'); }
 function startAccess(){
   gvFinal(); body.classList.add('title-on','docked'); setPhase('access');
-  requestAnimationFrame(layout);
+  requestAnimationFrame(layout);Sound.welcome(false);
 }
 function skipIntro(){ if(S.phase==='awakening'||S.phase==='pillars'){ startAccess(); announce('Intro dilewati. Panel akses anggota ditampilkan.'); } }
 function startTransition(onDone){
@@ -760,10 +838,10 @@ function enterUniverse(){
   engine && engine.showUniverse(true);
   requestAnimationFrame(()=>requestAnimationFrame(()=>fadeVeil(false)));
   layout(); setTimeout(()=>$('#u-title').focus({preventScroll:true}),500);
-  announce('Welcome to the TITAN Universe. Sesi Administrator terverifikasi.');
+  announce('Welcome to the TITAN Universe. Sesi Administrator terverifikasi.');Sound.welcome(true);
 }
 function backToGateway(reason){
-  closePrivateViewer(); AuthGateway.logout();
+  closePrivateViewer(); AuthGateway.logout();Sound.welcomeUniverse=false;
   $('#protected-content').textContent='';
   $('#auth-msg').textContent=typeof reason==='string'?reason:'Anda telah keluar.';
   fadeVeil(true);
@@ -784,7 +862,7 @@ function timeline(now){
     if(t>=INTRO) startPillars();
   } else if(S.phase==='pillars'){
     const t=(now-S.tPhase)/1000; GV.cam=0; GV.stars=GV.logo=GV.energy=GV.disc=1; GV.rings=[1,1,1,1];
-    for(let i=0;i<5;i++) GV.pillars[i]=Math.max(0,eback(seg(t,i*.12,.5+i*.12)));
+    for(let i=0;i<5;i++){GV.pillars[i]=Math.max(0,eback(seg(t,i*.12,.5+i*.12)));if(t>=i*.12)Sound.pillar(i);}
     GV.streams=seg(t,.35,1.05);
     if(t>=PILLAR_T) startAccess();
   } else if(S.phase==='transition' && !S.reduced){
