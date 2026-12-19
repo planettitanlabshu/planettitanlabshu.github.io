@@ -255,6 +255,11 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 #private-viewer .module-actions .btn{width:auto;min-width:0;white-space:nowrap;line-height:1.2;padding:8px 12px;font-size:12px;letter-spacing:.01em}
 #private-viewer iframe{display:block;width:100%;height:100%;min-height:0}
 @media(max-width:480px){#private-viewer .module-bar{gap:6px;padding:8px 10px}#private-viewer .module-actions .btn{font-size:11px;padding:7px 9px}}
+/* Exclusive fifth entry; existing four orbit portals remain unchanged. */
+#admin-command-btn{border-color:#6ee7ff80;color:#b2f2ff;background:linear-gradient(110deg,#12314de8,#0a1c32e8);box-shadow:0 0 20px #6ee7ff16;max-width:240px;line-height:1.3;text-align:left;letter-spacing:.02em}
+#admin-command-btn svg{flex:none}
+#admin-command-btn:hover{border-color:#6ee7ff;box-shadow:0 0 30px #6ee7ff3c}
+@media(max-width:899px){.u-nav{display:grid;grid-template-columns:1fr 1fr;max-width:calc(100vw - 20px);width:min(355px,calc(100vw - 20px));gap:5px;top:52px}#admin-command-btn{grid-column:1/-1;max-width:none;justify-content:center;text-align:center;white-space:normal}.u-nav .btn{width:100%;font-size:11px;padding:7px 10px;min-height:30px}.u-head{top:132px}.pv-card{top:132px}}
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -342,7 +347,8 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
     <span class="proto mono">Akses aktif · Administrator</span>
   </div>
   <div class="u-nav">
-    <button class="btn ghost" id="back-gw" type="button">Logout · Kembali ke Gateway</button>
+    <button class="btn ghost" id="admin-command-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m8 12 3 3 5-6"/></svg><span>Administrator Command Center</span></button>
+    <button class="btn ghost" id="back-gw" type="button">Logout</button>
     <a class="btn ghost" href="../">Back to Homepage</a>
   </div>
   <aside class="pv-card" id="pv-card" aria-live="polite" aria-labelledby="pv-title">
@@ -397,7 +403,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 const API_URL="https://gxvionzsqhtrfpfnghxb.supabase.co";
 const PUBLISHABLE_KEY="sb_publishable_1YuGYJ7RgRqMvc_1pt870A_jGmwywEs";
 let titanSession=null, expiryTimer=null, contentRequest=0;
-const moduleKeys=['ai-consultant','strategic-work-plan','collaboration-engagement','performance-business-impact'];
+const moduleKeys=['ai-consultant','strategic-work-plan','collaboration-engagement','performance-business-impact','administrator-command-center'];
 const AuthGateway={
   async signIn(credentials){
     try{
@@ -554,7 +560,18 @@ function selectPortal(i){
   $('#pv-num').textContent=`${p.code} · Administrator`; $('#pv-title').textContent=p.name; $('#pv-tag').textContent=p.tag; $('#pv-desc').textContent=p.desc;
   card.classList.add('show'); Sound.play('activation'); loadProtectedModule(i);
 }
-$('#pv-close').addEventListener('click',()=>{ const k=S.selPortal; selectPortal(-1); if(k>=0) portalBtns[k].focus(); });
+$('#admin-command-btn').addEventListener('click',()=>{
+  if(S.phase!=='universe'||!titanSession||titanSession.member.access_role!=='administrator'||Date.now()>=titanSession.expiresAt)return;
+  selectPortal(-1);
+  const card=$('#pv-card'); $('#universe').classList.add('sel');
+  card.style.setProperty('--c','#6ee7ff');
+  $('#pv-num').textContent='Administrator';
+  $('#pv-title').textContent='TITAN Administrator Command Center';
+  $('#pv-tag').textContent='Private Management Console';
+  $('#pv-desc').textContent='Dashboard pengelolaan komunitas. Integrasi fungsi perubahan data masih dalam pengembangan.';
+  card.classList.add('show'); Sound.play('activation'); loadProtectedModule(4);
+});
+$('#pv-close').addEventListener('click',()=>{ const k=S.selPortal; selectPortal(-1); if(k>=0) portalBtns[k].focus(); else $('#admin-command-btn').focus(); });
 
 if(innerWidth<900){ S.collapsed=true; $('#access-panel').classList.add('collapsed'); const t=$('#panel-toggle'); t.setAttribute('aria-expanded','false'); t.textContent='Buka'; }
 /* Form login; Access Code dikirim hanya ke endpoint Supabase HTTPS. */
