@@ -415,7 +415,6 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
       <div class="cta-row">
         <a class="btn btn-primary" href="#portal">Explore the Universe <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/about-titan/#fields">Five Pillars</a>
-        <button type="button" class="titan-sonic-toggle" aria-pressed="false" aria-label="Aktifkan efek suara TITAN Gateway" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg><span>Sound OFF</span></button>
       </div>
       
       <div class="hero-meta">
@@ -523,7 +522,6 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
       <div>
         <h2>TITAN DIMENSION</h2>
         <p class="lead">Your Gateway to Laboratory Excellence.</p>
-        <button type="button" class="titan-sonic-toggle" aria-pressed="false" aria-label="Aktifkan efek suara TITAN Gateway" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg><span>Sound OFF</span></button>
       </div>
     </div>
 
@@ -685,139 +683,6 @@ document.querySelectorAll('.tile').forEach(t=>{
  document.addEventListener('click',first,true);document.addEventListener('keydown',first,true);
  button.addEventListener('click',()=>{wanted=!wanted;try{localStorage.setItem('titan-music-enabled',String(wanted))}catch(e){}if(wanted)start();else music.pause();sync()});
  sync();start();
-})();
-</script>
-<style>
-.titan-sonic-toggle[hidden]{display:none}
-/* TITAN Sonic Gateway — scoped controls and brief activation highlights */
-.titan-sonic-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px;border:1px solid #6ee7ff66;border-radius:999px;background:#101e32;color:#bceaff;font:600 12px system-ui;cursor:pointer;white-space:nowrap}
-.titan-sonic-toggle svg{width:18px;height:18px;flex:none}
-.titan-sonic-toggle[aria-pressed="true"]{border-color:#6ee7ff;background:#15354b;box-shadow:0 0 15px #6ee7ff28}
-.titan-sonic-toggle:focus-visible{outline:2px solid white;outline-offset:3px}
-#portal .titan-sonic-toggle{margin:12px auto 0}
-#core .sonic-pulse .sat-icon{outline:2px solid var(--c);outline-offset:4px;box-shadow:0 0 25px var(--c)}
-#core.sonic-activation .halo{filter:brightness(1.45)}
-#portal.sonic-activation .sectionhead h2{text-shadow:0 0 24px #6ee7ff99}
-@media(prefers-reduced-motion:reduce){#core .sonic-pulse .sat-icon{outline:none;box-shadow:none}#core.sonic-activation .halo{filter:none}#portal.sonic-activation .sectionhead h2{text-shadow:none}}
-.paused #core .sonic-pulse .sat-icon{outline:none;box-shadow:none}
-.paused #core.sonic-activation .halo{filter:none}
-.paused #portal.sonic-activation .sectionhead h2{text-shadow:none}
-</style>
-<script>
-/* TITAN Sonic Gateway: original synthesized audio, no downloads or external API. */
-(function(){
-  'use strict';
-  const core=document.getElementById('core'),portal=document.getElementById('portal');
-  const buttons=[...document.querySelectorAll('.titan-sonic-toggle')];
-  const pillars=[...core.querySelectorAll('.sat-link')];
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio||!buttons.length)return;
-  const key='titan-sonic-enabled-v1', notes=[392,493.88,587.33,659.25,783.99];
-  let wanted=true,ctx,master,ready=false,starting=false,corePlayed=false,portalPlayed=false,welcomePlayed=false;
-  let utterance=null, lastCue=-Infinity, musicVolume=null;
-  let timers=new Set(),nodes=new Set();
-  const music=document.getElementById('titan-background-music');
-  try{wanted=localStorage.getItem(key)!=='false'}catch(e){}
-  function sync(){
-    buttons.forEach(b=>{
-      b.hidden=false;
-      b.querySelector('span').textContent=ready&&wanted?'Sound ON':wanted?'Sound ON · Tap':'Sound OFF';
-      b.setAttribute('aria-pressed',String(wanted&&ready));
-      b.setAttribute('aria-label',ready&&wanted?'Nonaktifkan efek suara TITAN Gateway':'Aktifkan efek suara TITAN Gateway');
-      b.title=ready&&wanted?'Efek suara aktif':'Ketuk untuk mengaktifkan efek suara';
-    });
-  }
-  function later(fn,ms){const id=setTimeout(()=>{timers.delete(id);if(ready&&wanted&&!document.hidden)fn()},ms);timers.add(id)}
-  function restoreMusic(){if(music&&musicVolume!==null){music.volume=musicVolume;musicVolume=null}}
-  function clear(){
-    timers.forEach(clearTimeout);timers.clear();
-    nodes.forEach(o=>{try{o.stop()}catch(e){}});nodes.clear();
-    core.classList.remove('sonic-activation');portal.classList.remove('sonic-activation');
-    pillars.forEach(p=>p.classList.remove('sonic-pulse'));
-    if(utterance){try{window.speechSynthesis.cancel()}catch(e){}utterance=null}
-    restoreMusic();
-  }
-  function tone(f,delay,duration,level=.08,end=f,type='sine'){
-    if(!ready||!wanted||ctx.state!=='running')return;
-    const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
-    o.type=type;o.frequency.setValueAtTime(f,t);
-    if(end!==f)o.frequency.exponentialRampToValueAtTime(end,t+duration);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+Math.min(.07,duration/3));g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    o.connect(g);g.connect(master);nodes.add(o);
-    o.onended=()=>{nodes.delete(o);o.disconnect();g.disconnect()};
-    o.start(t);o.stop(t+duration+.03);
-  }
-  function chord(f){tone(f,0,.62,.11);tone(f*2,.035,.35,.035);tone(f*1.5,.08,.47,.025)}
-  function power(){tone(90,0,1.15,.13,220,'sine');tone(180,.13,1.07,.05,460,'triangle');tone(660,.52,.64,.025,880)}
-  function welcome(){
-    if(welcomePlayed||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
-    if(window.speechSynthesis.speaking)return;
-    welcomePlayed=true;
-    try{
-      const u=new SpeechSynthesisUtterance('Welcome to Planet TITAN. The future of laboratory excellence.');
-      utterance=u;u.lang='en-US';u.rate=.88;u.pitch=.92;u.volume=.8;
-      const voice=window.speechSynthesis.getVoices().find(v=>v.lang==='en-US'&&v.localService);
-      if(voice)u.voice=voice;
-      const done=()=>{if(utterance===u){utterance=null;restoreMusic()}};
-      u.onend=done;u.onerror=done;
-      if(music&&!music.paused){musicVolume=music.volume;music.volume=Math.min(musicVolume,.12)}
-      window.speechSynthesis.speak(u);
-      later(()=>{if(utterance===u){window.speechSynthesis.cancel();done()}},12000);
-    }catch(e){utterance=null;restoreMusic()}
-  }
-  function visible(el){const r=el.getBoundingClientRect();return r.bottom>Math.min(80,innerHeight*.1)&&r.top<innerHeight*.78&&r.right>0&&r.left<innerWidth}
-  function coreIntro(){
-    corePlayed=true;power();core.classList.add('sonic-activation');
-    later(()=>core.classList.remove('sonic-activation'),1300);
-    pillars.forEach((p,i)=>later(()=>{
-      if(!visible(core))return;
-      p.classList.add('sonic-pulse');chord(notes[i]);
-      later(()=>p.classList.remove('sonic-pulse'),420);
-    },1350+i*550));
-    later(()=>{if(visible(core))welcome()},4350);
-  }
-  function portalIntro(){
-    portalPlayed=true;portal.classList.add('sonic-activation');
-    tone(196,0,.65,.08,392);tone(587,.18,.65,.055);tone(783,.38,.75,.05);
-    later(()=>portal.classList.remove('sonic-activation'),1000);
-    later(()=>{if(visible(portal))welcome()},1300);
-  }
-  function check(){
-    if(!wanted||!ready||document.hidden)return;
-    if(!corePlayed&&visible(core))coreIntro();
-    else if(!portalPlayed&&visible(portal.querySelector('.sectionhead')))portalIntro();
-  }
-  async function enable(){
-    if(!wanted||ready||starting)return;
-    starting=true;
-    try{
-      if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination)}
-      await ctx.resume();
-      if(wanted&&ctx.state==='running'){ready=true;check()}
-    }catch(e){ready=false}
-    finally{starting=false;sync()}
-  }
-  buttons.forEach(b=>b.addEventListener('click',()=>{
-    if(wanted&&ready){wanted=false;ready=false;clear();corePlayed=portalPlayed=welcomePlayed=false;if(ctx)ctx.suspend().catch(()=>{})}
-    else{wanted=true;enable()}
-    try{localStorage.setItem(key,String(wanted))}catch(e){}
-    sync();
-  }));
-  function unlock(e){if(e.isTrusted&&wanted&&!ready&&!e.target.closest?.('.titan-sonic-toggle'))enable()}
-  document.addEventListener('click',unlock,true);document.addEventListener('keydown',unlock,true);
-  if('IntersectionObserver'in window){const io=new IntersectionObserver(check,{threshold:[0,.1,.25,.5]});io.observe(core);io.observe(portal.querySelector('.sectionhead'))}
-  else{addEventListener('scroll',check,{passive:true});addEventListener('resize',check)}
-  function interactiveCue(el,i){
-    const play=()=>{if(!ready||!wanted||document.hidden||performance.now()-lastCue<150)return;lastCue=performance.now();tone(notes[i%notes.length]*1.5,0,.23,.055);tone(notes[i%notes.length]*2,.035,.15,.018)};
-    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')play()});
-    el.addEventListener('focus',play);
-    el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')play()},{passive:true});
-  }
-  pillars.forEach(interactiveCue);
-  portal.querySelectorAll('.tile').forEach(interactiveCue);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();if(ctx)ctx.suspend().catch(()=>{});ready=false;sync()}});
-  addEventListener('pagehide',clear);
-  sync();
 })();
 </script>
 </body>
