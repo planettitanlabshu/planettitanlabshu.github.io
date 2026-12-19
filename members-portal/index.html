@@ -237,6 +237,7 @@ noscript .ns{position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.25s!important}
 }
 body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,body.paused .dev .dot{animation-play-state:paused}
+[hidden]{display:none!important}.btn:disabled{opacity:.55;cursor:not-allowed}#protected-content{white-space:normal;word-break:break-word;display:block}.pv-card{max-height:50vh;overflow:auto}
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -289,23 +290,23 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
   <div id="auth-body" class="collapsible">
     <div class="dev" role="note">
       <span class="dot" aria-hidden="true"></span>
-      <div><strong>Autentikasi resmi dalam pengembangan</strong>Halaman ini belum memverifikasi identitas dan tidak membuka menu anggota. Tidak ada data yang dikirim, disimpan, atau diperiksa di browser.</div>
+      <div><strong>Akses anggota resmi</strong>Masuk dengan Member ID dan Access Code. Saat ini akses terbatas untuk Administrator.</div>
     </div>
-    <form id="auth-form" novalidate autocomplete="off" aria-describedby="auth-msg">
+    <form id="auth-form" method="post" autocomplete="on" aria-describedby="auth-msg">
       <div class="field">
         <label class="mono" for="member-id">Member ID</label>
-        <div class="inp"><input id="member-id" type="text" autocomplete="off" spellcheck="false" placeholder="Aktif setelah autentikasi resmi tersedia" disabled></div>
+        <div class="inp"><input id="member-id" name="member_id" type="text" autocomplete="username" spellcheck="false" placeholder="TITAN Member ID" maxlength="30" required disabled></div>
       </div>
       <div class="field">
         <label class="mono" for="access-code">Access Code</label>
         <div class="inp">
-          <input id="access-code" type="password" autocomplete="off" placeholder="Aktif setelah autentikasi resmi tersedia" disabled>
+          <input id="access-code" name="password" type="password" autocomplete="current-password" placeholder="Access Code" maxlength="1024" required disabled>
           <button class="eye" id="toggle-code" type="button" aria-controls="access-code" aria-pressed="false" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="toggle-lbl">Show</span>
           </button>
         </div>
       </div>
-      <button class="btn primary" id="enter-btn" type="submit">Enter TITAN Universe</button>
+      <button class="btn primary" id="enter-btn" type="submit" disabled>Enter TITAN Universe</button>
       <p id="auth-msg" role="status" aria-live="polite"></p>
     </form>
     <div class="row">
@@ -313,10 +314,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
     </div>
     <div class="row" style="justify-content:center"><button class="btn link" id="help-btn" type="button">Bantuan akses anggota</button></div>
   </div>
-  <div class="preview">
-    <button class="btn sim" id="preview-btn" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Preview Experience <span class="sim-tag mono">Simulasi</span></button>
-    <small>Simulasi visual, bukan login. Tidak membuka data maupun halaman internal.</small>
-  </div>
+
 </aside>
 
 <section class="universe" id="universe" aria-labelledby="u-title">
@@ -324,10 +322,10 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
     <div class="eyebrow mono">Phase 05 · TITAN Members Universe</div>
     <h2 id="u-title" tabindex="-1">Welcome to the <strong>TITAN Universe</strong></h2>
     <p>One Network. Shared Knowledge. Stronger Laboratories.</p>
-    <span class="proto mono">Prototype · Simulasi visual · Tidak ada data internal dimuat</span>
+    <span class="proto mono">Sesi terverifikasi · Administrator</span>
   </div>
   <div class="u-nav">
-    <button class="btn ghost" id="back-gw" type="button">← Kembali ke Gateway</button>
+    <button class="btn ghost" id="back-gw" type="button">Logout · Kembali ke Gateway</button>
     <a class="btn ghost" href="../">Back to Homepage</a>
   </div>
   <aside class="pv-card" id="pv-card" aria-live="polite" aria-labelledby="pv-title">
@@ -336,14 +334,14 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
     <h3 id="pv-title"></h3>
     <div class="tg" id="pv-tag"></div>
     <p id="pv-desc"></p>
-    <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Pratinjau visual saja. Menu ini terbuka setelah autentikasi resmi aktif.</div>
+    <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span id="protected-content" role="status">Pilih portal untuk memeriksa konten.</span></div>
   </aside>
-  <nav class="dock" id="dock" aria-label="Empat portal anggota (pratinjau)"></nav>
+  <nav class="dock" id="dock" aria-label="Empat portal anggota"></nav>
 </section>
 </main>
 
 <div class="trans-hud" aria-live="polite">
-  <span class="lbl mono">Dimension Transition · Simulasi visual</span>
+  <span class="lbl mono">Dimension Transition</span>
   <button class="chip" id="skip-anim" type="button">Skip Animation</button>
 </div>
 <div class="veil" id="veil" aria-hidden="true"></div>
@@ -354,15 +352,15 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 <dialog id="help-dialog" aria-labelledby="help-title">
   <h2 id="help-title">Bantuan akses anggota</h2>
   <ul>
-    <li>Members Portal masih dalam pengembangan. Member ID dan Access Code belum diterbitkan dan belum dapat dipakai di halaman ini.</li>
-    <li>Jangan memasukkan password, kode akses, atau data perusahaan di halaman publik mana pun.</li>
-    <li>Pintu masuk resmi anggota nantinya melalui homepage CoP Planet TITAN. Akses akan diverifikasi oleh sistem autentikasi resmi yang terpisah dari halaman ini.</li>
+    <li>Gunakan Member ID yang diberikan Administrator dan Access Code pribadi. Saat ini hanya akun Administrator yang diaktifkan.</li>
+    <li>Jangan membagikan Access Code kepada siapa pun. Pastikan Anda berada di alamat resmi Planet TITAN sebelum masuk.</li>
+    <li>Sesi login berlaku selama halaman ini dibuka hingga masa sesi habis. Keluar melalui tombol Logout.</li>
     <li>Untuk pertanyaan keanggotaan, hubungi pengurus CoP Planet TITAN melalui kanal komunikasi resmi CoP.</li>
   </ul>
   <form method="dialog"><button class="btn ghost" type="submit">Tutup</button></form>
 </dialog>
 
-<noscript><div class="ns">TITAN Dimension Gateway memerlukan JavaScript untuk pengalaman visual. Members Portal masih dalam pengembangan. <a href="../">Kembali ke Homepage</a>.</div></noscript>
+<noscript><div class="ns">TITAN Dimension Gateway memerlukan JavaScript untuk pengalaman visual. Aktifkan JavaScript untuk login. <a href="../">Kembali ke Homepage</a>.</div></noscript>
 <script nomodule>document.body.classList.add('no-webgl');document.body.classList.remove('loading');document.body.dataset.phase='access';</script>
 
 <script type="module">
@@ -371,32 +369,51 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
    Satu file statis untuk GitHub Pages: /members-portal/index.html
    ===================================================================== */
 
-/* ---------------------------------------------------------------------
-   1) ARSITEKTUR AUTENTIKASI (siap integrasi tahap berikutnya)
-   - Halaman ini TIDAK melakukan autentikasi. Frontend publik tidak boleh
-     memutuskan akses. Keputusan akses wajib di server/IdP resmi.
-   - Integrasi: isi AuthGateway.provider dengan adapter yang memanggil
-     endpoint resmi (HTTPS, mis. OIDC Authorization Code + PKCE / SSO).
-     Adapter mengembalikan { ok:true, redirectUrl } HANYA dari respons
-     server. Sesi dikelola server (cookie HttpOnly; Secure; SameSite),
-     bukan localStorage/sessionStorage.
-   - Halaman anggota di belakang gerbang wajib memvalidasi sesi di server.
-     Animasi transisi hanya kosmetik dan tidak pernah membuka akses.
-   - Tidak ada Member ID, Access Code, password, token, atau data internal
-     yang disimpan di file ini.
-   --------------------------------------------------------------------- */
-const AUTH_CONFIG = Object.freeze({
-  enabled: false,              // ubah ke true hanya setelah provider resmi siap & diuji
-  statusLabel: 'In Development'
-});
-const AuthGateway = {
-  provider: null,              // { async signIn({memberId, accessCode}) -> {ok, redirectUrl} }
+/* Autentikasi server-side; token hanya di memori halaman, RLS melindungi data. */
+const API_URL="https://gxvionzsqhtrfpfnghxb.supabase.co";
+const PUBLISHABLE_KEY="sb_publishable_1YuGYJ7RgRqMvc_1pt870A_jGmwywEs";
+let titanSession=null, expiryTimer=null, contentRequest=0;
+const moduleKeys=['ai-consultant','strategic-work-plan','collaboration-engagement','performance-business-impact'];
+const AuthGateway={
   async signIn(credentials){
-    if (!AUTH_CONFIG.enabled || !this.provider) return { ok:false, code:'AUTH_NOT_AVAILABLE' };
-    return this.provider.signIn(credentials);
+    try{
+      const response=await fetch(API_URL+'/functions/v1/titan-member-login',{
+        method:'POST',headers:{'Content-Type':'application/json',apikey:PUBLISHABLE_KEY},
+        body:JSON.stringify(credentials),cache:'no-store',signal:AbortSignal.timeout(20000)
+      });
+      const data=await response.json();
+      if(!response.ok||!data.access_token||data.member?.access_role!=='administrator'){
+        return {ok:false,code:response.status===429?'RATE_LIMIT':response.status===401?'INVALID':'UNAVAILABLE'};
+      }
+      titanSession={token:data.access_token,member:data.member,expiresAt:Date.now()+Math.max(0,Number(data.expires_in)||0)*1000};
+      clearTimeout(expiryTimer);
+      expiryTimer=setTimeout(()=>{if(titanSession)backToGateway('Sesi berakhir. Silakan masuk kembali.');},Math.max(0,titanSession.expiresAt-Date.now()));
+      return {ok:true};
+    }catch{return {ok:false,code:'UNAVAILABLE'};}
+  },
+  async logout(){
+    const token=titanSession?.token; titanSession=null; clearTimeout(expiryTimer); contentRequest++;
+    if(token){try{await fetch(API_URL+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.timeout(8000)});}catch{/* sesi lokal sudah dibersihkan */}}
   }
 };
-
+async function loadProtectedModule(i){
+  const request=++contentRequest, target=document.getElementById('protected-content'), session=titanSession;
+  if(!session||Date.now()>=session.expiresAt){backToGateway('Sesi berakhir. Silakan masuk kembali.');return;}
+  target.textContent='Memeriksa akses portal…';
+  try{
+    const headers={apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.token};
+    const profile=await fetch(API_URL+'/rest/v1/titan_members?select=member_id,access_role&member_id=eq.'+encodeURIComponent(session.member.member_id),{headers,cache:'no-store'});
+    if(!profile.ok)throw Error('ACCESS');
+    const profiles=await profile.json();
+    if(profiles.length!==1||profiles[0].access_role!=='administrator')throw Error('ACCESS');
+    const res=await fetch(API_URL+'/rest/v1/titan_private_content?select=title,body&module_key=eq.'+encodeURIComponent(moduleKeys[i]),{headers,cache:'no-store'});
+    if(!res.ok)throw Error('ACCESS');
+    const rows=await res.json(); if(request!==contentRequest||titanSession!==session)return;
+    target.replaceChildren();
+    if(!rows.length){target.textContent='Akses Administrator terverifikasi. Konten portal belum dimigrasikan ke penyimpanan privat.';return;}
+    for(const item of rows){const el=document.createElement('p');el.textContent=item.title;target.appendChild(el);if(typeof item.body?.text==='string'){const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=item.body.text;target.appendChild(body);}}
+  }catch{if(request===contentRequest&&titanSession===session){target.textContent='Akses tidak dapat diverifikasi. Silakan Login kembali atau coba beberapa saat lagi.';}}
+}
 /* ---------------------------------------------------------------------
    2) AUDIO (opsional). Kosong = audio sintetis orisinal (Web Audio).
    Isi dengan path aset milik CoP bila tersedia, mis. 'assets/ambient.mp3'.
@@ -478,42 +495,38 @@ function selectPortal(i){
   S.selPortal=i; const card=$('#pv-card');
   portalBtns.forEach((b,k)=>b.setAttribute('aria-pressed', String(k===i)));
   $('#universe').classList.toggle('sel',i>=0);
-  if(i<0){ card.classList.remove('show'); return; }
+  if(i<0){ contentRequest++; $('#protected-content').textContent=''; card.classList.remove('show'); return; }
   const p=PORTALS[i];
   card.style.setProperty('--c',p.c);
-  $('#pv-num').textContent=`${p.code} · Preview`; $('#pv-title').textContent=p.name; $('#pv-tag').textContent=p.tag; $('#pv-desc').textContent=p.desc;
-  card.classList.add('show'); Sound.play('activation');
+  $('#pv-num').textContent=`${p.code} · Administrator`; $('#pv-title').textContent=p.name; $('#pv-tag').textContent=p.tag; $('#pv-desc').textContent=p.desc;
+  card.classList.add('show'); Sound.play('activation'); loadProtectedModule(i);
 }
 $('#pv-close').addEventListener('click',()=>{ const k=S.selPortal; selectPortal(-1); if(k>=0) portalBtns[k].focus(); });
 
 if(innerWidth<900){ S.collapsed=true; $('#access-panel').classList.add('collapsed'); const t=$('#panel-toggle'); t.setAttribute('aria-expanded','false'); t.textContent='Buka'; }
-/* Auth form: no data leaves this page, nothing is stored */
+/* Form login; Access Code dikirim hanya ke endpoint Supabase HTTPS. */
 const form=$('#auth-form'), mid=$('#member-id'), code=$('#access-code'), eye=$('#toggle-code'), msg=$('#auth-msg');
-if(AUTH_CONFIG.enabled){ mid.disabled=false; code.disabled=false; eye.disabled=false; mid.placeholder='Member ID'; code.placeholder='Access Code'; }
+mid.disabled=false; code.disabled=false; eye.disabled=false; $('#enter-btn').disabled=false;
 eye.addEventListener('click',()=>{
   const show = code.type==='password'; code.type = show ? 'text' : 'password';
   eye.setAttribute('aria-pressed',String(show)); $('#toggle-lbl').textContent = show ? 'Hide' : 'Show';
   eye.setAttribute('aria-label', show ? 'Sembunyikan Access Code' : 'Tampilkan Access Code');
 });
 eye.setAttribute('aria-label','Tampilkan Access Code');
+let loginBusy=false;
 form.addEventListener('submit', async e=>{
-  e.preventDefault();
-  const creds = { memberId: mid.value.trim(), accessCode: code.value };
-  code.value=''; // never keep the secret in the DOM longer than needed
-  const res = await AuthGateway.signIn(creds);
-  creds.accessCode = '';
-  if(res && res.ok && res.redirectUrl){
-    msg.textContent='Autentikasi berhasil. Memasuki TITAN Universe…';
-    startTransition(()=>{ location.assign(res.redirectUrl); });  // server decides; animation is cosmetic only
-  } else {
-    msg.textContent = res && res.code==='AUTH_NOT_AVAILABLE'
-      ? 'Autentikasi resmi belum aktif. Tidak ada data yang dikirim atau disimpan. Gunakan Preview Experience untuk melihat simulasi visual.'
-      : 'Akses tidak dapat diverifikasi. Hubungi pengurus CoP melalui kanal resmi.';
-    Sound.play('denied');
-  }
+  e.preventDefault(); if(loginBusy||S.phase!=='access')return;
+  const creds={memberId:mid.value.trim(),accessCode:code.value};
+  if(!creds.memberId||!creds.accessCode){msg.textContent='Isi Member ID dan Access Code.';return;}
+  loginBusy=true;const btn=$('#enter-btn');btn.disabled=true;msg.textContent='Memverifikasi identitas…';
+  code.value='';code.type='password';eye.setAttribute('aria-pressed','false');$('#toggle-lbl').textContent='Show';
+  try{
+    const res=await AuthGateway.signIn(creds);
+    if(res.ok){msg.textContent='Autentikasi berhasil. Memasuki TITAN Universe…';startTransition(null);}
+    else{msg.textContent=res.code==='RATE_LIMIT'?'Terlalu banyak percobaan. Tunggu beberapa menit.':res.code==='UNAVAILABLE'?'Layanan autentikasi belum dapat dihubungi. Coba lagi.':'Member ID atau Access Code tidak valid.';Sound.play('denied');}
+  }finally{creds.accessCode='';loginBusy=false;btn.disabled=false;}
 });
-$('#help-btn').addEventListener('click',()=>{ const d=$('#help-dialog'); if(d.showModal) d.showModal(); else alert('Members Portal masih dalam pengembangan.'); });
-$('#preview-btn').addEventListener('click',()=>startTransition(null));
+$('#help-btn').addEventListener('click',()=>{const d=$('#help-dialog');if(d.showModal)d.showModal();else alert('Gunakan Member ID dan Access Code pribadi.');});
 $('#skip-anim').addEventListener('click',()=>finishTransition());
 $('#back-gw').addEventListener('click',backToGateway);
 $('#skip-intro').addEventListener('click',skipIntro);
@@ -638,11 +651,11 @@ function startAccess(){
 }
 function skipIntro(){ if(S.phase==='awakening'||S.phase==='pillars'){ startAccess(); announce('Intro dilewati. Panel akses anggota ditampilkan.'); } }
 function startTransition(onDone){
-  if(S.phase!=='access') return;
+  if(S.phase!=='access'||!titanSession) return;
   S.onTransitionDone = onDone;
   if(S.reduced){ fadeVeil(true); setTimeout(()=>finishTransition(),450); setPhase('transition'); return; }
   setPhase('transition'); Sound.play('gateway'); setTimeout(()=>Sound.play('transition'),900);
-  announce('Simulasi transisi dimensi dimulai. Tekan Escape untuk melewati.');
+  announce('Transisi dimensi dimulai. Tekan Escape untuk melewati.');
 }
 function finishTransition(){
   if(S.phase!=='transition') return;
@@ -652,18 +665,22 @@ function finishTransition(){
 }
 function fadeVeil(on){ const v=$('#veil'); v.classList.add('fadeout'); v.style.opacity = on?1:0; }
 function enterUniverse(){
+  if(!titanSession||Date.now()>=titanSession.expiresAt){backToGateway('Sesi berakhir. Silakan masuk kembali.');return;}
   const v=$('#veil'); v.classList.remove('fadeout'); v.style.opacity=1;
   setPhase('universe'); S.uT0=performance.now(); selectPortal(-1);
   engine && engine.showUniverse(true);
   requestAnimationFrame(()=>requestAnimationFrame(()=>fadeVeil(false)));
   layout(); setTimeout(()=>$('#u-title').focus({preventScroll:true}),500);
-  announce('Welcome to the TITAN Universe. Prototipe visual, empat portal pratinjau.');
+  announce('Welcome to the TITAN Universe. Sesi Administrator terverifikasi.');
 }
-function backToGateway(){
+function backToGateway(reason){
+  AuthGateway.logout();
+  $('#protected-content').textContent='';
+  $('#auth-msg').textContent=typeof reason==='string'?reason:'Anda telah keluar.';
   fadeVeil(true);
   setTimeout(()=>{
     selectPortal(-1); gvFinal(); engine && engine.showUniverse(false);
-    setPhase('access'); layout(); fadeVeil(false); $('#preview-btn').focus({preventScroll:true});
+    setPhase('access'); layout(); fadeVeil(false); $('#member-id').focus({preventScroll:true});
   },500);
 }
 
