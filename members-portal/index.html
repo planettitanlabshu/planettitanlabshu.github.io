@@ -238,6 +238,14 @@ noscript .ns{position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%
 }
 body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,body.paused .dev .dot{animation-play-state:paused}
 [hidden]{display:none!important}.btn:disabled{opacity:.55;cursor:not-allowed}#protected-content{white-space:normal;word-break:break-word;display:block}.pv-card{max-height:50vh;overflow:auto}
+
+#private-viewer{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:#030712}
+#private-viewer[open]{display:flex;flex-direction:column}
+#private-viewer .module-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;background:#0a1528;border-bottom:1px solid #284765;color:#ccecff;flex:none}
+#private-viewer .module-actions{display:flex;gap:8px}
+#private-viewer .module-bar h2{font-size:14px;margin:0;letter-spacing:.04em}
+#private-viewer iframe{flex:1;min-height:0;width:100%;border:0;background:#030712}
+@media(max-width:560px){#private-viewer .module-bar{padding:8px 10px}#private-viewer .module-bar .btn{font-size:11px;padding:8px 10px}}
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -349,6 +357,13 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 <div class="loader" aria-hidden="true"><span class="mono">Initializing dimension…</span></div>
 <div id="sr-status" class="sr-only" aria-live="polite"></div>
 
+<dialog id="private-viewer" aria-labelledby="private-viewer-title">
+  <div class="module-bar"><h2 id="private-viewer-title">TITAN Members Universe</h2><div class="module-actions">
+    <button type="button" class="btn ghost" id="module-back">← Members Universe</button>
+    <button type="button" class="btn ghost" id="module-logout">Logout</button>
+  </div></div>
+  <iframe id="private-frame" title="Konten privat TITAN" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+</dialog>
 <dialog id="help-dialog" aria-labelledby="help-title">
   <h2 id="help-title">Bantuan akses anggota</h2>
   <ul>
@@ -396,6 +411,24 @@ const AuthGateway={
     if(token){try{await fetch(API_URL+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.timeout(8000)});}catch{/* sesi lokal sudah dibersihkan */}}
   }
 };
+function closePrivateViewer(){
+  const d=document.getElementById('private-viewer'), f=document.getElementById('private-frame');
+  f.removeAttribute('srcdoc'); f.src='about:blank';
+  if(d.open)d.close();
+}
+function openPrivateViewer(item){
+  const d=document.getElementById('private-viewer'), f=document.getElementById('private-frame');
+  if(!titanSession||Date.now()>=titanSession.expiresAt)return;
+  document.getElementById('private-viewer-title').textContent=item.title;
+  f.title=item.title; f.removeAttribute('src'); f.srcdoc=item.body.html;
+  if(!d.open)d.showModal();
+  document.getElementById('module-back').focus();
+}
+document.getElementById('module-back').addEventListener('click',()=>{closePrivateViewer();selectPortal(-1);});
+document.getElementById('module-logout').addEventListener('click',()=>backToGateway());
+document.getElementById('private-viewer').addEventListener('cancel',e=>{e.preventDefault();closePrivateViewer();selectPortal(-1);});
+addEventListener('pagehide',()=>{closePrivateViewer();titanSession=null;contentRequest++;clearTimeout(expiryTimer);});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 async function loadProtectedModule(i){
   const request=++contentRequest, target=document.getElementById('protected-content'), session=titanSession;
   if(!session||Date.now()>=session.expiresAt){backToGateway('Sesi berakhir. Silakan masuk kembali.');return;}
@@ -409,6 +442,9 @@ async function loadProtectedModule(i){
     const res=await fetch(API_URL+'/rest/v1/titan_private_content?select=title,body&module_key=eq.'+encodeURIComponent(moduleKeys[i]),{headers,cache:'no-store'});
     if(!res.ok)throw Error('ACCESS');
     const rows=await res.json(); if(request!==contentRequest||titanSession!==session)return;
+    if(Date.now()>=session.expiresAt){backToGateway('Sesi berakhir. Silakan masuk kembali.');return;}
+    const page=rows.find(item=>item.body?.format==='sandboxed-html-v1'&&typeof item.body.html==='string');
+    if(page){target.textContent='Akses Administrator terverifikasi.';openPrivateViewer(page);return;}
     target.replaceChildren();
     if(!rows.length){target.textContent='Akses Administrator terverifikasi. Konten portal belum dimigrasikan ke penyimpanan privat.';return;}
     for(const item of rows){const el=document.createElement('p');el.textContent=item.title;target.appendChild(el);if(typeof item.body?.text==='string'){const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=item.body.text;target.appendChild(body);}}
@@ -674,7 +710,7 @@ function enterUniverse(){
   announce('Welcome to the TITAN Universe. Sesi Administrator terverifikasi.');
 }
 function backToGateway(reason){
-  AuthGateway.logout();
+  closePrivateViewer(); AuthGateway.logout();
   $('#protected-content').textContent='';
   $('#auth-msg').textContent=typeof reason==='string'?reason:'Anda telah keluar.';
   fadeVeil(true);
