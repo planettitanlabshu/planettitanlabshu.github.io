@@ -268,6 +268,36 @@ footer .brand{justify-content:center;margin-bottom:12px}
 footer .visit-counter{margin:14px 0 0}
 footer .visit-counter img{display:block;height:24px;width:auto;margin:0 auto}
 
+/* ---------- TITAN Living Typography: closing slogan only ---------- */
+.closing.titan-living-type{isolation:isolate;padding:clamp(38px,6vw,76px) clamp(16px,5vw,56px);background:radial-gradient(ellipse at 50% -15%,#213e68 0%,#101e35 44%,#080e1b 82%);border-color:#6ee7ff32;box-shadow:inset 0 1px 0 #ffffff0c,0 24px 70px #0003}
+.titan-living-type .titan-living-content{position:relative;z-index:1;max-width:850px;margin:auto}
+.titan-living-type .eyebrow{font-size:clamp(9px,1.15vw,11px);letter-spacing:.25em;justify-content:center;text-align:center;line-height:1.6}
+.titan-living-type .eyebrow::before{display:none}
+.titan-living-type h2{margin:22px auto 0;font-weight:650;font-size:clamp(22px,3.6vw,40px);line-height:1.2;letter-spacing:-.025em;color:#f4f8ff}
+.titan-living-type .titan-living-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.titan-living-type .titan-living-line{display:block;text-wrap:balance}
+.titan-living-type .titan-living-words{display:grid;place-items:center;min-height:1.32em;margin:12px 0 0;font-size:clamp(24px,5.4vw,60px);font-weight:850;line-height:1.15;letter-spacing:.025em}
+.titan-living-type .titan-living-words>span{grid-area:1/1;max-width:100%;opacity:0;animation:titan-living-word 9s linear infinite;color:#79dcff;text-shadow:0 0 26px #37a9e855}
+.titan-living-type .titan-living-words>span:nth-child(1){animation-delay:-.3s}
+.titan-living-type .titan-living-words>span:nth-child(2){animation-delay:2.7s;color:#adc4ff;text-shadow:0 0 26px #7599ff55}
+.titan-living-type .titan-living-words>span:nth-child(3){animation-delay:5.7s;color:#90efb8;text-shadow:0 0 26px #41da9855}
+@keyframes titan-living-word{0%{opacity:0;transform:translateY(9px)}4%,29%{opacity:1;transform:translateY(0)}33.333%{opacity:0;transform:translateY(-9px)}100%{opacity:0;transform:translateY(-9px)}}
+.titan-living-type .titan-living-beam{width:min(52%,340px);height:1px;margin:20px auto 14px;background:linear-gradient(90deg,transparent,#79caff,transparent);box-shadow:0 0 12px #79caff80;animation:titan-living-pulse 3s ease-in-out infinite}
+.titan-living-type .titan-living-sub{margin:0;color:#b1c0d4;font-size:clamp(12px,1.5vw,15px);line-height:1.6}
+.titan-living-type .motto{gap:clamp(14px,3vw,42px);margin-top:26px;font-size:clamp(10px,1.3vw,13px);letter-spacing:.18em}
+.titan-living-type .motto span{position:relative;text-shadow:0 0 14px currentColor}
+.titan-living-type .motto span:not(:last-child)::after{content:"";position:absolute;top:50%;left:calc(100% + clamp(3px,.7vw,10px));width:clamp(5px,1.4vw,20px);height:1px;background:#6598bc77;animation:titan-living-pulse 3s ease-in-out infinite}
+.titan-living-type .titan-living-stars{position:absolute;z-index:0;inset:-35%;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#a2dfff9c 1px,transparent 1.7px),radial-gradient(circle,#6d9bc875 1px,transparent 1.5px);background-size:109px 79px,173px 137px;animation:titan-living-drift 32s linear infinite}
+.titan-living-type .titan-living-orbit{position:absolute;z-index:0;left:50%;top:50%;width:105%;height:75%;border:1px solid #8bd4ff19;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-14deg);animation:titan-living-orbit 42s linear infinite}
+.titan-living-type .titan-living-orbit-b{width:88%;height:122%;border-color:#92b3ff14;animation-duration:58s;animation-direction:reverse}
+@keyframes titan-living-pulse{50%{opacity:.4}}
+@keyframes titan-living-drift{to{transform:translate(109px,79px)}}
+@keyframes titan-living-orbit{from{transform:translate(-50%,-50%) rotate(-14deg)}to{transform:translate(-50%,-50%) rotate(346deg)}}
+@media(max-width:420px){.closing.titan-living-type{padding:38px 14px;border-radius:22px}.titan-living-type .eyebrow{letter-spacing:.14em}.titan-living-type h2{margin-top:18px}.titan-living-type .motto{gap:12px;letter-spacing:.08em}.titan-living-type .motto span::after{display:none}}
+.paused .titan-living-type .titan-living-words,.titan-living-type:focus-within .titan-living-words{display:flex;justify-content:center;flex-wrap:wrap;gap:.15em .4em;font-size:clamp(17px,3vw,32px)}
+.paused .titan-living-type .titan-living-words>span,.titan-living-type:focus-within .titan-living-words>span{animation:none!important;opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.titan-living-type .titan-living-words{display:flex;justify-content:center;flex-wrap:wrap;gap:.15em .4em;font-size:clamp(17px,3vw,32px)}.titan-living-type .titan-living-words>span{animation:none!important;opacity:1;transform:none}.titan-living-type .titan-living-stars,.titan-living-type .titan-living-orbit{animation:none!important}}
+
 /* ---------- Dialog ---------- */
 dialog{background:#0b1830f2;color:#fff;border:1px solid #6ee7ff55;border-radius:22px;padding:0;max-width:min(440px,92vw);box-shadow:0 30px 80px #000c,0 0 60px #2a9dff33;overflow:hidden}
 dialog[open]{animation:dlg .4s var(--ease)}
@@ -526,10 +556,23 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
 
 
 
-  <section class="closing reveal">
-    <div class="eyebrow">ONE UNIVERSE · MANY LABORATORIES</div>
-    <h2>Bersama membangun laboratorium hulu migas yang unggul, terstandar, dan berdampak.</h2>
-    <div class="motto mono"><span>CONNECT</span><span>COLLABORATE</span><span>INNOVATE</span></div>
+  <section class="closing reveal titan-living-type" aria-labelledby="titan-living-heading">
+    <div class="titan-living-stars" aria-hidden="true"></div>
+    <div class="titan-living-orbit titan-living-orbit-a" aria-hidden="true"></div>
+    <div class="titan-living-orbit titan-living-orbit-b" aria-hidden="true"></div>
+    <div class="titan-living-content">
+      <div class="eyebrow">ONE UNIVERSE · MANY LABORATORIES</div>
+      <h2 id="titan-living-heading">
+        <span class="titan-living-sr">Bersama membangun laboratorium hulu migas yang unggul, terstandar, dan berdampak.</span>
+        <span class="titan-living-line" aria-hidden="true">Bersama Membangun<br/>Laboratorium Hulu Migas</span>
+        <span class="titan-living-words" aria-hidden="true">
+          <span>UNGGUL.</span><span>TERSTANDAR.</span><span>BERDAMPAK.</span>
+        </span>
+      </h2>
+      <div class="titan-living-beam" aria-hidden="true"></div>
+      <p class="titan-living-sub">Satu kolaborasi. Satu visi. Nilai yang berkelanjutan.</p>
+      <div class="motto mono"><span>CONNECT</span><span>COLLABORATE</span><span>INNOVATE</span></div>
+    </div>
   </section>
 </main>
 
