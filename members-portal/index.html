@@ -298,7 +298,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 <aside class="auth" id="access-panel" aria-labelledby="auth-title" tabindex="-1">
   <div class="auth-head">
     <div>
-      <div class="eyebrow mono">Phase 03 · Identity Access</div>
+      <div class="eyebrow mono">PRIVATE ACCESS · ADMINISTRATOR</div>
       <h2 id="auth-title">TITAN MEMBER ACCESS</h2>
       <p class="sub">Your Identity. Your Contribution. Your Future.</p>
     </div>
@@ -307,7 +307,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
   <div id="auth-body" class="collapsible">
     <div class="dev" role="note">
       <span class="dot" aria-hidden="true"></span>
-      <div><strong>Akses anggota resmi</strong>Masuk dengan Member ID dan Access Code. Saat ini akses terbatas untuk Administrator.</div>
+      <div><strong>Portal resmi · akses terbatas</strong>Masuk dengan Member ID dan Access Code. Akses saat ini hanya untuk Administrator.</div>
     </div>
     <form id="auth-form" method="post" autocomplete="on" aria-describedby="auth-msg">
       <div class="field">
@@ -336,10 +336,10 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 
 <section class="universe" id="universe" aria-labelledby="u-title">
   <div class="u-head">
-    <div class="eyebrow mono">Phase 05 · TITAN Members Universe</div>
+    <div class="eyebrow mono">TITAN Members Universe</div>
     <h2 id="u-title" tabindex="-1">Welcome to the <strong>TITAN Universe</strong></h2>
     <p>One Network. Shared Knowledge. Stronger Laboratories.</p>
-    <span class="proto mono">Sesi terverifikasi · Administrator</span>
+    <span class="proto mono">Akses aktif · Administrator</span>
   </div>
   <div class="u-nav">
     <button class="btn ghost" id="back-gw" type="button">Logout · Kembali ke Gateway</button>
@@ -351,7 +351,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
     <h3 id="pv-title"></h3>
     <div class="tg" id="pv-tag"></div>
     <p id="pv-desc"></p>
-    <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span id="protected-content" role="status">Pilih portal untuk memeriksa konten.</span></div>
+    <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span id="protected-content" role="status">Pilih portal untuk membuka konten privat.</span></div>
   </aside>
   <nav class="dock" id="dock" aria-label="Empat portal anggota"></nav>
 </section>
@@ -463,7 +463,7 @@ async function loadProtectedModule(i){
     const page=rows.find(item=>item.body?.format==='sandboxed-html-v1'&&typeof item.body.html==='string');
     if(page){target.textContent='Akses Administrator terverifikasi.';openPrivateViewer(page);return;}
     target.replaceChildren();
-    if(!rows.length){target.textContent='Akses Administrator terverifikasi. Konten portal belum dimigrasikan ke penyimpanan privat.';return;}
+    if(!rows.length){target.textContent='Konten belum tersedia. Silakan coba lagi nanti.';return;}
     for(const item of rows){const el=document.createElement('p');el.textContent=item.title;target.appendChild(el);if(typeof item.body?.text==='string'){const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=item.body.text;target.appendChild(body);}}
   }catch{if(request===contentRequest&&titanSession===session){target.textContent='Akses tidak dapat diverifikasi. Silakan Login kembali atau coba beberapa saat lagi.';}}
 }
