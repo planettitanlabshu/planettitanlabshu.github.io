@@ -1,6 +1,6 @@
 /* =====================================================================
    TITAN KNOWLEDGE CENTER — Main interactions
-   Rendering, search, filters, featured, latest, viewer, navigation.
+   Rendering, search, filters, viewer, navigation.
    All content is read from assets/js/resources.js.
    ===================================================================== */
 (function () {
@@ -10,6 +10,8 @@
   var CATEGORIES = window.TITAN_CATEGORIES || [];
   var SECTIONS = window.TITAN_SECTIONS || [];
   var RESOURCES = (window.TITAN_RESOURCES || []).filter(function (r) { return r && r.id && r.title; });
+
+  var PUBLIC_RESOURCES = RESOURCES.filter(isAvailable);
 
   var HOME = CONFIG.homepageUrl || "https://planettitanlabshu.github.io/";
 
@@ -188,21 +190,17 @@
     var grid = $("#pillar-grid");
     if (!grid) return;
     grid.innerHTML = SECTIONS.map(function (s) {
-      var items = RESOURCES.filter(function (r) { return r.type === s.key; });
+      var items = PUBLIC_RESOURCES.filter(function (r) { return r.type === s.key; });
       var available = items.filter(isAvailable).length;
       var foot = available > 0
         ? available + (available === 1 ? " resource available" : " resources available")
-        : (items.length ? "Resources coming soon" : "Coming soon");
-      var topics = s.topics.slice(0, 5).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
-      var more = s.topics.length > 5 ? "<li>+" + (s.topics.length - 5) + " more</li>" : "";
+        : "No published resources yet";
       return (
         '<a href="#library" class="pillar reveal" data-pillar="' + esc(s.key) + '" style="--accent:' + SECTION_ACCENT[s.key] + '"' +
-        ' aria-label="' + esc(s.number + " " + s.title + ": open in library") + '">' +
-          '<div class="pillar-top"><span class="pillar-icon">' + (ICONS[s.icon] || ICONS.library) + '</span>' +
-          '<span class="pillar-num">' + esc(s.number) + '</span></div>' +
+        ' aria-label="' + esc(s.title + ": open in library") + '">' +
+          '<div class="pillar-top"><span class="pillar-icon">' + (ICONS[s.icon] || ICONS.library) + '</span></div>' +
           '<h3>' + esc(s.title) + '</h3>' +
           '<p class="pillar-summary">' + esc(s.summary) + '</p>' +
-          '<ul class="pillar-topics" aria-label="Topics">' + topics + more + '</ul>' +
           '<div class="pillar-foot"><span>' + esc(foot) + '</span><span class="go">Open ' + ICONS.arrow + '</span></div>' +
         '</a>'
       );
@@ -213,6 +211,7 @@
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         state.pillar = btn.getAttribute("data-pillar");
+        state.active = true; state.limit = 12;
         state.category = "all";
         state.query = "";
         $("#search-input").value = "";
@@ -224,7 +223,7 @@
 
   function scrollToLibrary() {
     var lib = document.getElementById("library");
-    if (lib) lib.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (lib) lib.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
   /* ---------- Resource card ---------- */
@@ -248,46 +247,30 @@
     return view + dl;
   }
 
-  function cardHtml(r, terms, idx) {
-    terms = terms || [];
+  function cardHtml(r, terms) {
     var accent = SECTION_ACCENT[r.type] || "#22d3ee";
     var sec = sectionOf(r.type);
     var date = formatDate(r.date);
-    var thumb = safeUrl(r.thumbnail);
-    var thumbHtml = thumb
-      ? '<div class="rcard-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>'
-      : "";
-    return (
-      '<article class="rcard" style="--accent:' + accent + ';animation-delay:' + Math.min(idx || 0, 8) * 45 + 'ms">' +
-        thumbHtml +
-        '<div class="rcard-top">' +
-          '<span class="rcard-ico">' + (ICONS[sec ? sec.icon : "file"] || ICONS.file) + '</span>' +
-          '<span class="rcard-type">' + esc(sectionTitle(r.type)) + '</span>' +
-          '<span class="status ' + statusClass(r) + '">' + statusLabel(r) + '</span>' +
-        '</div>' +
-        '<h3>' + highlight(r.title, terms) + '</h3>' +
-        '<p class="rcard-desc">' + highlight(r.description || "", terms) + '</p>' +
-        '<div class="tags">' +
-          '<span class="tag tag-cat" style="--c:' + (CATEGORY_COLOR[r.category] || "#22d3ee") + '">' + esc(r.category) + '</span>' +
-        '</div>' +
-        '<div class="rcard-meta">' +
-          '<span>' + ICONS.calendar + (date ? date : (r.status === "external" ? "Official publisher" : "To be announced")) + '</span>' +
-          '<span>' + ICONS.file + esc(r.format || "Document") + '</span>' +
-        '</div>' +
-        '<div class="rcard-actions">' + actionsHtml(r, true) + '</div>' +
-      '</article>'
-    );
+    var meta = [sectionTitle(r.type), r.category, r.format || "Document"].filter(Boolean).map(esc).join(" · ");
+    return '<article class="resource-row" style="--accent:' + accent + '">' +
+      '<span class="resource-icon" aria-hidden="true">' + (ICONS[sec ? sec.icon : "file"] || ICONS.file) + '</span>' +
+      '<div class="resource-body"><h3>' + highlight(r.title, terms) + '</h3>' +
+      '<p class="resource-meta">' + meta + '</p>' +
+      '<details class="resource-details"><summary>Details</summary><p>' + highlight(r.description || "", terms) + '</p>' +
+      (date ? '<p class="resource-date">' + date + '</p>' : "") + '</details></div>' +
+      '<div class="resource-actions"><span class="status ' + statusClass(r) + '">' + statusLabel(r) + '</span>' +
+      '<div>' + actionsHtml(r, true) + '</div></div></article>';
   }
 
   /* ---------- Filters & search ---------- */
-  var state = { query: "", category: "all", pillar: null };
+  var state = { query: "", category: "all", pillar: null, active: false, limit: 12 };
 
   function renderCategoryChips() {
     var wrap = $("#category-filters");
     if (!wrap) return;
-    var all = [{ key: "all", label: "All Resources", count: RESOURCES.length }].concat(
+    var all = [{ key: "all", label: "All Resources", count: PUBLIC_RESOURCES.length }].concat(
       CATEGORIES.map(function (c) {
-        return { key: c, label: c, count: RESOURCES.filter(function (r) { return r.category === c; }).length };
+        return { key: c, label: c, count: PUBLIC_RESOURCES.filter(function (r) { return r.category === c; }).length };
       })
     );
     wrap.innerHTML = all.map(function (c) {
@@ -298,6 +281,7 @@
     $all(".chip", wrap).forEach(function (chip) {
       chip.addEventListener("click", function () {
         state.category = chip.getAttribute("data-category");
+        state.active = true; state.limit = 12;
         applyFilters();
       });
     });
@@ -316,7 +300,7 @@
 
   function applyFilters() {
     var terms = getTerms(state.query);
-    var list = RESOURCES.filter(function (r) {
+    var list = PUBLIC_RESOURCES.filter(function (r) {
       if (state.category !== "all" && r.category !== state.category) return false;
       if (state.pillar && r.type !== state.pillar) return false;
       if (!terms.length) return true;
@@ -335,9 +319,18 @@
 
     var grid = $("#library-grid");
     var empty = $("#empty-state");
-    grid.innerHTML = list.map(function (r, i) { return cardHtml(r, terms, i); }).join("");
-    empty.hidden = list.length > 0;
-    grid.hidden = list.length === 0;
+    grid.innerHTML = state.active ? list.slice(0, state.limit).map(function (r) { return cardHtml(r, terms); }).join("") : "";
+    $("#library-start").hidden = state.active;
+    empty.hidden = !state.active || list.length > 0;
+    grid.hidden = !state.active || list.length === 0;
+    $("#library-more").hidden = !state.active || list.length <= state.limit;
+    var noPublished = !PUBLIC_RESOURCES.some(function(r) { return !state.pillar || r.type === state.pillar; });
+    $("#empty-title").textContent = noPublished ? "No published resources yet" : "No matching resources";
+    $("#empty-message").textContent = noPublished ? "Approved materials will appear here when published." : "Try a different keyword or clear the filters.";
+    $all("#pillar-grid .pillar").forEach(function(p) {
+      if (p.getAttribute("data-pillar") === state.pillar) p.setAttribute("aria-current", "true");
+      else p.removeAttribute("aria-current");
+    });
 
     // Chips state
     $all("#category-filters .chip").forEach(function (c) {
@@ -350,35 +343,35 @@
       badge.hidden = false;
       badge.innerHTML = 'Pillar: <strong>' + esc(sectionTitle(state.pillar)) + '</strong>' +
         '<button type="button" aria-label="Clear pillar filter">×</button>';
-      $("button", badge).addEventListener("click", function () { state.pillar = null; applyFilters(); });
+      $("button", badge).addEventListener("click", function () { state.pillar = null; state.limit = 12; applyFilters(); });
     } else {
       badge.hidden = true; badge.innerHTML = "";
     }
 
-    var total = RESOURCES.length;
-    var filtered = terms.length || state.category !== "all" || state.pillar;
-    $("#result-count").textContent = filtered
-      ? "Showing " + list.length + " of " + total + " listed " + (total === 1 ? "resource" : "resources")
-      : "Showing all " + total + " listed " + (total === 1 ? "resource" : "resources");
-
-    $("#reset-filters").hidden = !filtered;
+    var total = PUBLIC_RESOURCES.length;
+    $("#result-count").textContent = state.active
+      ? "Showing " + Math.min(state.limit, list.length) + " of " + list.length + " matching resources"
+      : total + " available " + (total === 1 ? "resource" : "resources");
+    $("#reset-filters").hidden = !state.active;
   }
 
   function resetFilters() {
-    state = { query: "", category: "all", pillar: null };
+    state = { query: "", category: "all", pillar: null, active: false, limit: 12 };
     $("#search-input").value = "";
     applyFilters();
   }
 
   function initSearch() {
     var input = $("#search-input");
-    var timer;
     input.addEventListener("input", function () {
-      clearTimeout(timer);
-      timer = setTimeout(function () { state.query = input.value.trim(); applyFilters(); }, 120);
+      state.query = input.value.trim();
+      state.active = !!state.query || state.active;
+      state.limit = 12;
+      applyFilters();
     });
+    $("#show-more").addEventListener("click", function () { state.limit += 12; applyFilters(); });
     input.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { input.value = ""; state.query = ""; applyFilters(); }
+      if (e.key === "Escape") { input.value = ""; state.query = ""; state.limit = 12; applyFilters(); }
     });
     $("#reset-filters").addEventListener("click", resetFilters);
     $all('[data-action="reset"]').forEach(function (b) { b.addEventListener("click", resetFilters); });
@@ -391,116 +384,6 @@
         input.focus({ preventScroll: true });
         scrollToLibrary();
       }
-    });
-  }
-
-  /* ---------- Latest ---------- */
-  function renderLatest() {
-    var grid = $("#latest-grid");
-    if (!grid) return;
-    var n = CONFIG.latestCount || 6;
-    // Dated & available first (newest), then planned resources as Coming Soon
-    var dated = RESOURCES.filter(function (r) { return r.date && isAvailable(r); })
-      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-    var planned = RESOURCES.filter(function (r) { return !isAvailable(r); });
-    var list = dated.concat(planned).slice(0, n);
-
-    if (!list.length) {
-      grid.innerHTML = '<div class="empty-state empty-inline"><h3>No resources published yet</h3><p>New approved materials will appear here as soon as they are published.</p></div>';
-      return;
-    }
-    grid.innerHTML = list.map(function (r, i) { return cardHtml(r, [], i); }).join("");
-  }
-
-  /* ---------- Featured ---------- */
-  var FEATURED_SVG =
-    '<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<defs>' +
-        '<pattern id="hexgrid" width="34" height="29.4" patternUnits="userSpaceOnUse" patternTransform="scale(1.1)">' +
-          '<path d="M8.5 0h17l8.5 14.7-8.5 14.7h-17L0 14.7z" fill="none" stroke="rgba(34,211,238,.08)" stroke-width="1"/>' +
-        '</pattern>' +
-        '<linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>' +
-        '<radialGradient id="fvGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>' +
-      '</defs>' +
-      '<rect width="600" height="420" fill="url(#hexgrid)"/>' +
-      '<ellipse cx="300" cy="250" rx="280" ry="170" fill="url(#fvGlow)"/>' +
-      // axes
-      '<path d="M70 330H540" stroke="rgba(232,238,252,.35)" stroke-width="1.2"/>' +
-      '<path d="M300 92V330" stroke="rgba(232,238,252,.25)" stroke-dasharray="4 6"/>' +
-      // ±U band
-      '<rect x="228" y="92" width="144" height="238" fill="rgba(52,211,153,.07)" stroke="rgba(52,211,153,.35)" stroke-dasharray="3 5"/>' +
-      // gaussian fill + curve
-      '<path d="M70 330 C190 330 225 110 300 110 C375 110 410 330 530 330 Z" fill="url(#curveFill)"/>' +
-      '<path class="fv-curve" d="M70 330 C190 330 225 110 300 110 C375 110 410 330 530 330" fill="none" stroke="#22d3ee" stroke-width="2.4"/>' +
-      // measurement points with error bars
-      '<g class="fv-float" stroke="#e8eefc" stroke-width="1.4">' +
-        '<path d="M262 170v44M256 170h12M256 214h12"/><circle cx="262" cy="192" r="4.5" fill="#e5383b" stroke="none"/>' +
-        '<path d="M300 150v40M294 150h12M294 190h12"/><circle cx="300" cy="170" r="4.5" fill="#22d3ee" stroke="none"/>' +
-        '<path d="M338 176v36M332 176h12M332 212h12"/><circle cx="338" cy="194" r="4.5" fill="#34d399" stroke="none"/>' +
-      '</g>' +
-      // labels
-      '<g font-family="JetBrains Mono, monospace" font-size="13" fill="rgba(232,238,252,.75)">' +
-        '<text x="300" y="352" text-anchor="middle">x̄</text>' +
-        '<text x="228" y="352" text-anchor="middle">−U</text>' +
-        '<text x="372" y="352" text-anchor="middle">+U</text>' +
-        '<text x="300" y="84" text-anchor="middle" fill="#34d399">U = k · u<tspan baseline-shift="sub" font-size="10">c</tspan>  (k = 2, ≈95%)</text>' +
-      '</g>' +
-      // small molecule accent
-      '<g class="fv-float" transform="translate(490 120)" stroke="rgba(125,211,252,.55)" fill="none" stroke-width="1.2">' +
-        '<path d="M0-22 19-11v22L0 22-19 11v-22z"/><circle r="11" stroke-opacity=".5"/>' +
-        '<path d="M19-11l16-9"/><circle cx="37" cy="-21" r="3.5" fill="#e5383b" stroke="none"/>' +
-      '</g>' +
-      '<g class="fv-float" transform="translate(110 130)" stroke="rgba(52,211,153,.5)" fill="none" stroke-width="1.2">' +
-        '<path d="M0-16 14-8v16L0 16-14 8v-16z"/>' +
-      '</g>' +
-    '</svg>';
-
-  function renderFeatured() {
-    var slot = $("#featured-slot");
-    if (!slot) return;
-    var r = null;
-    if (CONFIG.featuredResourceId) {
-      r = RESOURCES.filter(function (x) { return x.id === CONFIG.featuredResourceId; })[0] || null;
-    }
-    if (!r) r = RESOURCES.filter(function (x) { return x.featured; })[0] || null;
-
-    if (!r) {
-      slot.innerHTML = '<div class="featured-visual">' + FEATURED_SVG + '</div>' +
-        '<div class="featured-body"><h3>Featured knowledge coming soon</h3>' +
-        '<p class="featured-desc">A priority resource for laboratory competency development will be highlighted here.</p></div>';
-      return;
-    }
-
-    var thumb = safeUrl(r.thumbnail);
-    var visual = '<div class="featured-visual">' +
-      '<span class="featured-badge">' + (isAvailable(r) ? "Featured" : "Featured · Coming Soon") + '</span>' +
-      FEATURED_SVG +
-      (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" onerror="this.remove()">' : "") +
-    '</div>';
-    var date = formatDate(r.date);
-    slot.innerHTML = visual +
-      '<div class="featured-body">' +
-        '<p class="kicker">' + esc(sectionTitle(r.type)) + '</p>' +
-        '<h3>' + esc(r.title) + '</h3>' +
-        '<p class="featured-desc">' + esc(r.description) + '</p>' +
-        (CONFIG.featuredNote ? '<p class="featured-note">' + esc(CONFIG.featuredNote) + '</p>' : "") +
-        '<div class="featured-meta">' +
-          '<span class="tag tag-cat" style="--c:' + (CATEGORY_COLOR[r.category] || "#22d3ee") + '">' + esc(r.category) + '</span>' +
-          '<span class="tag">' + esc(r.format) + '</span>' +
-          '<span class="tag">' + (date ? date : "Publication date to be announced") + '</span>' +
-          '<span class="status ' + statusClass(r) + '" style="margin-left:0">' + statusLabel(r) + '</span>' +
-        '</div>' +
-        '<div class="featured-actions">' + actionsHtml(r, false) +
-          '<a class="btn btn-ghost" href="#library" data-jump-pillar="' + esc(r.type) + '">More in ' + esc(sectionTitle(r.type)) + ' →</a>' +
-        '</div>' +
-      '</div>';
-
-    var jump = $("[data-jump-pillar]", slot);
-    if (jump) jump.addEventListener("click", function (e) {
-      e.preventDefault();
-      state.pillar = jump.getAttribute("data-jump-pillar");
-      state.category = "all"; state.query = ""; $("#search-input").value = "";
-      applyFilters(); scrollToLibrary();
     });
   }
 
@@ -534,7 +417,7 @@
       var btn = e.target.closest && e.target.closest("[data-view]");
       if (btn) {
         var id = btn.getAttribute("data-view");
-        var r = RESOURCES.filter(function (x) { return x.id === id; })[0];
+        var r = PUBLIC_RESOURCES.filter(function (x) { return x.id === id; })[0];
         if (r) openViewer(r);
         return;
       }
@@ -566,8 +449,6 @@
     initHeader();
     initReveal();
     renderPillars();
-    renderFeatured();
-    renderLatest();
     renderCategoryChips();
     initSearch();
     applyFilters();

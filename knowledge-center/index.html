@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/titan-knowledge.css?v=20261219-compact-pillars">
+  <link rel="stylesheet" href="assets/css/titan-knowledge.css?v=20261219-smart-library">
 </head>
 <body class="is-loading">
 
@@ -45,8 +45,8 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#explore">Explore</a>
-        <a href="#featured">Featured</a>
-        <a href="#latest">Latest</a>
+
+
         <a href="#library">Library</a>
         <a href="#governance">Governance</a>
         <a class="nav-home js-transition" href="https://planettitanlabshu.github.io/">
@@ -73,7 +73,7 @@
           <span class="t-line t-accent">KNOWLEDGE CENTER</span>
         </h1>
         <p class="hero-tagline reveal">Connecting Knowledge. Empowering Laboratories.</p>
-        <p class="hero-desc reveal">A collaborative digital knowledge ecosystem designed to advance laboratory competence, technical excellence, innovation, and knowledge sharing across Pertamina Upstream Laboratories.</p>
+        <p class="hero-desc reveal">Your digital hub for laboratory training materials, technical references and shared expertise across Pertamina Upstream Laboratories.</p>
         <div class="hero-actions reveal">
           <a class="btn btn-primary" href="#explore">
             Explore Knowledge
@@ -96,9 +96,8 @@
     <section class="section" id="explore" aria-labelledby="explore-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker">Knowledge Pillars</p>
-          <h2 id="explore-title">Explore the Knowledge Center</h2>
-          <p class="section-lead">Five pillars of technical knowledge, curated for laboratory personnel across Pertamina Upstream. Select a pillar to open its resources in the library.</p>
+          <h2 id="explore-title">Explore Knowledge</h2>
+          <p class="section-lead">Choose a knowledge pillar to access training materials and technical references.</p>
         </header>
 
         <div class="pillar-grid" id="pillar-grid">
@@ -107,40 +106,11 @@
       </div>
     </section>
 
-    <!-- ============ FEATURED KNOWLEDGE ============ -->
-    <section class="section section-featured" id="featured" aria-labelledby="featured-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Featured Knowledge</p>
-          <h2 id="featured-title">Competency Development Priority</h2>
-        </header>
-        <div id="featured-slot" class="featured reveal">
-          <!-- Rendered from resources.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LATEST RESOURCES ============ -->
-    <section class="section" id="latest" aria-labelledby="latest-title">
-      <div class="container">
-        <header class="section-head section-head-row reveal">
-          <div>
-            <p class="kicker">Latest Resources</p>
-            <h2 id="latest-title">Recently Added</h2>
-          </div>
-          <a class="link-arrow" href="#library">View full library →</a>
-        </header>
-        <div class="resource-grid" id="latest-grid"></div>
-      </div>
-    </section>
-
     <!-- ============ LIBRARY: SEARCH + FILTER ============ -->
     <section class="section section-library" id="library" aria-labelledby="library-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker">Resource Library</p>
-          <h2 id="library-title">Search &amp; Filter Knowledge</h2>
-          <p class="section-lead">Filter by the five Operational Excellence fields of CoP Planet TITAN, or search across titles, keywords, categories, document types and descriptions.</p>
+          <h2 id="library-title">Resource Library</h2>
         </header>
 
         <div class="library-tools glass reveal">
@@ -148,7 +118,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <span class="sr-only">Search resources</span>
             <input id="search-input" type="search" autocomplete="off"
-                   placeholder="Search knowledge, standards, modules and publications...">
+                   placeholder="Search resources...">
             <kbd class="search-kbd" aria-hidden="true">/</kbd>
           </label>
 
@@ -166,18 +136,13 @@
           </div>
         </div>
 
-        <div class="resource-grid" id="library-grid"></div>
-
+        <div id="library-start" class="library-start">Choose a knowledge pillar, select a field, or search available resources.</div>
+        <div class="resource-grid" id="library-grid" hidden></div>
         <div class="empty-state" id="empty-state" hidden>
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="52" cy="52" r="30" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/>
-            <path d="m74 74 22 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".5"/>
-            <path d="M40 46h24M40 58h14" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <h3>No resources found</h3>
-          <p>Try a different keyword or category, or reset the filters to see all resources.</p>
-          <button class="btn btn-glass" type="button" data-action="reset">Reset filters</button>
+          <h3 id="empty-title">No matching resources</h3>
+          <p id="empty-message">Try a different keyword or clear the filters.</p>
         </div>
+        <div class="library-more" id="library-more" hidden><button class="btn btn-small btn-glass" id="show-more" type="button">Show more</button></div>
       </div>
     </section>
 
@@ -271,6 +236,6 @@
 
   <script src="assets/js/resources.js"></script>
   <script src="assets/js/visuals.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=20261219-smart-library" defer></script>
 </body>
 </html>
