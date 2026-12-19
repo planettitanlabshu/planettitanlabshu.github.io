@@ -295,17 +295,6 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
   .closing{padding:40px 20px}
 }
 
-/* Purpose visuals: scoped to the three knowledge-to-value cards */
-#purpose .stage .idx{position:relative;display:block;top:auto;right:auto;margin:0 0 14px;text-align:right}
-#purpose .titan-purpose-visual{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/3;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 65%,transparent);margin:0 0 20px;background:#091322;box-shadow:0 0 22px color-mix(in srgb,var(--c) 22%,transparent)}
-#purpose .titan-purpose-visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s ease;animation:titanPurposeDrift 12s ease-in-out infinite alternate}
-#purpose .titan-purpose-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#03071255,transparent 45%);box-shadow:inset 0 0 20px color-mix(in srgb,var(--c) 22%,transparent)}
-#purpose .titan-purpose-scan{position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 38%,color-mix(in srgb,var(--c) 22%,transparent) 49%,var(--c) 50%,transparent 52%);opacity:.55;transform:translateY(-100%);animation:titanPurposeSweep 6s linear infinite}
-#purpose .stage:nth-of-type(2) .titan-purpose-scan{animation-delay:-2s}#purpose .stage:nth-of-type(3) .titan-purpose-scan{animation-delay:-4s}
-#purpose .stage{transition:box-shadow .35s ease,border-color .35s ease}#purpose .stage:hover{border-color:var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 25%,transparent)}#purpose .stage:hover .titan-purpose-visual img{animation:none;transform:scale(1.07)}
-@keyframes titanPurposeDrift{from{transform:scale(1)}to{transform:scale(1.045)}}@keyframes titanPurposeSweep{0%{transform:translateY(-100%)}70%,100%{transform:translateY(100%)}}
-@media(prefers-reduced-motion:reduce){#purpose .titan-purpose-visual img,#purpose .titan-purpose-scan,#purpose .stage::after{animation:none}#purpose .titan-purpose-scan{display:none}#purpose .stage:hover .titan-purpose-visual img{transform:none}}
-
 /* TITAN archipelago network */
 #lab-network .titan-network-frame{position:relative;isolation:isolate;overflow:hidden;margin:0;border-radius:18px;border:1px solid #55bfff66;background:#061325;box-shadow:0 0 40px #259bff22}
 #lab-network .titan-network-frame img{display:block;width:100%;height:auto}
@@ -459,48 +448,6 @@ dialog button{padding:11px 22px;border:0;border-radius:10px;cursor:pointer;font:
 </div>
 
 <main class="wrap">
-  <!-- PURPOSE -->
-  <section class="block" id="purpose">
-    <div class="sectionhead reveal">
-      <div>
-        <div class="eyebrow">OUR PURPOSE</div>
-        <h2>From laboratory knowledge<br/>to business value</h2>
-        <p class="lead">Setiap sampel yang dianalisis adalah awal dari sebuah keputusan. TITAN menghubungkan data laboratorium dengan operasi dan nilai bisnis.</p>
-      </div>
-    </div>
-    <div class="chain stagger">
-      <div class="pipe" aria-hidden="true"><svg viewBox="0 0 1000 6" preserveAspectRatio="none">
-        <defs><linearGradient id="pg" x1="0" x2="1"><stop stop-color="#ff526c"/><stop offset=".5" stop-color="#53baff"/><stop offset="1" stop-color="#5ff0a0"/></linearGradient></defs>
-        <line x1="0" y1="3" x2="1000" y2="3" stroke="#ffffff14" stroke-width="6" stroke-linecap="round"/>
-        <line class="flow" x1="0" y1="3" x2="1000" y2="3" stroke="url(#pg)" stroke-width="3" stroke-linecap="round"/>
-      </svg></div>
-      <article class="stage" style="--c:var(--red);cursor:pointer" onclick="location.href='/TITAN-Knowledge-V1.1/knowledge/'" >
-        <span class="idx mono">01 / KNOWLEDGE</span>
-        <div class="titan-purpose-visual"><img src="./knowledge.png" alt="Laboratorium analitik futuristik" loading="lazy" decoding="async" width="1248" height="1248"/><span aria-hidden="true" class="titan-purpose-scan"></span></div>
-        <h3>Hasil uji laboratorium</h3>
-        <p>Data kualitas crude, air, dan gas yang andal, tertelusur, dan terkendali mutunya.</p>
-        <ul><li>Crude oil</li><li>Produced water</li><li>Natural gas</li></ul>
-      <a href="/TITAN-Knowledge-V1.1/knowledge/" style="display:block;margin-top:18px;color:var(--c);font-weight:700;text-decoration:none" onclick="event.stopPropagation()">EXPLORE KNOWLEDGE ↗</a>
-      </article>
-      <article class="stage" style="--c:var(--blue);cursor:pointer" onclick="location.href='/TITAN-Application-V1.0/TITAN-Application-V1.0/application/'">
-        <span class="idx mono">02 / APPLICATION</span>
-        <div class="titan-purpose-visual"><img src="./application.png" alt="Fasilitas produksi dan separator futuristik" loading="lazy" decoding="async" width="1248" height="1248"/><span aria-hidden="true" class="titan-purpose-scan"></span></div>
-        <h3>Keputusan operasi</h3>
-        <p>Pengetahuan laboratorium untuk mendukung produksi, separasi, dan treating.</p>
-        <ul><li>Chemical treatment</li><li>Separasi</li><li>Treating</li></ul>
-      <a href="/TITAN-Application-V1.0/TITAN-Application-V1.0/application/" style="display:block;margin-top:18px;color:var(--c);font-weight:700;text-decoration:none" onclick="event.stopPropagation()">EXPLORE APPLICATION ↗</a>
-      </article>
-      <article class="stage" style="--c:var(--green);cursor:pointer" onclick="location.href='/TITAN-Value-V1.2/TITAN-Value-V1.2/value/'">
-        <span class="idx mono">03 / VALUE</span>
-        <div class="titan-purpose-visual"><img src="./value.png" alt="Visualisasi kontribusi bisnis industri migas" loading="lazy" decoding="async" width="1248" height="1248"/><span aria-hidden="true" class="titan-purpose-scan"></span></div>
-        <h3>Kontribusi bisnis</h3>
-        <p>Menuju operasi yang aman, efisien, dan sesuai spesifikasi produk.</p>
-        <ul><li>Aman</li><li>Efisien</li><li>On-spec</li></ul>
-      <a href="/TITAN-Value-V1.2/TITAN-Value-V1.2/value/" style="display:block;margin-top:18px;color:var(--c);font-weight:700;text-decoration:none" onclick="event.stopPropagation()">EXPLORE VALUE ↗</a>
-      </article>
-    </div>
-  </section>
-
   <!-- TITAN LABORATORY NETWORK -->
   <section class="block" id="lab-network">
     <div class="sectionhead reveal"><div><div class="eyebrow">ONE PERTAMINA · COLLABORATION</div><h2>TITAN Connected Laboratory Universe</h2><p class="lead">Many Islands. Many Laboratories. One Spirit of Collaboration.</p></div></div>
