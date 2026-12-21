@@ -130,10 +130,34 @@
     var header = $(".site-header");
     var toggle = $(".nav-toggle");
     var nav = $("#site-nav");
+    var links = $all("[data-nav-section]", nav);
+    var sections = ["explore", "library", "governance"];
+    var mode = "";
+    var frame = 0;
 
-    function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 24); }
+    function updateHeader() {
+      frame = 0;
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+      var line = header.offsetHeight + (window.innerHeight - header.offsetHeight) * 0.30;
+      var current = "";
+      sections.forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= line) current = id;
+      });
+      links.forEach(function (link) {
+        var active = link.dataset.navSection === current &&
+          (current !== "library" || (link.dataset.navMode || "") === mode);
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    function onScroll() {
+      if (!frame) frame = window.requestAnimationFrame(updateHeader);
+    }
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateHeader();
 
     function closeNav() {
       nav.classList.remove("is-open");
@@ -146,24 +170,39 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-    $all("a", nav).forEach(function (a) { a.addEventListener("click", closeNav); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeNav(); });
-
-    // Active link on scroll
-    if ("IntersectionObserver" in window) {
-      var links = $all('.site-nav a[href^="#"]');
-      var map = {};
-      links.forEach(function (l) { map[l.getAttribute("href").slice(1)] = l; });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting && map[en.target.id]) {
-            links.forEach(function (l) { l.classList.remove("is-active"); });
-            map[en.target.id].classList.add("is-active");
-          }
-        });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
-    }
+    $all("a", nav).forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        closeNav();
+        if (!a.dataset.navSection || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        mode = a.dataset.navMode || "";
+        if (mode === "training") {
+          e.preventDefault();
+          openPillar("learning-modules");
+          $("#library-title").focus({ preventScroll: true });
+        } else if (mode === "search") {
+          e.preventDefault();
+          resetFilters();
+          $("#search-input").focus({ preventScroll: true });
+          scrollToLibrary();
+        } else {
+          if (a.dataset.navSection === "library") resetFilters();
+          var section = document.getElementById(a.dataset.navSection);
+          var heading = section && $("h2", section);
+          if (heading) heading.focus({ preventScroll: true });
+        }
+        onScroll();
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        closeNav();
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("is-open") && !header.contains(e.target)) closeNav();
+    });
+    window.matchMedia("(min-width: 1001px)").addEventListener("change", closeNav);
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -210,15 +249,19 @@
       observeReveal(btn);
       btn.addEventListener("click", function (e) {
         e.preventDefault();
-        state.pillar = btn.getAttribute("data-pillar");
-        state.active = true; state.limit = 12;
-        state.category = "all";
-        state.query = "";
-        $("#search-input").value = "";
-        applyFilters();
-        scrollToLibrary();
+        openPillar(btn.getAttribute("data-pillar"));
       });
     });
+  }
+
+  function openPillar(key) {
+    state.pillar = key;
+    state.active = true; state.limit = 12;
+    state.category = "all";
+    state.query = "";
+    $("#search-input").value = "";
+    applyFilters();
+    scrollToLibrary();
   }
 
   function scrollToLibrary() {
