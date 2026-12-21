@@ -27,6 +27,76 @@ dialog{color:#eafaff;padding:0;border:1px solid #7ee8ff77;background:linear-grad
 @media(max-width:800px){.topbar{padding:18px 5%}.brand strong{font-size:12px}.brand span{font-size:10px;letter-spacing:1px}.controls{gap:5px}.brand img{width:38px;height:38px}.utility{font-size:11px;padding:9px 8px}.home{display:flex}main{width:92%;padding:12px 0 24px}.holo{width:155px;height:135px}.holo img{width:84px;height:84px}.ring{width:112px;height:112px}.ring.r2{width:132px;height:132px}.ring.r3{width:124px;height:124px}.base-ring{width:152px;height:28px}.portal-grid{gap:12px;padding:30px 0 20px}.portal .panel{padding:14px;min-height:238px}.panel p{font-size:13px}.art{height:94px;scale:.83}.panel h2{font-size:21px}.panel-head .label{font-size:10px}.footer{padding:18px 5%;font-size:11px}.footer .hint{display:none}}
 @media(max-width:560px){main{padding-top:16px}.hero h1{font-size:clamp(2.75rem,11vw,3.7rem)}.hero .eyebrow{font-size:10px;letter-spacing:.17em;margin:8px 0}.hero p{max-width:260px;margin:12px auto 0;line-height:1.5}.portal-grid{grid-template-columns:1fr;gap:21px;padding:30px 1% 20px}.portal .panel{display:grid;grid-template-columns:105px 1fr;grid-template-rows:auto auto auto auto;column-gap:14px;min-height:142px;padding:13px 16px}.panel-head{grid-column:2;grid-row:1}.art{grid-column:1;grid-row:1/5;margin:auto;width:105px;height:110px;scale:.78}.panel h2{grid-column:2;grid-row:2;margin:9px 0 5px;font-size:24px}.panel p{grid-column:2;grid-row:3;min-height:0;line-height:1.35}.enter{grid-column:2;grid-row:4;padding-top:9px;font-size:11px}.portal .floor-shadow{bottom:-19px;height:30px}.footer{justify-content:center}.dialog-head{padding:16px}.dialog-body{padding:16px}.dialog-head h2{font-size:21px}.albums{grid-template-columns:1fr}.social-link{padding:13px}.social-link .name{font-size:17px}.social-link .handle{font-size:12px}.social-link .action{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-iteration-count:1!important}}
+/* Newsroom editorial preview */
+dialog.newsroom{width:min(1240px,96vw);max-height:94svh;border-radius:20px;background:linear-gradient(145deg,#0d2132,#08121e 65%);border-color:#6edbf963;box-shadow:0 0 80px #21cbff24,0 24px 110px #000c}
+dialog.newsroom .dialog-head{padding:18px 30px;background:#0b2031f5;box-shadow:0 5px 30px #030d18aa}
+dialog.newsroom .dialog-head h2{font-size:26px;color:#eafaff;letter-spacing:-.04em}
+dialog.newsroom .dialog-head .back{color:#87d8ed;font-size:11px;letter-spacing:.14em}
+dialog.newsroom .dialog-body{padding:27px 30px 30px}
+.nr-top{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:20px}
+.nr-top h3{font-size:clamp(27px,3vw,42px);letter-spacing:-.045em;line-height:1.08;margin:0 0 6px;color:#f1fcff}
+.nr-top p{color:#a7c6d9;font-size:15px;margin:0;line-height:1.5}
+.nr-top .nr-count{font-size:13px;color:#a5d8eb;white-space:nowrap;padding:9px 0;font-weight:600}
+.nr-feature{position:relative;display:grid;grid-template-columns:1.23fr 1fr;gap:0;overflow:hidden;border:1px solid #65d8f84a;border-radius:15px;background:linear-gradient(145deg,#182f43,#0a1b2b);box-shadow:0 24px 46px #020a14a0}
+.nr-cover{display:block;background:#0c1d2b;padding:0;border:0;position:relative;overflow:hidden;min-height:350px;align-self:stretch;text-align:left}
+.nr-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,.68,.2,1);position:absolute;inset:0}
+.nr-cover:hover img{transform:scale(1.035)}
+.nr-cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(1,8,16,.84),transparent 45%)}
+.nr-cover .nr-photo-label{position:absolute;z-index:2;bottom:19px;left:20px;right:20px;color:white;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-shadow:0 1px 8px #000}
+.nr-cover .nr-expand{display:grid;place-items:center;width:36px;height:36px;border:1px solid #bbebffc0;border-radius:8px;background:#0b2030bd;font-size:22px;flex:none;color:#e5faff}
+.nr-feature-story{display:flex;flex-direction:column;justify-content:center;padding:28px 27px 25px;position:relative}
+.nr-feature-story:before{content:"";position:absolute;top:0;left:0;width:42%;height:2px;background:linear-gradient(90deg,#62e5ff,transparent);box-shadow:0 0 10px #61d6ff77}
+.nr-tag{display:flex;gap:8px;align-items:center;color:#90e9ff;font-weight:700;font-size:12px;line-height:1.4;letter-spacing:.07em;text-transform:uppercase}
+.nr-tag i{width:7px;height:7px;border-radius:50%;background:#7dedff;box-shadow:0 0 11px #62e4ff}
+.nr-feature-story h3{margin:15px 0 12px;color:#f4fcff;font-size:clamp(24px,2.8vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.04em}
+.nr-meta{color:#a1c2d7;font-size:13px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nr-meta .sep{color:#629fb8}
+.nr-feature-story p{color:#adbed0;font-size:15px;line-height:1.65;margin:13px 0 20px}
+.nr-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.nr-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #65d8f991;background:#65d8f9;color:#062138;font-size:14px;line-height:1.3;border-radius:8px;padding:12px 17px;font-weight:750;transition:background .2s,transform .2s;text-align:center}
+.nr-cta:hover{background:#adf1ff;transform:translateY(-1px)}
+.nr-cta.secondary{background:#102d40;color:#b4f0ff;border-color:#65d8f93c}
+.nr-cta.secondary:hover{background:#1f4359}
+.nr-document{margin-top:18px;display:flex;gap:18px;align-items:center;border:1px solid #70b7d23b;border-radius:12px;background:#102232;padding:12px 17px 12px 12px}
+.nr-thumb{border:1px solid #60b7d46b;padding:0;border-radius:8px;background:#0d1721;width:105px;height:102px;flex:none;overflow:hidden}
+.nr-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 69%;display:block;transition:transform .3s}
+.nr-thumb:hover img{transform:scale(1.08)}
+.nr-doc-text{flex:1;min-width:0}
+.nr-doc-text h4{color:#f0f9ff;font-size:17px;margin:0 0 5px}
+.nr-doc-text p{color:#a5c0d2;font-size:14px;line-height:1.5;margin:0}
+.nr-doc-text small{display:block;margin-top:6px;color:#75d7ec;font-size:12px}
+.nr-document .nr-cta{margin-left:auto}
+.nr-footer-note{color:#85a8bb;font-size:12px;line-height:1.5;margin:17px 0 0;display:flex;justify-content:space-between;gap:10px}
+.nr-article{max-width:1040px;margin:0 auto}
+.nr-article .nr-return{padding:9px 12px;margin:0 0 20px;font-size:13px}
+.nr-article h3{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-.04em;margin:12px 0 15px;color:#f2fbff}
+.nr-article .nr-meta{margin-bottom:22px}
+.nr-wide-photo{margin:0 0 24px;border:1px solid #66c6e64f;border-radius:12px;overflow:hidden;background:#0b1b29;padding:0}
+.nr-photo-button{border:0;background:#0b1b29;display:block;padding:0;width:100%;cursor:zoom-in}
+.nr-wide-photo img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain}
+.nr-wide-photo figcaption,.nr-sidefigure figcaption{padding:12px 14px;color:#a9c2d4;line-height:1.45;font-size:13px}
+.nr-article-columns{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:25px;align-items:start}
+.nr-article-copy{font-size:16px;line-height:1.78;color:#c8dbe6;min-width:0}
+.nr-article-copy p{margin:0 0 17px}
+.nr-article-copy strong{color:#effcff}
+.nr-article-copy ul{margin:0 0 20px;padding-left:22px}
+.nr-article-copy li{margin:0 0 8px}
+.nr-sidefigure{margin:0;border:1px solid #6bc6e342;border-radius:12px;overflow:hidden;background:#102232}
+.nr-sidefigure img{width:100%;height:auto;display:block}
+.nr-inarticle-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+.nr-quote{padding:16px 18px;margin-top:23px;border-left:3px solid #5bdcf7;background:#10283b;border-radius:0 9px 9px 0;font-size:15px;font-weight:700;color:#b8f4ff;line-height:1.5}
+#photoViewer{width:min(1040px,96vw);max-height:96svh;background:#06111c;border:1px solid #6cddfa76;border-radius:13px;overflow:auto}
+#photoViewer::backdrop{background:#010710e8;backdrop-filter:blur(7px)}
+#photoViewer .photo-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;color:#d3efff;border-bottom:1px solid #83c4d640}
+#photoViewer .photo-header strong{font-size:15px}
+#photoViewer .photo-view{width:100%;max-height:68svh;object-fit:contain;display:block;background:#050a13}
+#photoViewer .photo-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:#a4c1d4}
+#photoViewer .photo-nav{display:flex;gap:8px;flex:none}
+#photoViewer .photo-nav button{border:1px solid #78c3dc5a;border-radius:8px;background:#143246;padding:8px 12px;color:#c5f4ff;font-size:12px}
+#photoViewer .photo-nav button:hover{background:#23546b}
+@media (max-width:820px){dialog.newsroom .dialog-body{padding:21px}dialog.newsroom .dialog-head{padding:16px 21px}.nr-feature{grid-template-columns:1fr}.nr-cover{min-height:0;aspect-ratio:16/9}.nr-feature-story{padding:22px}.nr-feature-story h3{font-size:29px}.nr-article-columns{grid-template-columns:minmax(0,1fr) 220px}}
+@media (max-width:560px){dialog.newsroom{width:96vw;max-height:94svh;border-radius:12px}dialog.newsroom .dialog-head{padding:13px 15px}dialog.newsroom .dialog-head h2{font-size:22px}dialog.newsroom .dialog-body{padding:16px}.nr-top{display:block;margin-bottom:14px}.nr-top h3{font-size:27px}.nr-top .nr-count{display:none}.nr-top p{font-size:14px}.nr-feature-story{padding:17px}.nr-feature-story h3{font-size:25px}.nr-feature-story p{font-size:14px}.nr-cover .nr-photo-label{font-size:11px;bottom:10px;left:11px;right:11px}.nr-cover .nr-expand{width:29px;height:29px;font-size:17px}.nr-cta{font-size:13px;padding:10px 12px}.nr-actions .nr-cta{width:100%}.nr-document{gap:11px;padding:10px;flex-wrap:wrap}.nr-thumb{width:80px;height:91px}.nr-doc-text h4{font-size:15px}.nr-doc-text p{font-size:13px}.nr-document .nr-cta{margin:0;width:100%}.nr-footer-note{display:block;font-size:11px}.nr-footer-note span{display:block;margin:3px 0}.nr-article-columns{grid-template-columns:1fr}.nr-article-copy{font-size:15px}.nr-article h3{font-size:29px}.nr-sidefigure img{max-height:500px;object-fit:contain}.nr-wide-photo img{max-height:80vw}.nr-article .nr-meta{margin-bottom:17px}#photoViewer .photo-foot{flex-direction:column;align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -67,9 +137,57 @@ dialog{color:#eafaff;padding:0;border:1px solid #7ee8ff77;background:linear-grad
  <div class="dialog-head"><div><h2 id="dialogTitle"></h2><div class="back">TITAN Media Center</div></div><button class="close" id="close" aria-label="Tutup portal" type="button">×</button></div>
  <div class="dialog-body" id="dialogBody"></div>
 </dialog>
-<template id="news"><p class="d-intro">Liputan dan publikasi kegiatan CoP Planet TITAN yang telah dilaksanakan.</p><div class="notice">Berita resmi akan tersedia setelah proses publikasi. Untuk agenda kegiatan mendatang, kunjungi <a href="/events/" style="text-decoration:underline;color:#b5f3ff">Events &amp; Competition</a>.</div></template>
+<template id="news">
+  <div class="nr-top"><div><h3>Berita Terbaru</h3><p>Liputan kegiatan CoP Planet TITAN yang telah dilaksanakan.</p></div><span class="nr-count">1 publikasi</span></div>
+  <article class="nr-feature">
+    <button class="nr-cover" type="button" data-open-photo="0" aria-label="Perbesar foto booth UIIA 2026">
+      <img data-photo="0" alt="Suasana booth UIIA 2026 bersama peserta kegiatan">
+      <span class="nr-photo-label"><span>Booth UIIA 2026 · Jakarta</span><span class="nr-expand" aria-hidden="true">⤢</span></span>
+    </button>
+    <div class="nr-feature-story">
+      <div class="nr-tag"><i aria-hidden="true"></i> Berita utama · Kegiatan &amp; Kolaborasi</div>
+      <h3>CoP Planet TITAN Hadir di UIIA 2026, Perkenalkan Inovasi dan Kolaborasi melalui Digital Experience</h3>
+      <div class="nr-meta"><time datetime="2026-12-17">17 Desember 2026</time><span class="sep">·</span><span>Mercure Jakarta Kemayoran</span></div>
+      <p>CoP Planet TITAN turut berpartisipasi dalam Booth UIIA 2026 untuk memperkenalkan kolaborasi antar laboratorium dan inovasi digital melalui TITAN Digital Experience.</p>
+      <div class="nr-actions"><button class="nr-cta" data-news-article type="button">Baca selengkapnya</button><a class="nr-cta secondary" href="https://planettitanlabshu.github.io/events/2026/titan-virtual-expo/" target="_blank" rel="noopener noreferrer">TITAN Virtual Expo</a></div>
+    </div>
+  </article>
+  <section class="nr-document" aria-label="Dokumentasi kegiatan">
+    <button type="button" class="nr-thumb" data-open-photo="1" aria-label="Perbesar foto tim CoP Planet TITAN"><img data-photo="1" alt="Tim CoP Planet TITAN berfoto di booth UIIA 2026"></button>
+    <div class="nr-doc-text"><h4>Dokumentasi Booth UIIA 2026</h4><p>Bayu, Wenggi, Ikhsan, dan Sindy mewakili CoP Planet TITAN dalam kegiatan booth.</p><small>2 foto kegiatan</small></div><button class="nr-cta secondary" data-open-photo="1" type="button">Lihat dokumentasi</button>
+  </section>
+  <div class="nr-footer-note"><span>TITAN Newsroom · CoP Planet TITAN</span></div>
+</template>
+<template id="newsArticle">
+  <article class="nr-article">
+    <button class="nr-cta secondary nr-return" data-news-home type="button">Kembali ke Newsroom</button>
+    <div class="nr-tag"><i aria-hidden="true"></i> Kegiatan &amp; Kolaborasi</div>
+    <h3>CoP Planet TITAN Hadir di UIIA 2026, Perkenalkan Inovasi dan Kolaborasi melalui Digital Experience</h3>
+    <div class="nr-meta"><time datetime="2026-12-17">Kamis, 17 Desember 2026</time><span class="sep">·</span><span>Mercure Jakarta Kemayoran</span><span class="sep">·</span><span>TITAN Newsroom</span></div>
+    <figure class="nr-wide-photo"><button class="nr-photo-button" data-open-photo="0" type="button" aria-label="Perbesar foto booth"><img data-photo="0" alt="Dokumentasi peserta di booth UIIA 2026"></button><figcaption>Suasana dan dokumentasi bersama di area booth UIIA 2026.</figcaption></figure>
+    <div class="nr-article-columns">
+      <div class="nr-article-copy">
+        <p><strong>Jakarta, 17 Desember 2026</strong> — Community of Practice (CoP) Planet TITAN turut berpartisipasi dalam kegiatan Booth UIIA 2026 yang diselenggarakan di Mercure Jakarta Kemayoran, sebagai bagian dari upaya memperkenalkan peran komunitas laboratorium Subholding Upstream Pertamina dalam membangun kolaborasi, pengembangan kompetensi, dan inovasi berkelanjutan.</p>
+        <p>Dalam kegiatan tersebut, CoP Planet TITAN diwakili oleh <strong>Bayu, Wenggi, Ikhsan, dan Sindy</strong>, yang berkolaborasi memperkenalkan identitas komunitas, program strategis, serta pengembangan ekosistem digital CoP Planet TITAN.</p>
+        <p>Mengusung konsep <strong>TITAN Digital Experience</strong>, booth CoP Planet TITAN memperkenalkan pendekatan interaktif melalui beberapa media, antara lain:</p>
+        <ul><li><strong>TITAN Virtual Expo</strong> — pengalaman eksplorasi digital untuk mengenal CoP Planet TITAN dan lima bidang strategisnya.</li><li><strong>TITAN Lab Mission</strong> — permainan edukatif interaktif bertema laboratorium.</li><li><strong>TITAN Digital Platform</strong> — website komunitas sebagai sarana informasi, pembelajaran, dan kolaborasi antar laboratorium.</li></ul>
+        <p>Keikutsertaan ini menjadi momentum bagi CoP Planet TITAN untuk memperkuat eksistensinya sebagai komunitas yang tidak hanya berorientasi pada pengembangan kompetensi teknis, tetapi juga mendorong transformasi digital, inovasi, dan penciptaan nilai bagi perusahaan.</p>
+        <p>Apresiasi disampaikan kepada seluruh tim yang telah berkontribusi dalam persiapan dan pelaksanaan booth UIIA 2026. Semangat kolaborasi ini menjadi bagian dari perjalanan CoP Planet TITAN menuju penguatan peran dan kontribusi yang lebih besar pada tahun 2027.</p>
+        <div class="nr-quote">Connecting Laboratories. Strengthening Competencies. Delivering Operational Value.</div>
+        <div class="nr-inarticle-cta"><a class="nr-cta secondary" href="https://planettitanlabshu.github.io/events/2026/titan-virtual-expo/" target="_blank" rel="noopener noreferrer">Kunjungi TITAN Virtual Expo</a></div>
+      </div>
+      <figure class="nr-sidefigure"><button class="nr-photo-button" data-open-photo="1" type="button" aria-label="Perbesar foto tim TITAN"><img data-photo="1" alt="Empat perwakilan CoP Planet TITAN di booth UIIA 2026"></button><figcaption>Tim CoP Planet TITAN dalam kegiatan Booth UIIA 2026.<br><strong>Bayu, Wenggi, Ikhsan, dan Sindy.</strong><br><span>Ketuk foto untuk memperbesar.</span></figcaption></figure>
+    </div>
+    <div class="nr-footer-note"><span>TITAN Newsroom · CoP Planet TITAN</span></div>
+  </article>
+</template>
 <template id="gallery"><p class="d-intro">Album dokumentasi resmi dari kegiatan CoP Planet TITAN yang telah dilaksanakan.</p><div class="notice">Dokumentasi kegiatan akan tersedia setelah foto resmi disetujui untuk publikasi.</div></template>
 <template id="social"><p class="d-intro">Ikuti liputan kegiatan, dokumentasi, dan konten terbaru di akun resmi CoP Planet TITAN.</p><div class="social-list"><a class="social-link" href="https://www.instagram.com/planettitanlabshu/" target="_blank" rel="noopener noreferrer"><span class="social-node"><span class="insta-icon"></span></span><span><span class="name">Instagram</span><span class="handle">@planettitanlabshu</span></span><span class="action">Kunjungi akun</span></a><a class="social-link" href="https://www.tiktok.com/@planettitanlabshu" target="_blank" rel="noopener noreferrer"><span class="social-node">♪</span><span><span class="name">TikTok</span><span class="handle">@planettitanlabshu</span></span><span class="action">Kunjungi akun</span></a></div></template>
+<dialog id="photoViewer" aria-label="Dokumentasi foto Booth UIIA 2026">
+<div class="photo-header"><strong>Dokumentasi UIIA 2026 · <span id="photoCounter"></span></strong><button type="button" id="photoClose" class="close" aria-label="Tutup foto">×</button></div>
+<img class="photo-view" id="photoDisplay" alt="">
+<div class="photo-foot"><span id="photoCaption"></span><div class="photo-nav"><button type="button" id="photoPrev">Sebelumnya</button><button type="button" id="photoNext">Berikutnya</button></div></div>
+</dialog>
 <script>
 (() => {
 "use strict";
@@ -129,13 +247,27 @@ const btn=document.getElementById('motion'),motionText=document.getElementById('
 function setMotion(on){motion=on;document.body.classList.toggle('pause',!on);btn.classList.toggle('paused',!on);btn.setAttribute('aria-pressed',String(on));motionText.textContent=on?'Motion ON':'Motion OFF';if(!on){camera={x:0,y:0,z:0};draw()}}
 btn.addEventListener('click',()=>setMotion(!motion));reduced.addEventListener('change',e=>setMotion(!e.matches));fit();setMotion(motion);raf=requestAnimationFrame(frame);
 const dialog=document.getElementById('portalDialog'),title=document.getElementById('dialogTitle'),body=document.getElementById('dialogBody'),portalButtons=[...document.querySelectorAll('.portal')];let opener=null;
-const names={news:'TITAN News',gallery:'TITAN Photo Gallery',social:'TITAN Social Media'};
+const names={news:'TITAN Newsroom',gallery:'TITAN Photo Gallery',social:'TITAN Social Media'};
+const mediaPhotos=[{src:'./assets/uiia-2026-booth.webp',caption:'Suasana booth UIIA 2026 di Mercure Jakarta Kemayoran.'},{src:'./assets/uiia-2026-team.webp',caption:'Tim CoP Planet TITAN di booth UIIA 2026.'}];
+const photoViewer=document.getElementById('photoViewer');
+const photoDisplay=document.getElementById('photoDisplay'),photoCaption=document.getElementById('photoCaption'),photoCounter=document.getElementById('photoCounter');
+let photoIndex=0;
+function renderPhoto(i){photoIndex=(i+mediaPhotos.length)%mediaPhotos.length;let p=mediaPhotos[photoIndex];photoDisplay.src=p.src;photoDisplay.alt=p.caption;photoCaption.textContent=p.caption;photoCounter.textContent=(photoIndex+1)+' / '+mediaPhotos.length}
+function openPhoto(i){renderPhoto(i);if(!photoViewer.open)photoViewer.showModal();document.getElementById('photoClose').focus()}
+document.getElementById('photoClose').addEventListener('click',()=>photoViewer.close());
+document.getElementById('photoPrev').addEventListener('click',()=>renderPhoto(photoIndex-1));
+document.getElementById('photoNext').addEventListener('click',()=>renderPhoto(photoIndex+1));
+photoViewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();renderPhoto(photoIndex-1)}else if(e.key==='ArrowRight'){e.preventDefault();renderPhoto(photoIndex+1)}});
+function mountTemplate(id){body.replaceChildren(document.getElementById(id).content.cloneNode(true));body.querySelectorAll('[data-photo]').forEach(img=>{img.src=mediaPhotos[Number(img.dataset.photo)].src});dialog.scrollTop=0}
+function openPortal(el){if(dialog.open)return;opener=el;const name=el.dataset.portal;title.textContent=names[name];dialog.classList.toggle('newsroom',name==='news');mountTemplate(name);focus=portalButtons.indexOf(el)-1||.1;dialog.showModal();document.body.classList.add('dialog-open');document.getElementById('close').focus()}
 portalButtons.forEach((el,idx)=>{
   el.addEventListener('pointerenter',()=>{focus=idx-1; if(!focus) focus=.1});el.addEventListener('pointerleave',()=>{if(!dialog.open)focus=0});
-  el.addEventListener('click',()=>{if(dialog.open)return;opener=el;title.textContent=names[el.dataset.portal];body.replaceChildren(document.getElementById(el.dataset.portal).content.cloneNode(true));focus=idx-1||.1;dialog.showModal();document.body.classList.add('dialog-open');document.getElementById('close').focus()});
+  el.addEventListener('click',()=>openPortal(el));
 });
+body.addEventListener('click',e=>{const el=e.target.closest('[data-news-article],[data-news-home],[data-open-photo]');if(!el)return;if(el.hasAttribute('data-open-photo'))openPhoto(Number(el.dataset.openPhoto));else if(el.hasAttribute('data-news-article')){mountTemplate('newsArticle');body.querySelector('[data-news-home]').focus()}else{mountTemplate('news');body.querySelector('[data-news-article]').focus()}});
 document.getElementById('close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener('close',()=>{focus=0;document.body.classList.remove('dialog-open');if(opener)opener.focus()});
+dialog.addEventListener('close',()=>{focus=0;document.body.classList.remove('dialog-open');dialog.classList.remove('newsroom');if(opener)opener.focus()});
+
 })();
 </script>
 </body>
