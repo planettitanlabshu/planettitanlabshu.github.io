@@ -294,6 +294,48 @@ body.paused .fallback-destination::after{animation-play-state:paused}
  .fallback-destination{width:min(100%,calc(var(--universe-art-height,35vh)/3 - 5px),135px)}
  .fallback-destination[data-portal-key="knowledge-center"]{grid-column:1/-1}
 }
+/* TITAN global navigation — separate from the existing sticky section menu. */
+.titan-global-bar{background:#090e1b;padding:10px 3%;border-bottom:1px solid #253c56;}
+.titan-global-bar nav.titan-global-menu{isolation:isolate;max-width:1700px;display:flex;align-items:stretch;min-width:0;gap:6px;padding:8px;margin:auto;border-radius:12px;background:linear-gradient(180deg,#080f1dcf,#152439b8);border:1px solid #4b617b52;box-shadow:inset 0 2px 7px #0005,0 4px 12px #0003;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#456781 transparent;}
+.titan-global-bar .titan-global-menu :is(a,button){--nav-edge:#7797b34a;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 0 auto;min-height:38px;min-width:0;white-space:nowrap;text-align:center;padding:7px 9px;border:1px solid var(--nav-edge);border-radius:8px;background:linear-gradient(180deg,#27374c,#172538 54%,#111d2f);box-shadow:0 3px 0 #080f1b,0 5px 7px #0005,inset 0 1px 0 #ffffff20;color:#dce8f7;font:550 12px/1.2 system-ui,sans-serif;text-decoration:none;text-shadow:0 1px 2px #0008;cursor:pointer;transition:transform .19s ease,box-shadow .19s ease,border-color .19s ease,background .19s ease;}
+.titan-global-bar .titan-global-menu :is(a,button) svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#9ebad4;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #0007);}
+.titan-global-bar .titan-global-menu :is(a,button):is(:hover,:focus-visible){transform:translateY(-2px);background:linear-gradient(180deg,#304b66,#1a334c 60%,#142a40);border-color:#76c9e6a6;box-shadow:0 5px 0 #080f1b,0 8px 13px #0006,0 0 10px #50caff20,inset 0 1px 0 #ffffff35;color:#f3fbff;}
+.titan-global-bar .titan-global-menu :is(a,button):focus-visible{outline:2px solid #a7e9ff;outline-offset:2px;}
+.titan-global-bar .titan-global-menu :is(a,button):active{transform:translateY(1px);box-shadow:0 1px 0 #080f1b,inset 0 2px 4px #0004;}
+.titan-global-bar .titan-global-menu a[aria-current="page"]{background:linear-gradient(180deg,#2d516a,#1c354d 65%,#13283c);border-color:#70d1ed8c;box-shadow:0 3px 0 #091625,0 0 12px #52caff26,inset 0 1px 0 #e1f9ff38;color:#eafaff;}
+.titan-global-bar .titan-global-menu a[aria-current="page"] svg,.titan-global-bar .titan-global-menu :is(a,button):is(:hover,:focus-visible) svg{stroke:#a6eaff;}
+.titan-global-bar .titan-global-menu .menu-status{color:#d8c3ad;font-size:9px;font-weight:500;white-space:nowrap;padding:2px 4px;border-radius:4px;background:#9f8c7521;border:1px solid #d8c3ad2b;text-shadow:none;}
+#titan-gallery-notice{max-width:min(420px,calc(100vw - 32px));padding:24px;border-radius:16px;border:1px solid #4b617b;background:#121c2e;color:#f1f5ff;box-shadow:0 20px 70px #0009;}
+#titan-gallery-notice::backdrop{background:#020610b8;}
+#titan-gallery-notice h2{margin:0 0 8px;font-size:23px;}
+#titan-gallery-notice button{background:#243b53;color:white;border:1px solid #6ce8f380;border-radius:8px;padding:7px 18px;cursor:pointer;}
+@media(max-width:680px){.titan-global-bar{padding:7px 12px}.titan-global-bar .titan-global-menu :is(a,button){min-height:36px;font-size:11px;gap:5px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){.titan-global-bar .titan-global-menu :is(a,button){transition:none}.titan-global-bar .titan-global-menu :is(a,button):is(:hover,:focus-visible){transform:none}}
+/* Reserve room for the global menu only on the public gateway. */
+body{--titan-global-height:76px;}
+.titan-global-bar{position:fixed;z-index:31;top:0;left:0;right:0;height:var(--titan-global-height);padding:6px 3%;display:flex;align-items:center;}
+.titan-global-bar nav.titan-global-menu{width:100%;max-width:1700px;max-height:100%;overflow-y:hidden;}
+.titan-global-bar .titan-global-menu a{text-decoration:none;}
+.hud-top{top:var(--titan-global-height);}
+body.docked .intro{top:calc(76px + var(--titan-global-height));}
+.auth{top:calc(50% + var(--titan-global-height)/2);max-height:calc(100vh - 120px - var(--titan-global-height));max-height:calc(100dvh - 120px - var(--titan-global-height));}
+body[data-phase="transition"],body[data-phase="universe"]{--titan-global-height:0px;}
+body[data-phase="transition"] .titan-global-bar,body[data-phase="universe"] .titan-global-bar{display:none;}
+#titan-gallery-notice{margin:auto;box-sizing:border-box;color-scheme:dark;}
+#titan-gallery-notice p{margin:0 0 16px;}
+@media(max-width:899px){
+  body{--titan-global-height:72px;}
+  .titan-global-bar{padding:5px 12px;}
+  body.docked .intro{top:calc(62px + var(--titan-global-height));}
+  .legend{top:calc(98px + var(--titan-global-height));}
+  .auth{top:auto;max-height:min(58vh,calc(100vh - 148px - var(--titan-global-height)));max-height:min(58dvh,calc(100dvh - 148px - var(--titan-global-height)));}
+}
+@media(max-height:440px) and (max-width:899px){
+  .auth{max-height:calc(100dvh - 76px - var(--titan-global-height));}
+  body[data-phase="access"] .legend,body[data-phase="access"].docked .intro{visibility:hidden;}
+}
+
+
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -311,6 +353,7 @@ body.paused .fallback-destination::after{animation-play-state:paused}
 <div class="vignette" aria-hidden="true"></div>
 <div class="p-tags" id="p-tags" aria-hidden="true"></div>
 
+<div class="titan-global-bar"><nav class="titan-global-menu" aria-label="Navigasi utama"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Beranda</a><a href="/about-titan/"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M5 11c-2.8 2.3-3.9 4.3-3 5.3 1.5 1.9 7.3-.1 13.4-4.2s9.2-8 7.7-9.5c-.9-.9-3.4-.3-6.3 1.1"/><path d="M7 7.2c2.7 1.4 6.7 1.9 9.7.5M9.2 18.3c2.2 1 4.1.9 6.5-.5"/></svg>About TITAN</a><a href="/organization-structure/"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="8.5" y="2" width="7" height="6" rx="1.6"/><path d="M12 8v5m-7.5 3v-3h15v3M12 13v3"/><rect x="1.5" y="16" width="6" height="5.5" rx="1.4"/><rect x="9" y="16" width="6" height="5.5" rx="1.4"/><rect x="16.5" y="16" width="6" height="5.5" rx="1.4"/></svg>Organization Structure</a><a href="/events/"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 3h10v5c0 4-2.3 6.5-5 6.5S7 12 7 8V3zm0 2H3v3c0 2.8 2 4.3 5.3 4.3M17 5h4v3c0 2.8-2 4.3-5.3 4.3M12 14.5V19m-5 2h10m-8-2h6"/></svg>Events &amp; Competition</a><button type="button" id="titan-gallery-trigger" aria-haspopup="dialog"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="3" y="3.5" width="18" height="15" rx="2"/><path d="m3.5 14.5 5-5 4 4 3-3 5 5M6 21h12"/><circle cx="16.5" cy="7.5" r="1.3"/></svg>Gallery &amp; News <span class="menu-status">Coming Soon</span></button><a href="/members-portal/" aria-current="page"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v3"/><circle cx="12" cy="14.5" r=".9"/></svg>Members Portal</a></nav></div>
 <header class="hud-top">
   <a class="brand" href="../" aria-label="CoP Planet TITAN, kembali ke Beranda">
     <span class="brand-mark" aria-hidden="true"></span>
@@ -878,7 +921,8 @@ const L = { W:innerWidth, H:innerHeight, cx:innerWidth/2, cy:innerHeight/2, aw:i
 function layout(){
   const W=innerWidth, H=innerHeight, mobile=W<900; L.W=W; L.H=H; L.mobile=mobile;
   const panelOn = S.phase==='access';
-  const top = mobile ? 132 : 70;
+  const menuHeight = document.querySelector('.titan-global-bar')?.offsetHeight || 0;
+  const top = (mobile ? 132 : 70) + menuHeight;
   let x0=0, x1=W, y0=top, y1=H-(mobile?20:40);
   if(panelOn){
     const p=$('#access-panel').getBoundingClientRect();
@@ -887,7 +931,7 @@ function layout(){
   }
   if(!mobile && body.classList.contains('docked')) { y0 = Math.max(y0, 0); }
   L.cx=(x0+x1)/2; L.cy=(y0+y1)/2; L.aw=x1-x0; L.ah=y1-y0;
-  if(S.phase==='awakening'||S.phase==='pillars'||S.phase==='boot'){ L.cy = H*(mobile?.42:.44); L.ah = mobile? H*.62 : H*.76; L.cx=W/2; L.aw=W; }
+  if(S.phase==='awakening'||S.phase==='pillars'||S.phase==='boot'){ L.cy = menuHeight + (H-menuHeight)*(mobile?.42:.44); L.ah = (H-menuHeight)*(mobile?.62:.76); L.cx=W/2; L.aw=W; }
   const gs=Math.min(L.aw*.86, L.ah*.86);
   body.style.setProperty('--cx',L.cx+'px'); body.style.setProperty('--cy',L.cy+'px'); body.style.setProperty('--gs',gs+'px');
   if(S.phase==='universe'){
@@ -1427,5 +1471,7 @@ async function boot(){
 }
 boot();
 </script>
+<dialog id="titan-gallery-notice" aria-labelledby="titan-gallery-title"><h2 id="titan-gallery-title">Gallery &amp; News</h2><p>Berita, dokumentasi kegiatan, dan cerita dari laboratorium. Halaman ini masih dalam pengembangan.</p><form method="dialog"><button type="submit">Tutup</button></form></dialog>
+<script>document.getElementById('titan-gallery-trigger').addEventListener('click',()=>document.getElementById('titan-gallery-notice').showModal());</script>
 </body>
 </html>
