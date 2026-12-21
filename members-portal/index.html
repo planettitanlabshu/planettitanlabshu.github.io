@@ -348,6 +348,42 @@ body[data-phase="transition"] .titan-global-bar,body[data-phase="universe"] .tit
 }
 
 
+.command-room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:1200px}.command-room{--c:#65dcff;--rgb:101,220,255;position:relative;display:flex;flex-direction:column;min-width:0;isolation:isolate;overflow:hidden;min-height:465px;border:1px solid rgba(var(--rgb),.47);border-radius:16px;background:linear-gradient(150deg,rgba(var(--rgb),.065),#091222 54%,#080e19);box-shadow:0 20px 55px #0008,inset 0 0 24px rgba(var(--rgb),.04);transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) translateY(var(--lift,0px));transition:transform .5s cubic-bezier(.18,.8,.2,1),box-shadow .45s,border-color .4s;animation:commandArrival .85s both}.command-room:nth-child(2){--c:#b69cff;--rgb:182,156,255;animation-delay:.13s}.command-room:nth-child(3){--c:#66efb2;--rgb:102,239,178;animation-delay:.26s}.command-room:hover,.command-room:focus-within{--lift:-8px;box-shadow:0 28px 70px #0009,0 0 45px rgba(var(--rgb),.20),inset 0 0 35px rgba(var(--rgb),.07);border-color:var(--c)}@keyframes commandArrival{from{opacity:0;translate:0 22px;scale:.97}to{opacity:1;translate:0;scale:1}}.command-room::before{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(var(--rgb),.17),transparent 54%);z-index:-1}.command-room-top{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 0;font-size:10px;letter-spacing:.16em;font-weight:600;color:var(--c)}.command-room-top span:last-child{font-size:9px;letter-spacing:.12em;color:#a0b6ce}.command-room-top span:last-child:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px;background:var(--c);box-shadow:0 0 9px var(--c)}
+.command-art{position:relative;min-height:225px;flex:none;height:clamp(225px,31vh,340px);display:grid;place-items:center;overflow:hidden;isolation:isolate}.command-art:before{content:"";position:absolute;inset:9% 6% 3%;z-index:-1;border:1px solid rgba(var(--rgb),.12);clip-path:polygon(8% 0,92% 0,100% 14%,100% 86%,92% 100%,8% 100%,0 86%,0 14%);background:linear-gradient(180deg,transparent,rgba(var(--rgb),.045));background-image:linear-gradient(90deg,rgba(var(--rgb),.08) 1px,transparent 1px),linear-gradient(rgba(var(--rgb),.08) 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse at 50% 48%,transparent 11%,#000 75%)}.command-art:after{content:"";position:absolute;bottom:8%;left:13%;right:13%;height:18%;border-radius:50%;background:rgba(var(--rgb),.08);border:1px solid rgba(var(--rgb),.55);box-shadow:0 0 35px rgba(var(--rgb),.16),inset 0 0 20px rgba(var(--rgb),.10);transform:perspective(200px) rotateX(45deg);z-index:-1;animation:commandPulse 4s ease-in-out infinite}@keyframes commandPulse{50%{box-shadow:0 0 55px rgba(var(--rgb),.28),inset 0 0 27px rgba(var(--rgb),.17);opacity:.7}}
+.command-visual{display:block;width:100%;height:100%;position:absolute;inset:0}.command-corners{position:absolute;inset:13px 19px;pointer-events:none;border:1px solid rgba(var(--rgb),.13);clip-path:polygon(0 0,19% 0,19% 1%,1% 1%,1% 16%,0 16%,0 0,100% 0,100% 16%,99% 16%,99% 1%,81% 1%,81% 0,100% 0,100% 100%,81% 100%,81% 99%,99% 99%,99% 84%,100% 84%,100% 100%,0 100%,0 84%,1% 84%,1% 99%,19% 99%,19% 100%,0 100%)}.command-caption{margin:0 20px 7px;padding:13px 0 0;border-top:1px solid rgba(var(--rgb),.19);color:#9fb8cc;letter-spacing:.11em;font-size:10px;text-transform:uppercase}.command-room-body{padding:0 20px 19px;display:flex;flex-direction:column;flex:1;min-height:132px;gap:8px}.command-room-body h2{font-size:clamp(21px,2.1vw,29px);font-weight:650;letter-spacing:-.04em;line-height:1.08;margin:0;color:#f0f5ff}.command-room-body p{font-size:13px;color:#9fb2cb;margin:0;min-height:39px;line-height:1.5}.command-enter{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(95deg,rgba(var(--rgb),.14),rgba(var(--rgb),.035));border:1px solid rgba(var(--rgb),.38);padding:11px 12px;border-radius:8px;margin-top:auto;color:var(--c);font-weight:620;font-size:12px;letter-spacing:.03em;text-align:left;transition:background .25s}.command-enter:hover{background:rgba(var(--rgb),.21)}.command-enter .command-arrow{font-size:19px;line-height:1;transition:transform .3s}.command-enter:hover .command-arrow{transform:translateX(5px)}
+
+/* TITAN Command Universe: approved three-panel preview, shown only for verified sessions. */
+body[data-phase="universe"] #scene,body[data-phase="universe"] #core-logo,body[data-phase="universe"] .universe-fallback{display:none!important}
+body[data-phase="universe"] .cosmos{opacity:1}
+body[data-phase="universe"] #skip-intro{display:none}
+body[data-phase="universe"] .hud-top{background:linear-gradient(#050916ee,#050916d9 83%,transparent);padding-bottom:16px}
+body[data-phase="universe"] #universe{pointer-events:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:88px clamp(18px,4vw,60px) 24px;background:radial-gradient(ellipse at 50% 27%,#173b7040,transparent 65%);isolation:isolate}
+#universe .command-backdrop{position:fixed;inset:0;pointer-events:none;z-index:-1;width:100%;height:100%;opacity:.9}
+#universe .command-floor{position:fixed;pointer-events:none;z-index:-1;left:-60%;width:220%;height:65%;bottom:-32%;transform:perspective(490px) rotateX(54deg);transform-origin:top center;background-image:linear-gradient(#609bff21 1px,transparent 1px),linear-gradient(90deg,#609bff21 1px,transparent 1px);background-size:66px 66px;mask-image:linear-gradient(transparent,#000 33%,#000 70%,transparent);animation:commandFloor 9s linear infinite}
+@keyframes commandFloor{to{background-position:0 66px}}
+#universe .u-head{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:1000px;margin:0 auto 12px;animation:fadein .65s both}
+#universe .u-head .eyebrow{font-family:inherit;font-weight:650;font-size:10px;letter-spacing:.23em;color:#9ccef2}
+#universe .u-head h2{font-size:clamp(35px,5.2vw,65px);font-weight:640;letter-spacing:-.054em;line-height:1.06;margin:10px 0 8px;color:#e5f0ff}
+#universe .u-head h2 strong{color:#a6ddff;text-shadow:0 0 35px #42b4ff69}
+#universe .u-head p{font-size:14px;letter-spacing:0;color:#aabdd7}
+#universe.sel .u-head{opacity:1}
+#universe .u-nav{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;display:flex;justify-content:center;flex-direction:row;flex-wrap:wrap;gap:8px;margin:0 auto 22px;width:auto;max-width:none;animation:fadein .65s both}
+#universe .u-nav .btn{width:auto;min-height:32px}
+#universe #dock{position:relative;left:auto;bottom:auto;transform:none;width:100%;max-width:1510px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;animation:none;pointer-events:auto}
+#universe .command-room .command-enter{font-family:inherit;cursor:pointer;width:100%}
+#universe .command-room .command-enter[aria-pressed=true]{border-color:var(--c)}
+#universe .command-room .command-enter:focus-visible{outline:2px solid var(--c)}
+#universe .command-room-body p{min-height:40px}
+#universe .command-room-body .command-enter{min-height:45px}
+#universe .pv-card{position:fixed;inset:auto auto 50% 50%;transform:translate(-50%,calc(50% + 12px));width:min(92vw,520px);max-height:75dvh;z-index:5;background:#091624f8;box-shadow:0 0 0 100vmax #0307119c,0 0 60px #0008}
+#universe .pv-card.show{transform:translate(-50%,50%)}
+#universe .command-footer{max-width:1510px;margin:20px auto 0;color:#8298b6;font-size:11px;letter-spacing:.03em;text-align:center}
+body.paused #universe .command-floor,body.paused #universe .command-art::after{animation-play-state:paused}
+body.paused #universe .command-room{animation:none;--rx:0deg!important;--ry:0deg!important;--lift:0px}
+@media(max-width:850px){body[data-phase="universe"] #universe{padding:84px 18px 24px}#universe #dock{grid-template-columns:1fr;max-width:600px;gap:15px}#universe .command-room{min-height:430px}#universe .command-art{height:280px;min-height:260px}#universe .command-room-body{min-height:0}#universe .u-head{margin-bottom:12px}#universe .u-nav{margin-bottom:18px}#universe .u-nav .btn{font-size:11px}}
+@media(max-width:480px){body[data-phase="universe"] #universe{padding:76px 12px 22px}#universe .command-room{min-height:0}#universe .command-art{height:240px;min-height:240px}#universe .command-room-body h2{font-size:24px}#universe .u-head p{font-size:12px}#universe .u-nav #admin-command-btn{flex:1 1 100%}#universe .u-nav .btn{flex:1 1 auto}#universe .command-room-top{font-size:9px;letter-spacing:.1em}#universe .command-room-top span:last-child{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#universe .command-floor,#universe .command-room,#universe .command-art::after{animation:none!important}#universe .command-room{transform:none!important}}
+
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -429,9 +465,10 @@ body[data-phase="transition"] .titan-global-bar,body[data-phase="universe"] .tit
 </aside>
 
 <section class="universe" id="universe" aria-labelledby="u-title">
+  <canvas class="command-backdrop" id="command-space" aria-hidden="true"></canvas><div class="command-floor" aria-hidden="true"></div>
   <div class="u-head">
-    <div class="eyebrow mono">TITAN Members Universe</div>
-    <h2 id="u-title" tabindex="-1">Welcome to the <strong>TITAN Universe</strong></h2>
+    <div class="eyebrow mono">WELCOME TO THE TITAN UNIVERSE</div>
+    <h2 id="u-title" tabindex="-1">TITAN <strong>Command Universe</strong></h2>
     <p>One Network. Shared Knowledge. Stronger Laboratories.</p>
     <span class="proto mono">Akses aktif · Administrator</span>
   </div>
@@ -449,7 +486,8 @@ body[data-phase="transition"] .titan-global-bar,body[data-phase="universe"] .tit
     <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span id="protected-content" role="status">Pilih portal untuk membuka konten privat.</span></div>
   </aside>
   <div id="universe-fallback" class="universe-fallback" aria-label="Portal anggota dalam mode ringan"></div>
-  <nav class="dock" id="dock" aria-label="Portal anggota aktif"></nav>
+  <nav class="dock command-room-grid" id="dock" aria-label="Portal anggota aktif"></nav>
+  <footer class="command-footer">Connecting Laboratories · Strengthening Competencies · Delivering Operational Value</footer>
 </section>
 </main>
 
@@ -668,15 +706,63 @@ const tagEls=[...tags.children], legendEls=[...legend.querySelectorAll('.pl')];
 const dock=$('#dock');
 dock.dataset.portalCount=String(PORTALS.length);
 dock.setAttribute('aria-label',PORTALS.length===3?'Tiga portal anggota aktif':'Portal anggota aktif');
+const commandLabels=[
+  ['AI INTELLIGENCE LAB','Intelligent Technical Solutions','Jelajahi pengetahuan dan konsultasi teknis laboratorium.','Masuk ke AI Consultant'],
+  ['STRATEGY COMMAND ROOM','Transforming Vision into Action','Jelajahi roadmap program dan rencana kerja strategis.','Masuk ke Strategic Work Plan'],
+  ['PERFORMANCE CONTROL ROOM','Measuring Performance · Delivering Value','Jelajahi kinerja, kontribusi dan nilai bagi organisasi.','Masuk ke Performance']
+];
 PORTALS.forEach((p,i)=>{
-  const b=document.createElement('button'); b.type='button'; b.className='portal-btn'; b.dataset.portalKey=p.key; b.setAttribute('aria-pressed','false');
-  b.style.setProperty('--c',p.c); b.style.setProperty('--c2',p.c2);
-  b.innerHTML=`<span class="ic" aria-hidden="true">${p.key==='knowledge-center'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C8.6 3 5.1 3 2.5 4v15c3.4-1 6.5-.7 9.5 1.3 3-2 6.1-2.3 9.5-1.3V4C18.9 3 15.4 3 12 5.5zm0 0v14.8M5.7 8.8h3m-3 3.6h3m6.6-3.6h3m-3 3.6h3"/></svg>':''}</span><b>${p.name}</b><small>${p.tag}</small>`;
+  const labels=commandLabels[i]||[p.name,p.tag,p.desc,'Masuk ke portal'];
+  const room=document.createElement('article');room.className='command-room';
+  room.innerHTML=`<div class="command-room-top"><span>${labels[0]}</span><span>${p.code.toUpperCase()}</span></div><div class="command-art"><canvas class="command-visual" data-command-visual="${i}" aria-hidden="true"></canvas><span class="command-corners"></span></div><div class="command-caption">${labels[1]}</div><div class="command-room-body"><h3 style="margin:0;font-size:clamp(21px,2.1vw,29px);font-weight:650;letter-spacing:-.04em;line-height:1.08;color:#f0f5ff">${p.name}</h3><p>${labels[2]}</p></div>`;
+  const b=document.createElement('button');b.type='button';b.className='command-enter';b.dataset.portalKey=p.key;b.setAttribute('aria-pressed','false');
+  b.innerHTML=`${labels[3]} <span class="command-arrow" aria-hidden="true">→</span>`;
   b.addEventListener('click',()=>selectPortal(i===S.selPortal?-1:i));
-  b.addEventListener('mouseenter',()=>S.hoverPortal=i); b.addEventListener('mouseleave',()=>S.hoverPortal=-1);
-  dock.appendChild(b);
+  b.addEventListener('mouseenter',()=>S.hoverPortal=i);b.addEventListener('mouseleave',()=>S.hoverPortal=-1);
+  room.querySelector('.command-room-body').appendChild(b);dock.appendChild(room);
 });
-const portalBtns=[...dock.children];
+const portalBtns=[...dock.querySelectorAll('.command-enter')];
+
+/* Animated holograms from the approved standalone design; all portal opens still use selectPortal. */
+const commandVisuals=(()=>{
+  const TAU=Math.PI*2,colors=["#65dcff","#b69cff","#66efb2"],rgbs=["101,220,255","182,156,255","102,239,178"];
+  const rooms=[...document.querySelectorAll('.command-room')],canvases=[...document.querySelectorAll('[data-command-visual]')],space=$('#command-space');
+function rng(seed){let n=seed;return()=>{n=(n*16807)%2147483647;return(n-1)/2147483646}}const random=rng(19);
+const stars=Array.from({length:170},()=>[random(),random(),random(),random()]);
+const brain=[];for(let side of [-1,1])for(let i=0;i<100;i++){let u=random()*2-1,a=random()*TAU,rad=Math.sqrt(1-u*u),fold=.92+.13*Math.sin(a*5+u*9);brain.push({x:side*.61+.54*rad*Math.cos(a)*fold,y:u*.90,z:rad*Math.sin(a)*.72*fold,seed:random(),side})}
+const edges=[];brain.forEach((p,i)=>{for(let j=i+1;j<brain.length;j++){let q=brain[j],d=Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);if(d<.37||(p.side!==q.side&&d<.4))edges.push([i,j])}});
+function setup(c){let r=c.getBoundingClientRect();if(!r.width||!r.height)return null;let d=Math.min(devicePixelRatio||1,1.75),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}let ctx=c.getContext('2d');if(!ctx)return null;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);return{ctx,w:r.width,h:r.height}}
+function line(ctx,pts,color,width=1,glow=0){if(pts.length<2)return;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.stroke();ctx.shadowBlur=0}
+function poly(ctx,pts,fill,stroke,width=1){ctx.beginPath();ctx.moveTo(...pts[0].slice(0,2));pts.slice(1).forEach(p=>ctx.lineTo(...p.slice(0,2)));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function dot(ctx,p,r,col,glow=8){ctx.beginPath();ctx.arc(p[0],p[1],r,0,TAU);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=glow;ctx.fill();ctx.shadowBlur=0}
+function project(x,y,z,ay,ax,scale,cx,cy){let xx=x*Math.cos(ay)+z*Math.sin(ay),zz=-x*Math.sin(ay)+z*Math.cos(ay),yy=y*Math.cos(ax)-zz*Math.sin(ax);zz=y*Math.sin(ax)+zz*Math.cos(ax);let f=5/(5+zz);return[cx+xx*scale*f,cy-yy*scale*f,zz]}
+function loopline(ctx,P,r,y,ratio,color,phase=0,segments=90){let pts=[];for(let i=0;i<=segments;i++){let a=i/segments*TAU+phase;pts.push(P(r*Math.cos(a),y,r*ratio*Math.sin(a)))}line(ctx,pts,color,1,5)}
+function pedestal(ctx,cx,cy,r,rgb,t){for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(cx,cy,r-i*12,r*.21-i*2,0,0,TAU);ctx.strokeStyle='rgba('+rgb+','+(.25+i*.1)+')';ctx.lineWidth=1;ctx.shadowBlur=9;ctx.shadowColor='rgba('+rgb+',.55)';ctx.stroke();ctx.shadowBlur=0}for(let i=0;i<4;i++){let a=t*.6+i*TAU/4;dot(ctx,[cx+Math.cos(a)*r,cy+Math.sin(a)*r*.21],2,'rgba('+rgb+',.9)',12)}}
+function draw(c,k,t){let o=setup(c);if(!o)return;let{ctx,w,h}=o, rgb=rgbs[k],col=colors[k],cx=w/2,cy=h*.46,sc=Math.min(w*.27,h*.355),breath=Math.sin(t*1.4)*.04,hover=rooms[k]?.matches(':hover')?1:0;ctx.save();
+let gradient=ctx.createRadialGradient(cx,cy,0,cx,cy,sc*1.8);gradient.addColorStop(0,'rgba('+rgb+',.15)');gradient.addColorStop(.45,'rgba('+rgb+',.055)');gradient.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+pedestal(ctx,cx,h*.82,Math.min(w*.33,145),rgb,t);let float=Math.sin(t*1.2+k)*4,ay=k===0?t*.37:Math.sin(t*.42+k)*.20-.55,ax=k===0?.09:.26, P=(x,y,z)=>project(x,y+breath,z,ay,ax,sc,cx,cy+float);
+if(k===0){let pts=brain.map(p=>P(p.x,p.y,p.z));edges.forEach(([i,j],ix)=>{let a=pts[i],b=pts[j],alpha=.10+.13*(.5+.5*Math.sin(t*2+ix*.23));line(ctx,[a,b],'rgba('+rgb+','+alpha+')',.75);if(ix%23===0){let v=(t*.65+ix*.093)%1;dot(ctx,[a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v],1.8,'#d9fbff',9)}});pts.map((p,i)=>({p,i})).sort((a,b)=>b.p[2]-a.p[2]).forEach(({p,i})=>{let pulse=.5+.5*Math.sin(t*2.5+brain[i].seed*TAU);dot(ctx,p,1.15+pulse*1.35,'rgba('+rgb+','+(.48+pulse*.52)+')',5+pulse*8)});for(let q=0;q<3;q++){let points=[];for(let i=0;i<=62;i++){let a=i/62*TAU+t*.42+q;points.push(P(Math.cos(a)*1.42,Math.sin(a)*.31+q*.05,Math.sin(a)*1.04))}line(ctx,points,'rgba('+rgb+',.21)',.9,6);dot(ctx,points[Math.floor((t*16+q*20)%62)],2.9,'#e0fcff',13)}let g=ctx.createRadialGradient(cx,cy,0,cx,cy,22);g.addColorStop(0,'#e5fbffb0');g.addColorStop(.45,'#5bdcff55');g.addColorStop(1,'#5bdcff00');ctx.fillStyle=g;ctx.fillRect(cx-25,cy-25,50,50)}
+if(k===1){let levels=[-.48,-.05,.37];for(let z=0;z<levels.length;z++){let y=levels[z],f=1-z*.09,pts=[P(-1.27*f,y,-.80*f),P(1.27*f,y,-.80*f),P(1.27*f,y,.80*f),P(-1.27*f,y,.80*f)];poly(ctx,pts,'rgba('+rgb+','+(.055+z*.045)+')','rgba('+rgb+',.53)',1.1);for(let i=-2;i<=2;i++){line(ctx,[P(i*.37*f,y,-.8*f),P(i*.37*f,y,.8*f)],'rgba('+rgb+',.16)');line(ctx,[P(-1.27*f,y,i*.24*f),P(1.27*f,y,i*.24*f)],'rgba('+rgb+',.14)')}}const way=[[-1.05,.34,.55],[-.63,.64,.03],[-.15,.47,-.32],[.26,.77,.03],[.68,.55,-.43],[1.04,1.05,-.20]].map(p=>P(...p));line(ctx,way,'rgba('+rgb+',.24)',7,14);line(ctx,way,'#ddcaff',2.3,10);way.forEach((p,i)=>{dot(ctx,p,5,'rgba('+rgb+',.9)',17);dot(ctx,p,2.2,'#fff',7);let b=P(-1.05+i*.42,-.54,0);line(ctx,[p,b],'rgba('+rgb+',.25)',.8)});let v=(t*.78)%(way.length-1),i=Math.floor(v),f=v-i,a=way[i],b=way[i+1];dot(ctx,[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],5,'#fff',18);let scan=-1.2+2.4*((t*.22)%1);line(ctx,[P(scan,.4,-.76),P(scan,.4,.76)],'rgba('+rgb+',.77)',2,12)}
+if(k===2){const bars=[.55,.79,.68,1.03,1.24,1.57],base=-.68;let path=[];for(let i=0;i<bars.length;i++){let x=-1.18+i*.42,z=.04,height=bars[i]+.055*Math.sin(t*2+i),bw=.14,depth=.29;let A=P(x-bw,base,z-depth),B=P(x+bw,base,z-depth),C=P(x+bw,base,z+depth),D=P(x-bw,base,z+depth),a=P(x-bw,base+height,z-depth),b=P(x+bw,base+height,z-depth),c=P(x+bw,base+height,z+depth),d=P(x-bw,base+height,z+depth);poly(ctx,[B,C,c,b],'rgba('+rgb+',.08)','rgba('+rgb+',.42)');poly(ctx,[A,B,b,a],'rgba('+rgb+',.18)','rgba('+rgb+',.72)');poly(ctx,[a,b,c,d],'rgba('+rgb+',.46)','rgba('+rgb+',.9)');for(let q=0;q<3;q++){let yy=base+height*((q+1)/4),p=P(x-bw,yy,z-depth),r=P(x+bw,yy,z-depth);line(ctx,[p,r],'rgba('+rgb+',.29)',.7)}path.push(P(x,base+height+.17,z-depth));dot(ctx,path[i],3.2,'#c9ffe1',11)}for(let q=0;q<5;q++){let y=base+q*.48;line(ctx,[P(-1.45,y,.62),P(1.46,y,.62)],'rgba('+rgb+',.16)')}line(ctx,path,'rgba('+rgb+',.2)',8,15);line(ctx,path,'#c6ffe2',2.4,9);let v=(t*.7)%(path.length-1),i=Math.floor(v),f=v-i,a=path[i],b=path[i+1];dot(ctx,[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],4.5,'#fff',15);let tip=path.at(-1);line(ctx,[tip,[tip[0]+12,tip[1]-14]],'#d9fff0',2.1,7);line(ctx,[[tip[0]+3,tip[1]-14],[tip[0]+12,tip[1]-14],[tip[0]+12,tip[1]-5]],'#d9fff0',2.1,7)}
+ctx.restore()}
+function drawSpace(t){let o=setup(space);if(!o)return;let{ctx,w,h}=o;stars.forEach(([x,y,r,p])=>{let yy=(y+t*.004*(.4+r))%1;ctx.fillStyle='rgba(151,192,255,'+(.15+.37*(.5+.5*Math.sin(t*.7+p*TAU)))+')';ctx.fillRect(x*w,yy*h,r*1.7+.35,r*1.7+.35)})}
+
+  let time=0,last=0,painted=false,sizes='';
+  for(const r of rooms){
+    r.addEventListener('pointermove',e=>{if(S.paused||S.reduced||e.pointerType==='touch')return;let b=r.getBoundingClientRect();r.style.setProperty('--rx',((e.clientX-b.left)/b.width-.5)*5+'deg');r.style.setProperty('--ry',((e.clientY-b.top)/b.height-.5)*-5+'deg')});
+    r.addEventListener('pointerleave',()=>{r.style.setProperty('--rx','0deg');r.style.setProperty('--ry','0deg')});
+  }
+  return function(now){
+    if(S.phase!=='universe'){painted=false;last=0;return}
+    if(last&&now-last<32)return;
+    const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+    const signature=innerWidth+'x'+innerHeight+':'+canvases.map(c=>c.clientWidth+'x'+c.clientHeight).join(',');
+    if((S.paused||S.reduced)&&painted&&signature===sizes)return;
+    if(!S.paused&&!S.reduced)time+=dt;
+    drawSpace(time);canvases.forEach((c,k)=>{if(k<3)draw(c,k,time)});painted=true;sizes=signature;
+  }
+})();
+
 const fallbackStage=$('#universe-fallback');
 fallbackStage.dataset.portalCount=String(PORTALS.length);
 const fallbackArt={
@@ -991,7 +1077,7 @@ function fadeVeil(on){ const v=$('#veil'); v.classList.add('fadeout'); v.style.o
 function enterUniverse(){
   if(!titanSession||Date.now()>=titanSession.expiresAt){backToGateway('Sesi berakhir. Silakan masuk kembali.');return;}
   const v=$('#veil'); v.classList.remove('fadeout'); v.style.opacity=1;
-  setPhase('universe'); S.uT0=performance.now(); selectPortal(-1);
+  setPhase('universe'); $('#universe').scrollTop=0; S.uT0=performance.now(); selectPortal(-1);
   engine && engine.showUniverse(true);
   requestAnimationFrame(()=>requestAnimationFrame(()=>fadeVeil(false)));
   layout(); setTimeout(()=>$('#u-title').focus({preventScroll:true}),500);
@@ -1443,11 +1529,11 @@ function createEngine(THREE, {EffectComposer}, {RenderPass}, {UnrealBloomPass}, 
 
   /* interactions on canvas area */
   addEventListener('pointermove',e=>{ if(e.target.closest && e.target.closest('button,a,input,aside,dialog,nav')){ S.hoverPortal=S.hoverPortal; return; }
-    if(S.phase==='universe'){ const i=pick(e.clientX,e.clientY); S.hoverPortal=i; canvas.style.cursor=i>=0?'pointer':''; document.documentElement.style.cursor=i>=0?'pointer':''; }
+    if(S.phase==='universe'){ canvas.style.cursor='';document.documentElement.style.cursor='';return; }
     else if(S.phase==='access'||S.phase==='pillars'){ const i=pickPillar(e.clientX,e.clientY); S.hoverPillar=i; legendEls.forEach((b,k)=>b.classList.toggle('on',k===i)); document.documentElement.style.cursor=''; }
   });
   addEventListener('click',e=>{ if(e.target.closest && e.target.closest('button,a,input,aside,dialog,nav,form')) return;
-    if(S.phase==='universe'){ const i=pick(e.clientX,e.clientY); if(i>=0) selectPortal(i===S.selPortal?-1:i); } });
+    if(S.phase==='universe')return; });
   canvas.addEventListener('webglcontextlost',e=>{ e.preventDefault(); engine=null; body.classList.remove('gl'); body.classList.add('no-webgl'); layout(); });
 
   body.classList.add('gl');
@@ -1462,7 +1548,8 @@ function loop(now){
   const dt=Math.min(.05,(now-(S.last||now))/1000); S.last=now;
   const m = S.paused?0:(S.reduced?.3:1); S.animT+=dt*m;
   timeline(now);
-  if(engine){
+  commandVisuals(now);
+  if(engine && S.phase!=='universe'){
     try{ engine.frame(dt,S.animT,now); }catch(err){ console.warn('TITAN 3D error, fallback aktif.',err); engine=null; body.classList.remove('gl'); body.classList.add('no-webgl'); layout(); }
     if(S.phase==='access' && fpsN<120){ fpsAcc+=dt; fpsN++; if(fpsN===120 && fpsAcc/120>1/28) engine && engine.lowPower(); }
   }
