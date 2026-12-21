@@ -294,6 +294,18 @@ body.paused .fallback-destination::after{animation-play-state:paused}
  .fallback-destination{width:min(100%,calc(var(--universe-art-height,35vh)/3 - 5px),135px)}
  .fallback-destination[data-portal-key="knowledge-center"]{grid-column:1/-1}
 }
+/* Focused three-destination universe. The five-portal layout is retained for reactivation. */
+.dock[data-portal-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr));width:min(96vw,1060px);gap:12px}
+body.no-webgl[data-phase="universe"] .universe-fallback[data-portal-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;width:min(90vw,980px);gap:14px}
+@media(max-width:899px){
+ .dock[data-portal-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr));width:min(96vw,620px);gap:6px}
+ .dock[data-portal-count="3"] .portal-btn:last-child{grid-column:1/-1}
+}
+@media(max-aspect-ratio:112/100),(max-width:699px){
+ body.no-webgl[data-phase="universe"] .universe-fallback[data-portal-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));width:min(80vw,400px);gap:5px}
+ .universe-fallback[data-portal-count="3"] .fallback-destination{width:min(100%,calc(var(--universe-art-height,35vh)/2 - 6px),150px)}
+ .universe-fallback[data-portal-count="3"] .fallback-destination:last-child{grid-column:1/-1}
+}
 /* TITAN global navigation — separate from the existing sticky section menu. */
 .titan-global-bar{background:#090e1b;padding:10px 3%;border-bottom:1px solid #253c56;}
 .titan-global-bar nav.titan-global-menu{isolation:isolate;max-width:1700px;display:flex;align-items:stretch;min-width:0;gap:6px;padding:8px;margin:auto;border-radius:12px;background:linear-gradient(180deg,#080f1dcf,#152439b8);border:1px solid #4b617b52;box-shadow:inset 0 2px 7px #0005,0 4px 12px #0003;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#456781 transparent;}
@@ -437,7 +449,7 @@ body[data-phase="transition"] .titan-global-bar,body[data-phase="universe"] .tit
     <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span id="protected-content" role="status">Pilih portal untuk membuka konten privat.</span></div>
   </aside>
   <div id="universe-fallback" class="universe-fallback" aria-label="Portal anggota dalam mode ringan"></div>
-  <nav class="dock" id="dock" aria-label="Lima portal anggota"></nav>
+  <nav class="dock" id="dock" aria-label="Portal anggota aktif"></nav>
 </section>
 </main>
 
@@ -599,13 +611,16 @@ const PILLARS = [
   { code:'04', name:'Laboratory Standardization', meaning:'Consistency · Harmonization · Excellence', hex:'#22d3ee', col:0x22d3ee },
   { code:'05', name:'Production Chemistry', meaning:'Innovation · Operational Optimization · Business Value', hex:'#7c6cff', col:0x7c6cff }
 ];
-const PORTALS = [
+const PORTAL_CATALOGUE = [
   { key:'ai-consultant', code:'Portal 01', name:'TITAN AI Consultant', tag:'Intelligent Technical Solutions.', desc:'Inti kecerdasan buatan dan jaringan molekul digital untuk dukungan solusi teknis laboratorium.', c:'#6ee7ff', c2:'#2f7dff55', c1:0x6ee7ff, c2n:0x2f7dff },
   { key:'strategic-work-plan', code:'Portal 02', name:'Strategic Work Plan', tag:'Transforming Vision into Action.', desc:'Pusat kendali strategis dengan roadmap holografik dari visi menuju aksi.', c:'#53baff', c2:'#7c6cff55', c1:0x53baff, c2n:0x7c6cff },
   { key:'knowledge-center', code:'Portal 03', name:'TITAN Knowledge Center', tag:'Connecting Knowledge. Empowering Laboratories.', desc:'Modul pembelajaran, referensi teknis, praktik terbaik dan publikasi yang telah disetujui.', c:'#b69cff', c2:'#7958f855', c1:0xb69cff, c2n:0x7958f8 },
   { key:'collaboration-engagement', code:'Portal 04', name:'Collaboration & Engagement', tag:'Connecting People. Empowering Knowledge.', desc:'Jaringan laboratorium lintas wilayah yang saling terhubung dan berbagi pengetahuan.', c:'#ff526c', c2:'#2ee59d44', c1:0xff526c, c2n:0x2ee59d },
   { key:'performance-business-impact', code:'Portal 05', name:'Performance & Business Impact', tag:'Measuring Performance. Delivering Value.', desc:'Visualisasi data, grafik, dan pertumbuhan nilai bisnis.', c:'#5ff0a0', c2:'#22d3ee44', c1:0x5ff0a0, c2n:0x22d3ee }
 ];
+// Temporarily remove these destinations from the member UI; retain catalogue, visuals and module data.
+const INACTIVE_PORTAL_KEYS = new Set(['knowledge-center','collaboration-engagement']);
+const PORTALS = PORTAL_CATALOGUE.filter(p=>!INACTIVE_PORTAL_KEYS.has(p.key)).map((p,i)=>({...p,code:'Portal '+String(i+1).padStart(2,'0')}));
 
 /* ---------------------------------------------------------------------
    4) STATE & UTIL
@@ -651,6 +666,8 @@ PILLARS.forEach((p,i)=>{
 const tagEls=[...tags.children], legendEls=[...legend.querySelectorAll('.pl')];
 
 const dock=$('#dock');
+dock.dataset.portalCount=String(PORTALS.length);
+dock.setAttribute('aria-label',PORTALS.length===3?'Tiga portal anggota aktif':'Portal anggota aktif');
 PORTALS.forEach((p,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='portal-btn'; b.dataset.portalKey=p.key; b.setAttribute('aria-pressed','false');
   b.style.setProperty('--c',p.c); b.style.setProperty('--c2',p.c2);
@@ -661,6 +678,7 @@ PORTALS.forEach((p,i)=>{
 });
 const portalBtns=[...dock.children];
 const fallbackStage=$('#universe-fallback');
+fallbackStage.dataset.portalCount=String(PORTALS.length);
 const fallbackArt={
  'ai-consultant':'<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/>',
  'strategic-work-plan':'<path d="M3 20 9 13 14 14 21 4M16 4h5v5"/><circle cx="9" cy="13" r="1.5"/><circle cx="14" cy="14" r="1.5"/>',
@@ -1342,9 +1360,10 @@ function createEngine(THREE, {EffectComposer}, {RenderPass}, {UnrealBloomPass}, 
       const top=Math.max(Lr.mobile?200:220,head.bottom+12);
       const bottom=Math.max(top+24,dockRect.top-12), ah=Math.max(24,bottom-top);
       const R={W:Lr.W,H:Lr.H,aw:Lr.W*.94,ah};
-      cam.tgt.d = uWide ? fitDist(10.8,2.6,R) : fitDist(4.5,5.4,R);
+      const threePortals=portals.length===3;
+      cam.tgt.d = uWide ? fitDist(threePortals?6.5:10.8,threePortals?3.0:2.6,R) : fitDist(4.5,threePortals?4.5:5.4,R);
       cam.tgt.offX=0; cam.tgt.offY = (Lr.H/2) - (top+ah/2);
-      const compact=[[-2.25,3.25],[2.25,3.25],[0,0],[-2.25,-3.25],[2.25,-3.25]];
+      const compact=threePortals?[[-2.25,2.0],[2.25,2.0],[0,-2.0]]:[[-2.25,3.25],[2.25,3.25],[0,0],[-2.25,-3.25],[2.25,-3.25]];
       portals.forEach((p,i)=>{if(uWide){const x=(i-(portals.length-1)/2)*4.2;p.g.position.set(x,0,-Math.abs(x)*.12);p.g.rotation.y=-x*.035;}else{p.g.position.set(compact[i][0],compact[i][1],0);p.g.rotation.y=0;}p.beam.visible=p.ped.visible=uWide;});
     } else {
       cam.tgt.d = fitDist(Lr.mobile?8.6:9.8,7.8,Lr);
