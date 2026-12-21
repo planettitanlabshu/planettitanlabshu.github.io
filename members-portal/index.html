@@ -259,7 +259,11 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
 #admin-command-btn{border-color:#6ee7ff80;color:#b2f2ff;background:linear-gradient(110deg,#12314de8,#0a1c32e8);box-shadow:0 0 20px #6ee7ff16;max-width:240px;line-height:1.3;text-align:left;letter-spacing:.02em}
 #admin-command-btn svg{flex:none}
 #admin-command-btn:hover{border-color:#6ee7ff;box-shadow:0 0 30px #6ee7ff3c}
-@media(max-width:899px){.u-nav{display:grid;grid-template-columns:1fr 1fr;max-width:calc(100vw - 20px);width:min(355px,calc(100vw - 20px));gap:5px;top:52px}#admin-command-btn{grid-column:1/-1;max-width:none;justify-content:center;text-align:center;white-space:normal}.u-nav .btn{width:100%;font-size:11px;padding:7px 10px;min-height:30px}.u-head{top:132px}.pv-card{top:132px}}
+#knowledge-center-btn{border-color:#a9a5ff80;color:#e1ddff;background:linear-gradient(110deg,#292c50e8,#111f38e8);max-width:240px;line-height:1.3;letter-spacing:.02em;text-align:left}
+#knowledge-center-btn svg{flex:none}
+#knowledge-center-btn:hover{border-color:#b6b2ff;box-shadow:0 0 25px #a9a5ff36}
+@media(max-width:899px){.u-nav{display:grid;grid-template-columns:1fr 1fr;max-width:calc(100vw - 20px);width:min(355px,calc(100vw - 20px));gap:5px;top:52px}#admin-command-btn,#knowledge-center-btn{grid-column:1/-1;max-width:none;justify-content:center;text-align:center;white-space:normal}.u-nav .btn{width:100%;font-size:11px;padding:7px 10px;min-height:30px}.u-head{top:167px}.pv-card{top:167px}}
+@media(max-width:899px) and (max-height:650px){.u-head{top:155px}.pv-card{top:155px;max-height:calc(100dvh - 300px);overflow:auto}}
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -348,6 +352,7 @@ body.paused .cosmos::before,body.paused .cosmos::after,body.paused .fallback *,b
   </div>
   <div class="u-nav">
     <button class="btn ghost" id="admin-command-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m8 12 3 3 5-6"/></svg><span>Administrator Command Center</span></button>
+    <button class="btn ghost" id="knowledge-center-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C8.6 3 5.1 3 2.5 4v15c3.4-1 6.5-.7 9.5 1.3 3-2 6.1-2.3 9.5-1.3V4C18.9 3 15.4 3 12 5.5zm0 0v14.8M5.7 8.8h3m-3 3.6h3m6.6-3.6h3m-3 3.6h3"/></svg><span>Knowledge Center</span></button>
     <button class="btn ghost" id="back-gw" type="button">Logout</button>
     <a class="btn ghost" href="../">Back to Homepage</a>
   </div>
@@ -432,6 +437,7 @@ function closePrivateViewer(){
   currentPrivateModule=null; privateViewGeneration++; snapshotInFlight=null;
   const d=document.getElementById('private-viewer'), f=document.getElementById('private-frame');
   f.removeAttribute('srcdoc'); f.src='about:blank';
+  f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
   if(d.open)d.close();
 }
 function openPrivateViewer(item,key){
@@ -443,12 +449,22 @@ function openPrivateViewer(item,key){
   if(!d.open)d.showModal();
   document.getElementById('module-back').focus();
 }
-document.getElementById('module-back').addEventListener('click',()=>{closePrivateViewer();selectPortal(-1);});
+function returnFromViewer(){
+  const wasKnowledge=currentPrivateModule==='knowledge-center';
+  closePrivateViewer();selectPortal(-1);
+  if(wasKnowledge)document.getElementById('knowledge-center-btn').focus();
+}
+document.getElementById('module-back').addEventListener('click',returnFromViewer);
 document.getElementById('module-logout').addEventListener('click',()=>backToGateway());
-document.getElementById('private-viewer').addEventListener('cancel',e=>{e.preventDefault();closePrivateViewer();selectPortal(-1);});
+document.getElementById('private-viewer').addEventListener('cancel',e=>{e.preventDefault();returnFromViewer();});
 addEventListener('message',async e=>{
   const frame=document.getElementById('private-frame'), viewer=document.getElementById('private-viewer');
   if(e.source!==frame.contentWindow||e.origin!=='null'||!viewer.open||!titanSession||Date.now()>=titanSession.expiresAt)return;
+  if(e.data?.type==='titan-knowledge-return'){
+    if(currentPrivateModule==='knowledge-center')returnFromViewer();
+    return;
+  }
+  if(currentPrivateModule==='knowledge-center')return;
   if(e.data?.type==='titan-admin-snapshot-request'){
     if(currentPrivateModule!=='administrator-command-center'||titanSession.member.access_role!=='administrator'||typeof e.data.requestId!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(e.data.requestId)||snapshotInFlight!==null)return;
     const session=titanSession, generation=privateViewGeneration, requestId=e.data.requestId, flight={};
@@ -591,7 +607,41 @@ $('#admin-command-btn').addEventListener('click',()=>{
   $('#pv-desc').textContent='Dashboard pengelolaan komunitas. Integrasi fungsi perubahan data masih dalam pengembangan.';
   card.classList.add('show'); Sound.play('activation'); loadProtectedModule(4);
 });
-$('#pv-close').addEventListener('click',()=>{ const k=S.selPortal; selectPortal(-1); if(k>=0) portalBtns[k].focus(); else $('#admin-command-btn').focus(); });
+/* Knowledge Center: public approved resources, opened inside the verified session.
+   Never pass the access token to the public iframe. */
+$('#knowledge-center-btn').addEventListener('click',async()=>{
+  const session=titanSession, btn=$('#knowledge-center-btn');
+  if(S.phase!=='universe'||!session||session.member.access_role!=='administrator'||Date.now()>=session.expiresAt)return;
+  selectPortal(-1);
+  const request=++contentRequest, target=$('#protected-content'), card=$('#pv-card');
+  $('#universe').classList.add('sel');card.style.setProperty('--c','#a9a5ff');
+  $('#pv-num').textContent='Knowledge & Learning';
+  $('#pv-title').textContent='TITAN Knowledge Center';
+  $('#pv-tag').textContent='Connecting Knowledge. Empowering Laboratories.';
+  $('#pv-desc').textContent='Modul pembelajaran, referensi teknis, praktik terbaik dan publikasi yang telah disetujui.';
+  target.textContent='Memeriksa akses Administrator…';card.classList.add('show');btn.disabled=true;
+  Sound.play('activation');
+  try{
+    const headers={apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.token};
+    const response=await fetch(API_URL+'/rest/v1/titan_members?select=member_id,access_role&member_id=eq.'+encodeURIComponent(session.member.member_id),{headers,cache:'no-store',signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw Error('ACCESS');
+    const profiles=await response.json();
+    if(profiles.length!==1||profiles[0].access_role!=='administrator')throw Error('ACCESS');
+    if(request!==contentRequest||session!==titanSession||S.phase!=='universe')return;
+    if(Date.now()>=session.expiresAt){backToGateway('Sesi berakhir. Silakan masuk kembali.');return;}
+    const d=$('#private-viewer'), f=$('#private-frame');
+    currentPrivateModule='knowledge-center';privateViewGeneration++;snapshotInFlight=null;
+    $('#private-viewer-title').textContent='TITAN Knowledge Center';
+    f.title='TITAN Knowledge Center';f.removeAttribute('srcdoc');
+    f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads');
+    f.src='/knowledge-center/?view=member-portal';
+    if(!d.open)d.showModal();
+    $('#module-back').focus();
+    target.textContent='Akses Administrator terverifikasi.';
+  }catch{if(request===contentRequest&&session===titanSession)target.textContent='Akses tidak dapat diverifikasi. Silakan coba lagi atau masuk kembali.';}
+  finally{btn.disabled=false;}
+});
+$('#pv-close').addEventListener('click',()=>{ const k=S.selPortal; const wasKnowledge=$('#pv-title').textContent==='TITAN Knowledge Center'; selectPortal(-1); if(k>=0) portalBtns[k].focus(); else if(wasKnowledge) $('#knowledge-center-btn').focus(); else $('#admin-command-btn').focus(); });
 
 if(innerWidth<900){ S.collapsed=true; $('#access-panel').classList.add('collapsed'); const t=$('#panel-toggle'); t.setAttribute('aria-expanded','false'); t.textContent='Buka'; }
 /* Form login; Access Code dikirim hanya ke endpoint Supabase HTTPS. */

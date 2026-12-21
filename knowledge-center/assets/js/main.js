@@ -113,6 +113,11 @@
 
     $all("a.js-transition").forEach(function (a) {
       a.addEventListener("click", function (e) {
+        if (a.hasAttribute("data-return-to-portal") && window.parent !== window && new URLSearchParams(window.location.search).get("view") === "member-portal") {
+          e.preventDefault();
+          window.parent.postMessage({type:"titan-knowledge-return"}, new URL(a.href).origin);
+          return;
+        }
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || a.target === "_blank") return;
         var href = a.getAttribute("href");
         if (!href || href.charAt(0) === "#") return;
