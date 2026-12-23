@@ -384,6 +384,11 @@ body.paused #universe .command-room{animation:none;--rx:0deg!important;--ry:0deg
 @media(max-width:480px){body[data-phase="universe"] #universe{padding:76px 12px 22px}#universe .command-room{min-height:0}#universe .command-art{height:240px;min-height:240px}#universe .command-room-body h2{font-size:24px}#universe .u-head p{font-size:12px}#universe .u-nav #admin-command-btn{flex:1 1 100%}#universe .u-nav .btn{flex:1 1 auto}#universe .command-room-top{font-size:9px;letter-spacing:.1em}#universe .command-room-top span:last-child{font-size:8px}}
 @media(prefers-reduced-motion:reduce){#universe .command-floor,#universe .command-room,#universe .command-art::after{animation:none!important}#universe .command-room{transform:none!important}}
 
+/* Meeting Center: responsive four-card layout */
+#universe #dock[data-portal-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#universe .command-room:nth-child(4){--c:#efc780;--rgb:239,199,128;animation-delay:.39s}
+@media(max-width:1100px){#universe #dock[data-portal-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px}}
+@media(max-width:600px){#universe #dock[data-portal-count="4"]{grid-template-columns:1fr;max-width:600px}}
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -654,7 +659,8 @@ const PORTAL_CATALOGUE = [
   { key:'strategic-work-plan', code:'Portal 02', name:'Strategic Work Plan', tag:'Transforming Vision into Action.', desc:'Pusat kendali strategis dengan roadmap holografik dari visi menuju aksi.', c:'#53baff', c2:'#7c6cff55', c1:0x53baff, c2n:0x7c6cff },
   { key:'knowledge-center', code:'Portal 03', name:'TITAN Knowledge Center', tag:'Connecting Knowledge. Empowering Laboratories.', desc:'Modul pembelajaran, referensi teknis, praktik terbaik dan publikasi yang telah disetujui.', c:'#b69cff', c2:'#7958f855', c1:0xb69cff, c2n:0x7958f8 },
   { key:'collaboration-engagement', code:'Portal 04', name:'Collaboration & Engagement', tag:'Connecting People. Empowering Knowledge.', desc:'Jaringan laboratorium lintas wilayah yang saling terhubung dan berbagi pengetahuan.', c:'#ff526c', c2:'#2ee59d44', c1:0xff526c, c2n:0x2ee59d },
-  { key:'performance-business-impact', code:'Portal 05', name:'Performance & Business Impact', tag:'Measuring Performance. Delivering Value.', desc:'Visualisasi data, grafik, dan pertumbuhan nilai bisnis.', c:'#5ff0a0', c2:'#22d3ee44', c1:0x5ff0a0, c2n:0x22d3ee }
+  { key:'performance-business-impact', code:'Portal 05', name:'Performance & Business Impact', tag:'Measuring Performance. Delivering Value.', desc:'Visualisasi data, grafik, dan pertumbuhan nilai bisnis.', c:'#5ff0a0', c2:'#22d3ee44', c1:0x5ff0a0, c2n:0x22d3ee },
+  { key:'meeting-center', name:'TITAN Meeting Center', tag:'Connect. Discuss. Decide. Execute.', desc:'Pusat agenda rapat, notulen dan tindak lanjut.', c:'#efc780', c2:'#b8894055', c1:0xefc780, c2n:0xb88940 }
 ];
 // Temporarily remove these destinations from the member UI; retain catalogue, visuals and module data.
 const INACTIVE_PORTAL_KEYS = new Set(['knowledge-center','collaboration-engagement']);
@@ -709,7 +715,8 @@ dock.setAttribute('aria-label',PORTALS.length===3?'Tiga portal anggota aktif':'P
 const commandLabels=[
   ['AI INTELLIGENCE LAB','Intelligent Technical Solutions','Jelajahi pengetahuan dan konsultasi teknis laboratorium.','Masuk ke AI Consultant'],
   ['STRATEGY COMMAND ROOM','Transforming Vision into Action','Jelajahi roadmap program dan rencana kerja strategis.','Masuk ke Strategic Work Plan'],
-  ['PERFORMANCE CONTROL ROOM','Measuring Performance · Delivering Value','Jelajahi kinerja, kontribusi dan nilai bagi organisasi.','Masuk ke Performance']
+  ['PERFORMANCE CONTROL ROOM','Measuring Performance · Delivering Value','Jelajahi kinerja, kontribusi dan nilai bagi organisasi.','Masuk ke Performance'],
+  ['TITAN MEETING CENTER','Connect · Discuss · Decide · Execute','Kelola agenda, notulen dan tindak lanjut rapat.','Masuk ke Meeting Center']
 ];
 PORTALS.forEach((p,i)=>{
   const labels=commandLabels[i]||[p.name,p.tag,p.desc,'Masuk ke portal'];
@@ -725,7 +732,7 @@ const portalBtns=[...dock.querySelectorAll('.command-enter')];
 
 /* Animated holograms from the approved standalone design; all portal opens still use selectPortal. */
 const commandVisuals=(()=>{
-  const TAU=Math.PI*2,colors=["#65dcff","#b69cff","#66efb2"],rgbs=["101,220,255","182,156,255","102,239,178"];
+  const TAU=Math.PI*2,colors=["#65dcff","#b69cff","#66efb2","#efc780"],rgbs=["101,220,255","182,156,255","102,239,178","239,199,128"];
   const rooms=[...document.querySelectorAll('.command-room')],canvases=[...document.querySelectorAll('[data-command-visual]')],space=$('#command-space');
 function rng(seed){let n=seed;return()=>{n=(n*16807)%2147483647;return(n-1)/2147483646}}const random=rng(19);
 const stars=Array.from({length:170},()=>[random(),random(),random(),random()]);
@@ -744,6 +751,7 @@ pedestal(ctx,cx,h*.82,Math.min(w*.33,145),rgb,t);let float=Math.sin(t*1.2+k)*4,a
 if(k===0){let pts=brain.map(p=>P(p.x,p.y,p.z));edges.forEach(([i,j],ix)=>{let a=pts[i],b=pts[j],alpha=.10+.13*(.5+.5*Math.sin(t*2+ix*.23));line(ctx,[a,b],'rgba('+rgb+','+alpha+')',.75);if(ix%23===0){let v=(t*.65+ix*.093)%1;dot(ctx,[a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v],1.8,'#d9fbff',9)}});pts.map((p,i)=>({p,i})).sort((a,b)=>b.p[2]-a.p[2]).forEach(({p,i})=>{let pulse=.5+.5*Math.sin(t*2.5+brain[i].seed*TAU);dot(ctx,p,1.15+pulse*1.35,'rgba('+rgb+','+(.48+pulse*.52)+')',5+pulse*8)});for(let q=0;q<3;q++){let points=[];for(let i=0;i<=62;i++){let a=i/62*TAU+t*.42+q;points.push(P(Math.cos(a)*1.42,Math.sin(a)*.31+q*.05,Math.sin(a)*1.04))}line(ctx,points,'rgba('+rgb+',.21)',.9,6);dot(ctx,points[Math.floor((t*16+q*20)%62)],2.9,'#e0fcff',13)}let g=ctx.createRadialGradient(cx,cy,0,cx,cy,22);g.addColorStop(0,'#e5fbffb0');g.addColorStop(.45,'#5bdcff55');g.addColorStop(1,'#5bdcff00');ctx.fillStyle=g;ctx.fillRect(cx-25,cy-25,50,50)}
 if(k===1){let levels=[-.48,-.05,.37];for(let z=0;z<levels.length;z++){let y=levels[z],f=1-z*.09,pts=[P(-1.27*f,y,-.80*f),P(1.27*f,y,-.80*f),P(1.27*f,y,.80*f),P(-1.27*f,y,.80*f)];poly(ctx,pts,'rgba('+rgb+','+(.055+z*.045)+')','rgba('+rgb+',.53)',1.1);for(let i=-2;i<=2;i++){line(ctx,[P(i*.37*f,y,-.8*f),P(i*.37*f,y,.8*f)],'rgba('+rgb+',.16)');line(ctx,[P(-1.27*f,y,i*.24*f),P(1.27*f,y,i*.24*f)],'rgba('+rgb+',.14)')}}const way=[[-1.05,.34,.55],[-.63,.64,.03],[-.15,.47,-.32],[.26,.77,.03],[.68,.55,-.43],[1.04,1.05,-.20]].map(p=>P(...p));line(ctx,way,'rgba('+rgb+',.24)',7,14);line(ctx,way,'#ddcaff',2.3,10);way.forEach((p,i)=>{dot(ctx,p,5,'rgba('+rgb+',.9)',17);dot(ctx,p,2.2,'#fff',7);let b=P(-1.05+i*.42,-.54,0);line(ctx,[p,b],'rgba('+rgb+',.25)',.8)});let v=(t*.78)%(way.length-1),i=Math.floor(v),f=v-i,a=way[i],b=way[i+1];dot(ctx,[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],5,'#fff',18);let scan=-1.2+2.4*((t*.22)%1);line(ctx,[P(scan,.4,-.76),P(scan,.4,.76)],'rgba('+rgb+',.77)',2,12)}
 if(k===2){const bars=[.55,.79,.68,1.03,1.24,1.57],base=-.68;let path=[];for(let i=0;i<bars.length;i++){let x=-1.18+i*.42,z=.04,height=bars[i]+.055*Math.sin(t*2+i),bw=.14,depth=.29;let A=P(x-bw,base,z-depth),B=P(x+bw,base,z-depth),C=P(x+bw,base,z+depth),D=P(x-bw,base,z+depth),a=P(x-bw,base+height,z-depth),b=P(x+bw,base+height,z-depth),c=P(x+bw,base+height,z+depth),d=P(x-bw,base+height,z+depth);poly(ctx,[B,C,c,b],'rgba('+rgb+',.08)','rgba('+rgb+',.42)');poly(ctx,[A,B,b,a],'rgba('+rgb+',.18)','rgba('+rgb+',.72)');poly(ctx,[a,b,c,d],'rgba('+rgb+',.46)','rgba('+rgb+',.9)');for(let q=0;q<3;q++){let yy=base+height*((q+1)/4),p=P(x-bw,yy,z-depth),r=P(x+bw,yy,z-depth);line(ctx,[p,r],'rgba('+rgb+',.29)',.7)}path.push(P(x,base+height+.17,z-depth));dot(ctx,path[i],3.2,'#c9ffe1',11)}for(let q=0;q<5;q++){let y=base+q*.48;line(ctx,[P(-1.45,y,.62),P(1.46,y,.62)],'rgba('+rgb+',.16)')}line(ctx,path,'rgba('+rgb+',.2)',8,15);line(ctx,path,'#c6ffe2',2.4,9);let v=(t*.7)%(path.length-1),i=Math.floor(v),f=v-i,a=path[i],b=path[i+1];dot(ctx,[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],4.5,'#fff',15);let tip=path.at(-1);line(ctx,[tip,[tip[0]+12,tip[1]-14]],'#d9fff0',2.1,7);line(ctx,[[tip[0]+3,tip[1]-14],[tip[0]+12,tip[1]-14],[tip[0]+12,tip[1]-5]],'#d9fff0',2.1,7)}
+if(k===3){const Q=(x,y,z)=>project(x,y,z,t*.16-.55,.58,sc,cx,cy+float);const ring=(r,y)=>Array.from({length:65},(_,i)=>Q(r*Math.cos(i*TAU/64),y,r*Math.sin(i*TAU/64)));poly(ctx,ring(.93,-.18),'rgba('+rgb+',.13)',col,1.5);line(ctx,ring(.93,-.28),col,1,5);for(let i=0;i<8;i++){let a=i*TAU/8,x=1.28*Math.cos(a),z=1.28*Math.sin(a);poly(ctx,[Q(x-.13,-.3,z-.13),Q(x+.13,-.3,z-.13),Q(x+.13,-.3,z+.13),Q(x-.13,-.3,z+.13)],'rgba('+rgb+',.22)',col);line(ctx,[Q(x,-.3,z),Q(x,.12,z)],col,2,5)}poly(ctx,[Q(-.36,.12,0),Q(.36,.12,0),Q(.36,1.02,0),Q(-.36,1.02,0)],'rgba('+rgb+',.13)',col,1.4);for(let j=0;j<5;j++){let y=.28+j*.13;line(ctx,[Q(-.24,y,0),Q(.24,y,0)],col,1,4)}}
 ctx.restore()}
 function drawSpace(t){let o=setup(space);if(!o)return;let{ctx,w,h}=o;stars.forEach(([x,y,r,p])=>{let yy=(y+t*.004*(.4+r))%1;ctx.fillStyle='rgba(151,192,255,'+(.15+.37*(.5+.5*Math.sin(t*.7+p*TAU)))+')';ctx.fillRect(x*w,yy*h,r*1.7+.35,r*1.7+.35)})}
 
@@ -759,7 +767,7 @@ function drawSpace(t){let o=setup(space);if(!o)return;let{ctx,w,h}=o;stars.forEa
     const signature=innerWidth+'x'+innerHeight+':'+canvases.map(c=>c.clientWidth+'x'+c.clientHeight).join(',');
     if((S.paused||S.reduced)&&painted&&signature===sizes)return;
     if(!S.paused&&!S.reduced)time+=dt;
-    drawSpace(time);canvases.forEach((c,k)=>{if(k<3)draw(c,k,time)});painted=true;sizes=signature;
+    drawSpace(time);canvases.forEach((c,k)=>{if(k<4)draw(c,k,time)});painted=true;sizes=signature;
   }
 })();
 
@@ -770,7 +778,8 @@ const fallbackArt={
  'strategic-work-plan':'<path d="M3 20 9 13 14 14 21 4M16 4h5v5"/><circle cx="9" cy="13" r="1.5"/><circle cx="14" cy="14" r="1.5"/>',
  'knowledge-center':'<path d="M12 5.5C8.6 3 5.1 3 2.5 4v15c3.4-1 6.5-.7 9.5 1.3 3-2 6.1-2.3 9.5-1.3V4C18.9 3 15.4 3 12 5.5zm0 0v14.8M5.7 8.8h3m-3 3.6h3m6.6-3.6h3m-3 3.6h3"/>',
  'collaboration-engagement':'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/>',
- 'performance-business-impact':'<path d="M3 21V14h4v7M10 21V10h4v11M17 21V6h4v15M3 11l6-5 5 2 7-5"/>'
+ 'performance-business-impact':'<path d="M3 21V14h4v7M10 21V10h4v11M17 21V6h4v15M3 11l6-5 5 2 7-5"/>',
+ 'meeting-center':'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'
 };
 PORTALS.forEach((p,i)=>{
  const b=document.createElement('button');b.type='button';b.className='fallback-destination';b.dataset.portalKey=p.key;b.tabIndex=-1;
@@ -789,7 +798,7 @@ function selectPortal(i){
   card.style.setProperty('--c',p.c);
   $('#pv-num').textContent=`${p.code} · Administrator`; $('#pv-title').textContent=p.name; $('#pv-tag').textContent=p.tag; $('#pv-desc').textContent=p.desc;
   card.classList.add('show'); Sound.play('activation');
-  if(p.key==='knowledge-center')loadKnowledgeCenter(); else loadProtectedModule(p.key);
+  if(p.key==='meeting-center'){contentRequest++;$('#protected-content').textContent='Meeting Center sedang dalam pengembangan. Penyimpanan agenda dan MoM belum diaktifkan.';} else if(p.key==='knowledge-center')loadKnowledgeCenter(); else loadProtectedModule(p.key);
 }
 $('#admin-command-btn').addEventListener('click',()=>{
   if(S.phase!=='universe'||!titanSession||titanSession.member.access_role!=='administrator'||Date.now()>=titanSession.expiresAt)return;
@@ -1419,7 +1428,7 @@ function createEngine(THREE, {EffectComposer}, {RenderPass}, {UnrealBloomPass}, 
       dots.forEach((dot,i)=>{const p=t*.55+i*Math.PI/6;dot.position.set(1.18*Math.cos(p),.9*Math.sin(p),.35*Math.sin(p*2+i));dot.scale.setScalar(.8+.35*Math.sin(t*1.8+i)+a*.4)});
     }};
   }
-  const cBuild={'ai-consultant':contentAI,'strategic-work-plan':contentPlan,'knowledge-center':contentKnowledge,'collaboration-engagement':contentCollab,'performance-business-impact':contentPerf};
+  const cBuild={'ai-consultant':contentAI,'strategic-work-plan':contentPlan,'knowledge-center':contentKnowledge,'collaboration-engagement':contentCollab,'performance-business-impact':contentPerf,'meeting-center':contentPlan};
   const portals=PORTALS.map((p,i)=>{ const g=new THREE.Group(); uni.add(g);
     const ringM=new THREE.Mesh(new THREE.TorusGeometry(1.55,.085,20,160),metal(0x9fb0c6,.45)); g.add(ringM);
     const ringI=new THREE.Mesh(new THREE.TorusGeometry(1.42,.016,8,160),glowMat(p.c1,.7)); g.add(ringI);
@@ -1449,7 +1458,7 @@ function createEngine(THREE, {EffectComposer}, {RenderPass}, {UnrealBloomPass}, 
       const threePortals=portals.length===3;
       cam.tgt.d = uWide ? fitDist(threePortals?6.5:10.8,threePortals?3.0:2.6,R) : fitDist(4.5,threePortals?4.5:5.4,R);
       cam.tgt.offX=0; cam.tgt.offY = (Lr.H/2) - (top+ah/2);
-      const compact=threePortals?[[-2.25,2.0],[2.25,2.0],[0,-2.0]]:[[-2.25,3.25],[2.25,3.25],[0,0],[-2.25,-3.25],[2.25,-3.25]];
+      const compact=portals.length===4?[[-2.25,2],[2.25,2],[-2.25,-2],[2.25,-2]]:threePortals?[[-2.25,2.0],[2.25,2.0],[0,-2.0]]:[[-2.25,3.25],[2.25,3.25],[0,0],[-2.25,-3.25],[2.25,-3.25]];
       portals.forEach((p,i)=>{if(uWide){const x=(i-(portals.length-1)/2)*4.2;p.g.position.set(x,0,-Math.abs(x)*.12);p.g.rotation.y=-x*.035;}else{p.g.position.set(compact[i][0],compact[i][1],0);p.g.rotation.y=0;}p.beam.visible=p.ped.visible=uWide;});
     } else {
       cam.tgt.d = fitDist(Lr.mobile?8.6:9.8,7.8,Lr);
