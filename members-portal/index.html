@@ -389,6 +389,10 @@ body.paused #universe .command-room{animation:none;--rx:0deg!important;--ry:0deg
 #universe .command-room:nth-child(4){--c:#efc780;--rgb:239,199,128;animation-delay:.39s}
 @media(max-width:1100px){#universe #dock[data-portal-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px}}
 @media(max-width:600px){#universe #dock[data-portal-count="4"]{grid-template-columns:1fr;max-width:600px}}
+#universe .pv-card.meeting-panel{width:min(95vw,1050px);max-height:88dvh}
+.meeting-panel .lock{display:block!important;background:transparent!important;border:0!important;padding:0!important}
+.meeting-panel .lock>svg{display:none}
+.mc-root{color:#dce6f2;font-size:14px}.mc-notice{color:#efc780!important;padding:10px;background:#efc78012;border-radius:8px}.mc-nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.mc-btn{font:inherit;color:#efc780;background:#182235;border:1px solid #8d7148;border-radius:7px;padding:9px 13px;cursor:pointer}.mc-btn[aria-pressed=true]{background:#584329}.mc-btn:focus-visible,.mc-root input:focus-visible,.mc-root textarea:focus-visible,.mc-root select:focus-visible{outline:2px solid #efc780;outline-offset:2px}.mc-view h4{font-size:20px;color:#efc780;margin:12px 0}.mc-form{display:grid;gap:10px;margin:12px 0}.mc-form label{display:grid;gap:5px}.mc-root input:not([type=checkbox]),.mc-root textarea,.mc-root select{font:inherit;color:#e7edf6;background:#0d1929;border:1px solid #526077;border-radius:7px;padding:9px;width:100%;box-sizing:border-box;color-scheme:dark}.mc-root textarea{min-height:90px;resize:vertical}.mc-item{padding:12px;border:1px solid #344258;border-radius:8px;margin:8px 0;background:#111d2e;overflow-wrap:anywhere}.mc-item p{white-space:pre-wrap;margin:6px 0}.mc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mc-stats strong{font-size:25px;color:#efc780}@media(max-width:600px){.mc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body class="loading" data-phase="boot">
@@ -788,9 +792,51 @@ PORTALS.forEach((p,i)=>{
  b.addEventListener('click',()=>selectPortal(i===S.selPortal?-1:i));fallbackStage.appendChild(b);
 });
 const fallbackPortalBtns=[...fallbackStage.children];
+/* Meeting Center UI prototype: volatile data only, no network or browser storage. */
+function openMeetingCenter(){
+  const target=$('#protected-content'), session=titanSession;
+  const valid=()=>S.phase==='universe'&&titanSession===session&&session&&session.member.access_role==='administrator'&&Date.now()<session.expiresAt&&PORTALS[S.selPortal]?.key==='meeting-center';
+  if(!valid())return;
+  target.replaceChildren();
+  const root=document.createElement('div');root.className='mc-root';target.append(root);
+  const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
+  const tabs=['Dashboard','Agenda','MoM','Action Tracker','Archive'];
+  let active='Dashboard',meetings=[],actions=[];
+  const notice=el('p','Mode pratinjau: gunakan data simulasi saja. Data hilang saat portal ditutup. Penyimpanan dan lampiran privat belum aktif.','mc-notice');
+  const nav=el('nav',undefined,'mc-nav');nav.setAttribute('aria-label','Menu Meeting Center');
+  const view=el('section',undefined,'mc-view');root.append(notice,nav,view);
+  const button=(label,fn)=>{const b=el('button',label,'mc-btn');b.type='button';b.addEventListener('click',()=>{if(valid()&&root.isConnected)fn()});return b};
+  const field=(form,label,type='text',required=false)=>{const l=el('label',label),n=el(type==='textarea'?'textarea':'input');if(type!=='textarea')n.type=type;n.required=required;n.maxLength=type==='textarea'?6000:250;l.append(n);form.append(l);return n};
+  const formFor=(fields,save)=>{const f=el('form',undefined,'mc-form'),values=fields.map(x=>field(f,...x));const b=el('button','Simpan simulasi','mc-btn');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();if(!valid()||!root.isConnected)return;save(values.map(x=>x.value.trim()));render()});view.append(f)};
+  const list=(rows,draw,empty)=>{if(!rows.length)view.append(el('p',empty));else rows.forEach(row=>{const c=el('article',undefined,'mc-item');draw(c,row);view.append(c)})};
+  function render(){
+    if(!valid()||!root.isConnected)return;
+    nav.replaceChildren();tabs.forEach(t=>{const b=button(t,()=>{active=t;render()});b.setAttribute('aria-pressed',String(t===active));nav.append(b)});
+    view.replaceChildren(el('h4',active));
+    if(active==='Dashboard'){
+      const stats=el('div',undefined,'mc-stats');[['Agenda',meetings.length],['MoM',meetings.filter(m=>m.mom).length],['Action terbuka',actions.filter(a=>!a.done).length],['Selesai',actions.filter(a=>a.done).length]].forEach(([label,n])=>{const c=el('div',undefined,'mc-item');c.append(el('strong',String(n)),el('p',label));stats.append(c)});view.append(stats,button('Buat agenda',()=>{active='Agenda';render()}));
+    }else if(active==='Agenda'){
+      formFor([['Judul rapat','text',true],['Tanggal','date',true],['Waktu','time'],['Lokasi / media'],['Agenda pembahasan','textarea',true]],v=>meetings.push({id:meetings.length+1,title:v[0],date:v[1],time:v[2],location:v[3],agenda:v[4],mom:null}));
+      list(meetings,(c,m)=>c.append(el('strong',m.title),el('p',[m.date,m.time,m.location].filter(Boolean).join(' · ')),el('p',m.agenda)),'Belum ada agenda simulasi.');
+    }else if(active==='MoM'){
+      if(!meetings.length){view.append(el('p','Buat agenda terlebih dahulu.'),button('Buka Agenda',()=>{active='Agenda';render()}));return}
+      const select=el('select');select.setAttribute('aria-label','Pilih rapat');meetings.forEach(m=>{const o=el('option',m.title+' · '+m.date);o.value=String(m.id);select.append(o)});view.append(select);
+      const f=el('form',undefined,'mc-form');const fields=[['Notulis'],['Peserta / kehadiran','textarea'],['Pokok pembahasan','textarea',true],['Keputusan rapat','textarea',true],['Agenda berikutnya','textarea']].map(x=>field(f,...x));
+      const current=()=>meetings.find(m=>String(m.id)===select.value);const fill=()=>{const v=current().mom||[];fields.forEach((n,i)=>n.value=v[i]||'')};select.addEventListener('change',fill);fill();
+      const b=el('button','Simpan MoM simulasi','mc-btn');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();if(!valid()||!root.isConnected)return;current().mom=fields.map(n=>n.value.trim());active='Archive';render()});view.append(f,el('p','Lampiran dokumen dan foto akan tersedia setelah integrasi penyimpanan privat.'));
+    }else if(active==='Action Tracker'){
+      if(!meetings.length){view.append(el('p','Buat agenda terlebih dahulu.'));return}
+      const f=el('form',undefined,'mc-form'),select=el('select');select.setAttribute('aria-label','Rapat terkait');meetings.forEach(m=>{const o=el('option',m.title);o.value=String(m.id);select.append(o)});f.append(select);const a=field(f,'Tindak lanjut','text',true),pic=field(f,'PIC','text',true),date=field(f,'Deadline','date',true);const b=el('button','Tambah action item','mc-btn');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();if(!valid()||!root.isConnected)return;actions.push({meeting:Number(select.value),title:a.value.trim(),pic:pic.value.trim(),date:date.value,done:false});render()});view.append(f);
+      list(actions,(c,a)=>{const l=el('label'),check=el('input');check.type='checkbox';check.checked=a.done;check.addEventListener('change',()=>{if(valid()&&root.isConnected){a.done=check.checked;render()}});l.append(check,document.createTextNode(' '+a.title));c.append(l,el('p',meetings.find(m=>m.id===a.meeting).title+' · PIC: '+a.pic+' · '+a.date),el('p',a.done?'Selesai':'Terbuka'))},'Belum ada tindak lanjut.');
+    }else{
+      list(meetings.filter(m=>m.mom),(c,m)=>{c.append(el('strong',m.title+' · '+m.date));const details=el('details');details.append(el('summary','Lihat notulen'));['Notulis','Kehadiran','Pembahasan','Keputusan','Agenda berikutnya'].forEach((k,i)=>details.append(el('h5',k),el('p',m.mom[i]||'—')));c.append(details)},'Belum ada MoM simulasi.');
+    }
+  }
+  render();
+}
 function selectPortal(i){
   if(i>=0&&(!PORTALS[i]||S.phase!=='universe'||!titanSession||titanSession.member.access_role!=='administrator'||Date.now()>=titanSession.expiresAt))return;
-  S.selPortal=i; const card=$('#pv-card');
+  S.selPortal=i; const card=$('#pv-card'); card.classList.toggle('meeting-panel',i>=0&&PORTALS[i].key==='meeting-center');
   [portalBtns,fallbackPortalBtns].forEach(list=>list.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i))));
   $('#universe').classList.toggle('sel',i>=0);
   if(i<0){ contentRequest++; $('#protected-content').textContent=''; card.classList.remove('show'); return; }
@@ -798,7 +844,7 @@ function selectPortal(i){
   card.style.setProperty('--c',p.c);
   $('#pv-num').textContent=`${p.code} · Administrator`; $('#pv-title').textContent=p.name; $('#pv-tag').textContent=p.tag; $('#pv-desc').textContent=p.desc;
   card.classList.add('show'); Sound.play('activation');
-  if(p.key==='meeting-center'){contentRequest++;$('#protected-content').textContent='Meeting Center sedang dalam pengembangan. Penyimpanan agenda dan MoM belum diaktifkan.';} else if(p.key==='knowledge-center')loadKnowledgeCenter(); else loadProtectedModule(p.key);
+  if(p.key==='meeting-center'){contentRequest++;openMeetingCenter();} else if(p.key==='knowledge-center')loadKnowledgeCenter(); else loadProtectedModule(p.key);
 }
 $('#admin-command-btn').addEventListener('click',()=>{
   if(S.phase!=='universe'||!titanSession||titanSession.member.access_role!=='administrator'||Date.now()>=titanSession.expiresAt)return;
